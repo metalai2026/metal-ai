@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
 <title>Metal.AI Mini App — Trải nghiệm AI trực tiếp</title>
-<meta name="description" content="Trải nghiệm Metal.AI trực tiếp: AI viết bài quảng cáo, trả lời inbox khách và lên lịch content 7 ngày ngay trên sản phẩm của bạn. Xem đủ 4 sản phẩm Metal.AI." />
+<meta name="description" content="Trải nghiệm Metal.AI trực tiếp: AI viết bài quảng cáo, trả lời inbox khách, lên lịch content 7 ngày, thiết kế ảnh và dựng website demo ngay trên sản phẩm của bạn. Xem đủ 4 sản phẩm Metal.AI." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -185,6 +185,59 @@ section[id],.hero{scroll-margin-top:72px}
 .demo-done p{font-size:13.5px;color:var(--muted);margin:0 0 12px}
 .demo-done .row{display:flex;gap:10px;flex-wrap:wrap}
 .demo-done .row .btn{flex:1;min-width:150px}
+
+/* ---------- Website demo (chỉ xem trước) ---------- */
+.web-note{display:flex;gap:9px;align-items:flex-start;background:#fff3d6;color:#7a5200;border:1px solid #f0d48a;border-radius:12px;padding:11px 13px;font-size:12.5px;font-weight:600;margin-bottom:12px}
+@media (prefers-color-scheme: dark){.web-note{background:#3a2f10;color:#f5d67a;border-color:#6b5a1f}}
+.web-preview{position:relative;border:1px solid var(--line2);border-radius:16px;overflow:hidden;background:#fff;box-shadow:var(--shadow)}
+.no-copy{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.web-wm{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:6}
+.web-wm span{position:absolute;transform:rotate(-22deg);font-weight:900;font-size:19px;letter-spacing:3px;color:rgba(110,120,130,.14);white-space:nowrap}
+.ws-site{--wp:#0a4d8c;--wd:#062544;--wa:#ffb020;--wsoft:#e8f3fb;font-size:14px;color:#22303c;background:#fff;line-height:1.55}
+.ws-nav{display:flex;align-items:center;gap:10px;padding:12px 18px;background:var(--wd);color:#fff}
+.ws-logo{width:34px;height:34px;border-radius:9px;background:var(--wa);color:var(--wd);display:grid;place-items:center;font-weight:900;font-size:16px;flex:none}
+.ws-brand{font-weight:800;font-size:15px}
+.ws-links{margin-left:auto;display:flex;gap:15px;font-size:12.5px;font-weight:600;opacity:.92}
+.ws-hero{padding:30px 22px 26px;background:linear-gradient(125deg,var(--wp),var(--wd));color:#fff;position:relative;overflow:hidden}
+.ws-hero:before{content:'';position:absolute;width:230px;height:230px;border-radius:50%;background:rgba(255,255,255,.13);top:-90px;right:-60px}
+.ws-hero:after{content:'';position:absolute;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.09);bottom:-70px;left:32%}
+.ws-pill{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 12px;font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;position:relative;z-index:1}
+.ws-hero-title{font-size:27px;font-weight:900;line-height:1.25;margin:12px 0 8px;position:relative;z-index:1}
+.ws-hero-sub{font-size:14.5px;opacity:.93;max-width:520px;position:relative;z-index:1}
+.ws-hero-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:16px;position:relative;z-index:1}
+.ws-price-big{font-size:26px;font-weight:900}
+.ws-price-big small{display:block;font-size:11px;font-weight:700;letter-spacing:1px;opacity:.8}
+.ws-btn{display:inline-block;background:var(--wa);color:var(--wd);font-weight:800;border-radius:999px;padding:11px 20px;font-size:13.5px}
+.ws-btn.ghost2{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.65)}
+.ws-hero-img{margin-top:18px;border-radius:14px;overflow:hidden;position:relative;z-index:1;box-shadow:0 14px 30px rgba(0,0,0,.25)}
+.ws-hero-img img{width:100%;height:210px;object-fit:cover;display:block;pointer-events:none}
+.ws-kv{margin-top:18px;border-radius:14px;background:rgba(255,255,255,.13);border:1.5px dashed rgba(255,255,255,.45);padding:26px 18px;text-align:center;position:relative;z-index:1}
+.ws-kv .big{font-size:44px;font-weight:900;line-height:1}
+.ws-kv .sm{font-size:12.5px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;opacity:.85;margin-top:6px}
+.ws-trust{display:flex;flex-wrap:wrap;gap:8px 18px;padding:13px 18px;background:var(--wsoft);font-size:12.5px;font-weight:700;color:var(--wd)}
+.ws-sec{padding:24px 22px}
+.ws-sec.alt{background:var(--wsoft)}
+.ws-sec h5{font-size:17px;font-weight:900;color:var(--wd);text-transform:uppercase;letter-spacing:.2px;margin:0 0 6px}
+.ws-sec .lead2{font-size:13.5px;color:#43586a;margin:0 0 14px}
+.ws-feats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ws-feat{background:#fff;border:1px solid rgba(10,40,70,.1);border-radius:12px;padding:14px;font-size:13px;color:#33475a}
+.ws-sec.alt .ws-feat{background:#fff}
+.ws-feat b{display:block;color:var(--wd);font-size:13.5px;margin-bottom:4px}
+.ws-feat .n{width:26px;height:26px;border-radius:8px;background:var(--wp);color:#fff;display:grid;place-items:center;font-weight:900;font-size:13px;margin-bottom:8px}
+.ws-about p{font-size:14px;color:#33475a;margin:0 0 10px}
+.ws-pricebox{background:linear-gradient(125deg,var(--wp),var(--wd));color:#fff;border-radius:14px;padding:20px;text-align:center}
+.ws-pricebox .lb{font-size:11.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;opacity:.85}
+.ws-pricebox .pr{font-size:34px;font-weight:900;line-height:1.2;margin:4px 0}
+.ws-pricebox .of{display:inline-block;background:var(--wa);color:var(--wd);font-weight:800;font-size:13px;border-radius:999px;padding:6px 14px;margin:6px 0 12px}
+.ws-fb{display:grid;gap:10px}
+.ws-quote{background:#fff;border:1px solid rgba(10,40,70,.1);border-radius:12px;padding:14px 16px;font-size:13.5px;color:#33475a;font-style:italic}
+.ws-quote b{display:block;font-style:normal;color:var(--wd);margin-top:6px;font-size:12.5px}
+.ws-cta{text-align:center}
+.ws-cta p{font-size:14px;color:#43586a;max-width:460px;margin:0 auto 14px}
+.ws-cta .ws-btn{background:var(--wp);color:#fff}
+.ws-foot{padding:15px 18px;text-align:center;font-size:12px;color:rgba(255,255,255,.85);background:var(--wd)}
+.ws-foot strong{color:#fff;font-size:13.5px}
+@media(max-width:640px){.ws-feats{grid-template-columns:1fr}.ws-links{display:none}.ws-hero-title{font-size:22px}.ws-hero{padding:24px 16px 20px}.ws-sec{padding:20px 16px}}
 
 /* ---------- Floating chat (An) ---------- */
 .chat-fab{position:fixed;right:18px;bottom:18px;z-index:120;height:64px;border-radius:999px;border:0;background:var(--grad);color:#fff;cursor:pointer;display:flex;align-items:center;gap:11px;padding:7px 18px 7px 7px;box-shadow:0 12px 32px rgba(8,119,216,.45);animation:fabGlow 1.6s ease-in-out infinite;text-align:left}
@@ -380,7 +433,7 @@ footer strong{color:var(--navy);font-size:19px}
     <div class="wrap hero-grid">
       <div>
         <h1>Đừng chỉ nghe về AI.<br><span class="blue">Hãy thử cho AI làm việc</span> <span class="cyan">trên sản phẩm của bạn.</span></h1>
-        <p class="lead">Nhập thử tên sản phẩm của bạn vào khung bên dưới — Metal.AI viết bài quảng cáo, trả lời inbox khách, lên lịch content 7 ngày chi tiết và thiết kế ảnh sản phẩm từ ảnh bạn tải lên. Thấy hợp thì chọn gói, chưa hợp thì cứ mang bài mẫu về dùng.</p>
+        <p class="lead">Nhập thử tên sản phẩm của bạn vào khung bên dưới — Metal.AI viết bài quảng cáo, trả lời inbox khách, lên lịch content 7 ngày chi tiết, thiết kế ảnh sản phẩm từ ảnh bạn tải lên và dựng luôn một website demo theo đúng sản phẩm của bạn. Thấy hợp thì chọn gói, chưa hợp thì cứ mang bài mẫu về dùng.</p>
         <div class="hero-steps">
           <span class="step"><b>1</b> Nhập tên shop & sản phẩm của bạn</span>
           <span class="step"><b>2</b> AI viết bài & thiết kế ảnh theo shop bạn</span>
@@ -407,7 +460,7 @@ footer strong{color:var(--navy);font-size:19px}
     <div class="wrap">
       <div class="sec-head reveal">
         <h2>Trải nghiệm <span class="blue">Metal.AI trực tiếp</span></h2>
-        <p>Bốn việc mà chủ shop phải làm mỗi ngày — để AI làm thử ngay trước mắt bạn, trên chính tên shop và sản phẩm của bạn. Lịch content 7 ngày nay có nội dung hoàn chỉnh cho từng ngày (bấm “Xem thêm” để đọc & chép). Riêng demo thiết kế ảnh từ ảnh sản phẩm của bạn chỉ dùng được <strong>1 lần</strong> — dùng xong app sẽ dẫn bạn sang phần sản phẩm & đăng ký để mở bản đầy đủ.</p>
+        <p>Năm việc mà chủ shop phải làm mỗi ngày — để AI làm thử ngay trước mắt bạn, trên chính tên shop và sản phẩm của bạn. Lịch content 7 ngày nay có nội dung hoàn chỉnh cho từng ngày (bấm “Xem thêm” để đọc & chép). Riêng demo thiết kế ảnh từ ảnh sản phẩm của bạn chỉ dùng được <strong>1 lần</strong> — dùng xong app sẽ dẫn bạn sang phần sản phẩm & đăng ký để mở bản đầy đủ. Mới nhất: nhập thông tin sản phẩm là AI dựng luôn một <strong>website demo gồm 6 section</strong>, màu sắc và hình ảnh chủ đạo tự khớp với sản phẩm của bạn — bản demo này <strong>chỉ để xem trước ngay trên trang, không chép và không tải về được</strong>; website thật thuộc về bạn nằm trong gói Thiết lập Phòng ban Một người.</p>
       </div>
 
       <div class="playground reveal">
@@ -427,6 +480,10 @@ footer strong{color:var(--navy);font-size:19px}
           <button class="tool-tab" type="button" data-tool="image" role="tab" aria-selected="false" id="tabImage">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>
             Thiết kế ảnh sản phẩm
+          </button>
+          <button class="tool-tab" type="button" data-tool="website" role="tab" aria-selected="false" id="tabWebsite">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
+            Làm website demo
           </button>
         </div>
 
@@ -590,6 +647,69 @@ footer strong{color:var(--navy);font-size:19px}
                 <a class="btn block" href="#san-pham" style="margin-bottom:10px">Xem sản phẩm & giá →</a>
                 <a class="btn ghost block" href="#dang-ky">Đăng ký tư vấn miễn phí</a>
               </div>
+            </div>
+
+            <!-- WEBSITE DEMO FORM -->
+            <div class="tool-pane" data-pane="website" hidden>
+              <h3>AI dựng website demo cho shop của bạn</h3>
+              <p class="hint">Chỉ cần đưa thông tin sản phẩm vào — Metal.AI dựng ngay một <strong>website demo cơ bản gồm 6 section</strong> (hero, lợi ích nổi bật, giới thiệu sản phẩm, giá & ưu đãi, khách hàng nói gì, liên hệ) với <strong>màu sắc và hình ảnh chủ đạo tự khớp với ngành hàng & sản phẩm của bạn</strong>. Tải ảnh sản phẩm lên thì ảnh đó thành hình chủ đạo của web luôn. <span class="demo-badge">Bản demo chỉ xem trước — không chép, không tải về</span></p>
+              <div class="field">
+                <label for="wShop">Tên shop / thương hiệu *</label>
+                <input id="wShop" type="text" placeholder="VD: Shop Chăn Ga Mây Trắng" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="wName">Tên sản phẩm / dịch vụ chính *</label>
+                <input id="wName" type="text" placeholder="VD: Bộ chăn ga cotton 4 món" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="wIndustry">Ngành hàng</label>
+                <select id="wIndustry">
+                  <option>Thời trang</option>
+                  <option>Mỹ phẩm & Spa</option>
+                  <option>Chăn ga gối đệm</option>
+                  <option>Đồ ăn & Đồ uống</option>
+                  <option>Dịch vụ & Khóa học</option>
+                  <option>Khác</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="wBenefit">Điểm nổi bật của sản phẩm <span class="opt">(không bắt buộc — để trống AI tự viết theo ngành hàng)</span></label>
+                <input id="wBenefit" type="text" placeholder="VD: Thoáng mát, không xù lông, bảo hành 12 tháng" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="wOffer">Ưu đãi đang chạy <span class="opt">(không bắt buộc)</span></label>
+                <input id="wOffer" type="text" placeholder="VD: Giảm 20% + freeship hôm nay" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="wPrice">Giá bán <span class="opt">(không bắt buộc — gõ 395000 cũng được, AI tự định dạng)</span></label>
+                <input id="wPrice" type="text" placeholder="VD: 395000 hoặc 499.000đ" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="wPhone">Số điện thoại / Zalo hiển thị trên web <span class="opt">(không bắt buộc)</span></label>
+                <input id="wPhone" type="text" placeholder="VD: 0901 234 567" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="wImgFile">Ảnh sản phẩm làm hình chủ đạo <span class="opt">(không bắt buộc — có ảnh thì web demo giống thật hơn hẳn)</span></label>
+                <label class="upload-zone" for="wImgFile">
+                  <input id="wImgFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
+                  <div class="uz-title">Bấm để chọn ảnh sản phẩm</div>
+                  <div class="uz-sub">JPG / PNG / WEBP — ảnh chỉ xử lý ngay trên máy của bạn, không tải lên máy chủ.</div>
+                </label>
+                <div class="upload-preview" id="wImgPreviewWrap"><img id="wImgPreview" alt="Ảnh sản phẩm bạn vừa tải lên để làm hình chủ đạo cho website demo"></div>
+              </div>
+              <div class="field">
+                <label>Màu chủ đạo của website</label>
+                <div class="pills" id="wColor">
+                  <button type="button" class="pill active" data-color="auto"><span class="tpl-dot" style="background:linear-gradient(135deg,#0a4d8c,#d3542e 55%,#b23a5e)"></span>Tự động theo ngành</button>
+                  <button type="button" class="pill" data-color="blue"><span class="tpl-dot" style="background:#0a4d8c"></span>Xanh biển</button>
+                  <button type="button" class="pill" data-color="green"><span class="tpl-dot" style="background:#1e7d4f"></span>Xanh lá</button>
+                  <button type="button" class="pill" data-color="rose"><span class="tpl-dot" style="background:#b23a5e"></span>Hồng rose</button>
+                  <button type="button" class="pill" data-color="orange"><span class="tpl-dot" style="background:#d3542e"></span>Cam ấm</button>
+                  <button type="button" class="pill" data-color="charcoal"><span class="tpl-dot" style="background:#2b3440"></span>Xám đậm</button>
+                </div>
+              </div>
+              <button class="btn block" type="button" id="btnWebsite">Dựng website demo ngay</button>
+              <p class="hint" style="margin-top:10px;margin-bottom:0">Lưu ý: website demo chỉ hiển thị để xem trước ngay trên trang này — không có nút tải xuống và không chép được nội dung, để bạn hình dung trước website của shop mình sẽ trông thế nào. Website thật (tên miền riêng, đăng sản phẩm thật, nhận đăng ký & đơn hàng) nằm trong gói <strong>Thiết lập Phòng ban Một người</strong> ở phần sản phẩm bên dưới.</p>
             </div>
           </div>
 
@@ -877,6 +997,7 @@ footer strong{color:var(--navy);font-size:19px}
                 <option>Tự động hóa hoạt động bán hàng</option>
                 <option>Xây dựng hệ thống trợ lý AI</option>
                 <option>Thiết lập phòng ban một người</option>
+                <option>Làm website / trang đích cho shop</option>
                 <option>Tìm hiểu thêm về các sản phẩm</option>
               </select>
             </div>
@@ -899,6 +1020,7 @@ footer strong{color:var(--navy);font-size:19px}
         <details><summary>Tôi đăng bài AI viết lên Facebook của mình bằng cách nào?</summary><p>Ngay trong công cụ viết bài ở đầu trang: nhập tên shop và sản phẩm của bạn, AI viết bài mang đúng tên shop. Viết xong, khung kết quả hướng dẫn từng bước — bấm “Chép bài viết”, rồi bấm “Mở Facebook”, dán vào ô đăng bài trên trang cá nhân hoặc fanpage của bạn và bấm Đăng. Toàn bộ chưa tới 1 phút và không cần đăng nhập gì thêm trong app.</p></details>
         <details><summary>Lịch content 7 ngày có nội dung đầy đủ không?</summary><p>Có. Mỗi ngày trong lịch đều có chủ đề, định dạng, giờ đăng gợi ý, hook, CTA và một bài viết hoàn chỉnh — bấm “Xem thêm” ngay dưới từng ngày để đọc toàn bộ nội dung và chép về đăng. Bấm “Chép kết quả” ở đầu khung kết quả để chép cả 7 bài một lần.</p></details>
         <details><summary>Demo thiết kế ảnh sản phẩm dùng được mấy lần?</summary><p>Mỗi khách được demo 1 lần: tải ảnh sản phẩm của bạn lên, app trả ra ảnh đã ghép khung thiết kế (tiêu đề, ưu đãi, giá, tên shop) kèm caption viết sẵn để tải về đăng luôn. Dùng xong, demo ảnh sẽ đóng lại và app dẫn bạn sang phần sản phẩm — bản đầy đủ trong gói Trợ lý AI Marketing thiết kế không giới hạn theo đúng phong cách shop bạn.</p></details>
+        <details><summary>Website demo có chép hoặc tải về được không?</summary><p>Không. Website demo trong mục Trải nghiệm chỉ để xem trước ngay trên trang: không có nút tải xuống và nội dung được khóa không chép được — mục đích là để bạn hình dung trước website của shop mình sẽ trông thế nào (6 section, màu sắc và hình ảnh chủ đạo khớp với sản phẩm của bạn). Website thật — có tên miền riêng, đăng sản phẩm thật, nhận đăng ký và đơn hàng, thuộc về bạn 100% — nằm trong gói Thiết lập Phòng ban Một người (4.999.000đ).</p></details>
         <details><summary>Chat với An ở đâu?</summary><p>Bấm nút “Nhắn tin Metal.AI” phát sáng có icon bong bóng chat ở góc dưới bên phải màn hình — cửa sổ chat với An sẽ mở ra ngay tại chỗ, không cần rời trang.</p></details>
         <details><summary>App có đăng bài thẳng lên Facebook của tôi được không?</summary><p>Tính năng kết nối tài khoản Facebook để đăng 1 chạm đang được Metal.AI hoàn thiện — phần này cần Facebook cấp quyền đăng bài cho ứng dụng và một hệ thống máy chủ để giữ kết nối an toàn, nên chưa có trong bản hiện tại. Trong lúc chờ, cách chép — dán ở trên cho ra đúng bài viết đó trên chính Facebook của bạn, chỉ thêm một thao tác dán.</p></details>
         <details><summary>Bản trải nghiệm trên trang này khác gì bản trong gói sản phẩm?</summary><p>Bản trên trang chạy theo mẫu chung cho mọi ngành hàng. Bản trong gói được nạp đúng sản phẩm, bảng giá, chính sách ship và giọng văn riêng của shop bạn, nên câu trả lời nhất quán và dùng được ngay trong vận hành hằng ngày.</p></details>
@@ -1012,7 +1134,7 @@ var outBox=document.getElementById('outBox'), outTitle=document.getElementById('
     outCount=document.getElementById('outCount'), outTime=document.getElementById('outTime'),
     linkedPack=document.getElementById('linkedPack'),
     publishPanel=document.getElementById('publishPanel');
-var TOOL_TITLES={post:'Bài quảng cáo AI vừa viết', inbox:'Câu trả lời inbox AI gợi ý', calendar:'Lịch content 7 ngày chi tiết của bạn', image:'Ảnh đã thiết kế + caption đi kèm'};
+var TOOL_TITLES={post:'Bài quảng cáo AI vừa viết', inbox:'Câu trả lời inbox AI gợi ý', calendar:'Lịch content 7 ngày chi tiết của bạn', image:'Ảnh đã thiết kế + caption đi kèm', website:'Website demo của bạn — bản xem trước'};
 
 function switchTool(name){
   currentTool=name; lastVariant=0;
@@ -1026,7 +1148,7 @@ function switchTool(name){
 function resetOut(){
   lastText='';
   outTitle.textContent='Kết quả AI tạo ra';
-  outBox.className='out-box empty';
+  outBox.className='out-box empty'; outBox.style.whiteSpace='';
   outBox.innerHTML='<div><div class="big">Kết quả sẽ hiện ở đây</div><p style="margin:8px 0 0;font-size:13px">Điền thông tin ở cột bên trái rồi bấm nút tạo — AI làm xong trong vài giây, bạn chép về dùng ngay cũng được.</p></div>';
   btnCopy.hidden=true; btnVariant.hidden=true; outCount.textContent=''; outTime.textContent='';
   linkedPack.className='linked-pack'; linkedPack.innerHTML='';
@@ -1637,6 +1759,129 @@ function runImage(){
 }
 document.getElementById('btnImage').addEventListener('click',runImage);
 
+/* ================= TOOL 5: WEBSITE DEMO (CHỈ XEM TRƯỚC) =================
+   Khách đưa thông tin sản phẩm -> AI dựng website demo 6 section, màu & keyvisual theo ngành/sản phẩm.
+   Bản demo CHỈ để xem: không nút tải, chặn chọn chữ / chép / menu chuột phải / kéo thả, phủ watermark DEMO. */
+var WEB_PALS={
+  blue:{p:'#0a4d8c',d:'#062544',a:'#ffb020',s:'#e8f3fb'},
+  green:{p:'#1e7d4f',d:'#0d3d26',a:'#ffc53d',s:'#eaf7ef'},
+  rose:{p:'#b23a5e',d:'#571c30',a:'#ffd166',s:'#fbeef2'},
+  orange:{p:'#d3542e',d:'#6e2410',a:'#ffd166',s:'#fdf1e7'},
+  charcoal:{p:'#2b3440',d:'#12161c',a:'#ffb020',s:'#eef1f4'}
+};
+var WEB_IND_PAL={
+  'Thời trang':WEB_PALS.rose,
+  'Mỹ phẩm & Spa':{p:'#a85d78',d:'#4a2436',a:'#f2c14e',s:'#faf0f2'},
+  'Chăn ga gối đệm':{p:'#0f5e6b',d:'#07303a',a:'#ffc53d',s:'#e9f6f7'},
+  'Đồ ăn & Đồ uống':WEB_PALS.orange,
+  'Dịch vụ & Khóa học':WEB_PALS.blue,
+  'Khác':WEB_PALS.blue
+};
+var webColor='auto', webImgUrl='';
+document.querySelectorAll('#wColor .pill').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('#wColor .pill').forEach(function(x){ x.classList.remove('active'); });
+    b.classList.add('active'); webColor=b.getAttribute('data-color')||'auto';
+  });
+});
+var wImgFileEl=document.getElementById('wImgFile');
+wImgFileEl.addEventListener('change',function(){
+  var f=wImgFileEl.files && wImgFileEl.files[0];
+  if(!f) return;
+  if(!/^image\//.test(f.type)){ toast('File này không phải ảnh — bạn chọn lại ảnh sản phẩm nhé'); return; }
+  if(webImgUrl) URL.revokeObjectURL(webImgUrl);
+  webImgUrl=URL.createObjectURL(f);
+  var pv=document.getElementById('wImgPreview');
+  pv.src=webImgUrl;
+  document.getElementById('wImgPreviewWrap').className='upload-preview show';
+  var shop=document.getElementById('pShop').value.trim(), nm=document.getElementById('pName').value.trim();
+  if(shop && !document.getElementById('wShop').value.trim()) document.getElementById('wShop').value=shop;
+  if(nm && !document.getElementById('wName').value.trim()) document.getElementById('wName').value=nm;
+});
+function webPal(ind){
+  if(webColor!=='auto' && WEB_PALS[webColor]) return WEB_PALS[webColor];
+  return WEB_IND_PAL[ind]||WEB_PALS.blue;
+}
+function runWebsite(){
+  var shop=document.getElementById('wShop').value.trim();
+  if(!shop){ toast('Bạn nhập tên shop / thương hiệu trước nhé — website demo sẽ mang tên shop bạn'); document.getElementById('wShop').focus(); return; }
+  var name=document.getElementById('wName').value.trim();
+  if(!name){ toast('Bạn nhập tên sản phẩm / dịch vụ chính trước nhé'); document.getElementById('wName').focus(); return; }
+  var ind=document.getElementById('wIndustry').value;
+  var benefit=document.getElementById('wBenefit').value.trim();
+  var offer=document.getElementById('wOffer').value.trim();
+  var price=fmtPrice(document.getElementById('wPrice').value.trim());
+  var phone=document.getElementById('wPhone').value.trim();
+  thinking(function(){
+    var pal=webPal(ind);
+    var prof=contentProfile(name,shop);
+    var points=(INDUSTRY_POINTS[ind]||INDUSTRY_POINTS['Khác']).slice(0,3);
+    var dispName=titleCaseVi(name);
+    var ben=benefit||prof.benefit;
+    var initial=(shop.charAt(0)||'M').toUpperCase();
+    var H=[];
+    H.push('<div class="web-note"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="flex:none;margin-top:2px" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span><b>Bản xem trước:</b> website demo này chỉ để xem ngay tại đây — không chép được nội dung, không có nút tải về. Website thật của shop bạn (tên miền riêng, đăng sản phẩm thật, nhận đăng ký &amp; đơn hàng) nằm trong gói Thiết lập Phòng ban Một người.</span></div>');
+    H.push('<div class="web-preview no-copy" id="webPreview">');
+    H.push('<div class="ws-site" style="--wp:'+pal.p+';--wd:'+pal.d+';--wa:'+pal.a+';--wsoft:'+pal.s+'">');
+    /* Section 0: thanh điều hướng */
+    H.push('<div class="ws-nav"><span class="ws-logo">'+esc(initial)+'</span><span class="ws-brand">'+esc(shop)+'</span><span class="ws-links"><span>Trang chủ</span><span>Sản phẩm</span><span>Ưu đãi</span><span>Liên hệ</span></span></div>');
+    /* Section 1: Hero + keyvisual */
+    H.push('<div class="ws-hero"><span class="ws-pill">'+esc(prof.label)+'</span>');
+    H.push('<div class="ws-hero-title">'+esc(dispName)+'</div>');
+    H.push('<div class="ws-hero-sub">'+esc(ben)+'. Đặt hàng dễ dàng, được '+esc(shop)+' tư vấn kỹ trước khi chốt — đúng sản phẩm, đúng nhu cầu của bạn.</div>');
+    H.push('<div class="ws-hero-row">');
+    if(price) H.push('<span class="ws-price-big"><small>GIÁ BÁN</small>'+esc(price)+'</span>');
+    H.push('<span class="ws-btn">Đặt hàng ngay</span><span class="ws-btn ghost2">Tư vấn miễn phí</span></div>');
+    if(webImgUrl) H.push('<div class="ws-hero-img"><img src="'+webImgUrl+'" alt="" draggable="false"></div>');
+    else H.push('<div class="ws-kv"><div class="big">'+esc(initial)+'</div><div class="sm">Hình ảnh chủ đạo · '+esc(shop)+'</div></div>');
+    H.push('</div>');
+    /* Dải tin cậy */
+    H.push('<div class="ws-trust">'+prof.trust.map(function(t){ return '<span>✓ '+esc(t)+'</span>'; }).join('')+'</div>');
+    /* Section 2: Lợi ích nổi bật */
+    H.push('<div class="ws-sec"><h5>Vì sao chọn '+esc(dispName)+'</h5><p class="lead2">Ba lý do khách của '+esc(shop)+' chọn sản phẩm này — và quay lại lần sau.</p><div class="ws-feats">');
+    points.forEach(function(pt,i){ H.push('<div class="ws-feat"><span class="n">'+(i+1)+'</span><b>'+esc(pt.charAt(0).toUpperCase()+pt.slice(1))+'</b>Lý do được khách nhắc tới nhiều nhất khi chọn '+esc(dispName)+' tại '+esc(shop)+'.</div>'); });
+    H.push('</div></div>');
+    /* Section 3: Giới thiệu sản phẩm */
+    H.push('<div class="ws-sec alt ws-about"><h5>Giới thiệu '+esc(dispName)+'</h5>');
+    H.push('<p><b>'+esc(dispName)+'</b> là sản phẩm chủ lực tại <b>'+esc(shop)+'</b>. '+esc(ben)+' — đó là tiêu chuẩn mà '+esc(shop)+' giữ cho mọi đơn hàng, từ khâu chọn sản phẩm tới lúc giao tận tay bạn.</p>');
+    H.push('<p>Mua tại '+esc(shop)+', bạn được tư vấn đúng nhu cầu trước khi chốt, xem đúng thông tin sản phẩm và được hỗ trợ đầy đủ sau khi nhận hàng. Không mua nhầm, không mua thừa — chỉ mua đúng thứ bạn cần.</p>');
+    H.push('</div>');
+    /* Section 4: Giá & ưu đãi */
+    H.push('<div class="ws-sec"><h5>Giá &amp; ưu đãi</h5><div class="ws-pricebox"><div class="lb">'+esc(dispName)+'</div>');
+    if(price) H.push('<div class="pr">'+esc(price)+'</div>'); else H.push('<div class="pr" style="font-size:24px">Liên hệ để nhận báo giá hôm nay</div>');
+    if(offer) H.push('<div><span class="of">'+esc(offer)+'</span></div>');
+    H.push('<div><span class="ws-btn">Inbox giữ ưu đãi này</span></div></div></div>');
+    /* Section 5: Khách hàng nói gì */
+    H.push('<div class="ws-sec alt"><h5>Khách hàng nói gì</h5><p class="lead2">Nội dung mẫu — trên website thật, phần này là feedback thật của khách shop bạn.</p><div class="ws-fb">');
+    H.push('<div class="ws-quote">“Sản phẩm đúng như mô tả, shop tư vấn rất kỹ trước khi mình chốt nên yên tâm hẳn.”<b>— Khách hàng của '+esc(shop)+' (nội dung mẫu)</b></div>');
+    H.push('<div class="ws-quote">“Nhận hàng nhanh, đóng gói cẩn thận. Có thắc mắc gì nhắn là shop trả lời ngay.”<b>— Khách hàng của '+esc(shop)+' (nội dung mẫu)</b></div>');
+    H.push('</div></div>');
+    /* Section 6: Liên hệ / CTA + footer */
+    H.push('<div class="ws-sec ws-cta"><h5 style="text-align:center">Bạn cần tư vấn thêm?</h5><p>Nhắn cho '+esc(shop)+' để được tư vấn đúng trường hợp của bạn và giữ ưu đãi đang chạy'+(offer?(' — '+esc(offer)):'')+'.</p><span class="ws-btn">'+(phone?('Gọi / Zalo: '+esc(phone)):'Inbox ngay cho '+esc(shop))+'</span></div>');
+    H.push('<div class="ws-foot"><strong>'+esc(shop)+'</strong><br>'+esc(dispName)+' · '+esc(prof.label.charAt(0)+prof.label.slice(1).toLowerCase())+'<br>Website demo dựng bởi Metal.AI</div>');
+    H.push('</div>'); /* .ws-site */
+    H.push('<div class="web-wm" aria-hidden="true"></div>');
+    H.push('</div>'); /* .web-preview */
+    outTitle.textContent=TOOL_TITLES.website;
+    outBox.className='out-box'; outBox.style.whiteSpace='normal'; outBox.innerHTML=H.join('');
+    var wm=outBox.querySelector('.web-wm');
+    if(wm){ var spans=''; for(var r=0;r<5;r++) for(var c=0;c<3;c++) spans+='<span style="top:'+(4+r*21)+'%;left:'+(2+c*36)+'%">DEMO · METAL.AI</span>'; wm.innerHTML=spans; }
+    var wp=outBox.querySelector('.web-preview');
+    if(wp){ ['contextmenu','copy','cut','dragstart','selectstart'].forEach(function(ev){ wp.addEventListener(ev,function(e){ e.preventDefault(); }); }); }
+    lastText='';
+    btnCopy.hidden=true; btnVariant.hidden=true;
+    outCount.textContent='Website demo 6 section · màu & hình chủ đạo theo ngành '+ind+' · chỉ xem trước';
+    outTime.textContent='Tạo lúc '+new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'});
+    publishPanel.className='publish';
+    linkedPack.className='linked-pack show';
+    linkedPack.innerHTML='Website bạn vừa xem do <b>phần Thiết lập Trang đích & Website mini</b> trong gói <b>Thiết lập Phòng ban Một người (4.999.000đ)</b> đảm nhiệm. Bản thật có <b>tên miền riêng của shop bạn</b>, đăng sản phẩm thật, nhận đăng ký & đơn hàng — và thuộc về bạn 100%, mang đi đâu cũng được.<br><button type="button" class="btn small" data-goto-reg="setup">Đăng ký gói này →</button>';
+    var b=linkedPack.querySelector('[data-goto-reg]');
+    b.addEventListener('click',function(){ preselectProduct('setup'); document.getElementById('dang-ky').scrollIntoView({behavior:reduce?'auto':'smooth'}); });
+    toast('Dựng xong website demo — cuộn trong khung kết quả để xem hết 6 section nhé');
+  });
+}
+document.getElementById('btnWebsite').addEventListener('click',runWebsite);
+
 /* ================= PRODUCTS RENDER ================= */
 var checkSvg='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0da8c7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
 var prodGrid=document.getElementById('prodGrid');
@@ -1791,14 +2036,19 @@ var NEED_INFO={
   system:{label:'dựng trọn hệ thống AI cho cả shop (Marketing + bán hàng + tự động hóa)', productId:'setup', demo:'calendar', demoName:'Lịch content 7 ngày',
     solve:'Nếu anh/chị đang dùng AI rời rạc — hôm nay công cụ này, mai công cụ khác — thì vấn đề không nằm ở từng công cụ mà ở chỗ chúng chưa nối với nhau. Gói trọn gói dựng đồng bộ một lần: nội dung Marketing dẫn khách về, trợ lý Bán hàng tiếp và chăm sóc, tự động hóa đỡ phần việc lặp lại, còn anh/chị tập trung chốt đơn.',
     steps:'nhập <b>sản phẩm chính</b> của shop → chọn mục tiêu <b>Bán hàng</b> → bấm <b>Lên lịch 7 ngày chi tiết</b> để xem cách một hệ thống content vận hành đều đặn cả tuần — đó mới chỉ là 1 trong các hệ thống được thiết lập trong gói',
-    why:'đây là gói duy nhất gồm cả hai hệ thống trợ lý Marketing + Bán hàng, tự động hóa n8n/Make và cả trang đích/website mini, thiết lập theo đúng cách vận hành của anh/chị'}
+    why:'đây là gói duy nhất gồm cả hai hệ thống trợ lý Marketing + Bán hàng, tự động hóa n8n/Make và cả trang đích/website mini, thiết lập theo đúng cách vận hành của anh/chị'},
+  website:{label:'làm website / trang đích bán hàng cho shop', productId:'setup', demo:'website', demoName:'Làm website demo',
+    solve:'Có website riêng thì khách tin hơn hẳn, và shop có một chỗ đàng hoàng để chạy quảng cáo đổ khách về thay vì chỉ có mỗi Facebook. Ngay trên trang này, anh/chị chỉ cần nhập thông tin sản phẩm là AI dựng luôn một website demo gồm 6 section — thanh điều hướng & hero, lợi ích nổi bật, giới thiệu sản phẩm, giá & ưu đãi, khách hàng nói gì và phần liên hệ — với màu sắc và hình ảnh chủ đạo tự khớp theo ngành hàng và sản phẩm của shop mình. Bản demo chỉ để xem trước ngay trên trang, không chép hay tải về được.',
+    steps:'nhập <b>tên shop + tên sản phẩm chính</b> → chọn <b>ngành hàng</b> → chọn <b>màu chủ đạo</b> (để “Tự động theo ngành” là AI tự phối màu theo sản phẩm của anh/chị) → nếu có sẵn <b>ảnh sản phẩm</b> thì tải lên để làm hình chủ đạo cho web → bấm <b>Dựng website demo ngay</b> rồi cuộn xem hết 6 section trong khung kết quả',
+    why:'gói này gồm phần xây dựng trang đích & website mini thật cho shop anh/chị: có tên miền riêng, đăng sản phẩm thật, nhận đăng ký và đơn hàng — thuộc về shop mình 100% chứ không chỉ là bản xem trước như demo'}
 };
 var NEED_FORM={
   content:'Ứng dụng AI vào Marketing', calendar:'Ứng dụng AI vào Marketing', image:'Ứng dụng AI vào Marketing', video:'Ứng dụng AI vào Marketing',
-  inbox:'Tự động hóa hoạt động bán hàng', system:'Thiết lập phòng ban một người', learn:'Tìm hiểu thêm về các sản phẩm'
+  inbox:'Tự động hóa hoạt động bán hàng', system:'Thiết lập phòng ban một người', website:'Thiết lập phòng ban một người', learn:'Tìm hiểu thêm về các sản phẩm'
 };
 function detectNeeds(t){
   var res=[];
+  if(/website|lam web|trang web|landing page|web ban hang|web gioi thieu|co web rieng/.test(t)) res.push('website');
   if(/inbox|tra loi khach|tin nhan khach|khach hoi|cham soc khach|chot don|sot khach|rep khach|tu van khach/.test(t)) res.push('inbox');
   if(/lich (content|dang)|ke hoach (content|dang)|bi y tuong|hom nay dang gi|dang bai deu|7 ngay/.test(t)) res.push('calendar');
   if(/thiet ke anh|lam anh|anh san pham|banner|hinh anh|anh dep/.test(t)) res.push('image');
@@ -1861,26 +2111,29 @@ function consult(needKey, alsoKeys){
 }
 function demoGuide(){
   ctx.demoGuideShown=true;
-  botSay('Dạ, trên trang này có <b>4 công cụ demo</b> để anh/chị thử AI làm việc thật trên sản phẩm của mình, không cần đăng ký gì cả ạ:<br><br>'+
+  botSay('Dạ, trên trang này có <b>5 công cụ demo</b> để anh/chị thử AI làm việc thật trên sản phẩm của mình, không cần đăng ký gì cả ạ:<br><br>'+
   '<b>1. Viết bài quảng cáo</b> — nhập tên shop + sản phẩm + ưu đãi, AI viết 1 bài Facebook hoàn chỉnh, chép sang Facebook của anh/chị đăng luôn.<br>'+
   '<b>2. Trả lời inbox khách</b> — chọn câu khách hay hỏi hoặc dán câu hỏi thật, AI soạn sẵn câu trả lời khéo (2 bản: đầy đủ & ngắn gọn).<br>'+
   '<b>3. Lịch content 7 ngày</b> — nhập sản phẩm chính, chọn mục tiêu tuần, AI xếp lịch cả tuần kèm bài viết hoàn chỉnh từng ngày (bấm “Xem thêm”).<br>'+
-  '<b>4. Thiết kế ảnh sản phẩm</b> — tải ảnh sản phẩm của anh/chị lên, AI dựng poster bán hàng (có 3 mẫu thiết kế để chọn) + viết caption. Riêng demo này chỉ dùng được <b>1 lần</b>.<br><br>'+
+  '<b>4. Thiết kế ảnh sản phẩm</b> — tải ảnh sản phẩm của anh/chị lên, AI dựng poster bán hàng (có 3 mẫu thiết kế để chọn) + viết caption. Riêng demo này chỉ dùng được <b>1 lần</b>.<br>'+
+  '<b>5. Làm website demo</b> — nhập thông tin sản phẩm, AI dựng luôn một website demo 6 section, màu sắc & hình ảnh chủ đạo khớp với sản phẩm của anh/chị. Bản này chỉ để <b>xem trước</b>, không chép hay tải về được ạ.<br><br>'+
   'Anh/chị muốn thử công cụ nào trước? Bấm vào là An đưa tới đúng công cụ và hướng dẫn từng bước ở đó ạ.');
   setChips([
     {label:'Thử viết bài quảng cáo', act:'demo', val:'post'},
     {label:'Thử trả lời inbox', act:'demo', val:'inbox'},
     {label:'Thử lịch content 7 ngày', act:'demo', val:'calendar'},
-    {label:'Thử thiết kế ảnh sản phẩm', act:'demo', val:'image'}
+    {label:'Thử thiết kế ảnh sản phẩm', act:'demo', val:'image'},
+    {label:'Thử làm website demo', act:'demo', val:'website'}
   ]);
 }
 function openDemo(tool){
-  var names={post:'Viết bài quảng cáo', inbox:'Trả lời inbox khách', calendar:'Lịch content 7 ngày', image:'Thiết kế ảnh sản phẩm'};
+  var names={post:'Viết bài quảng cáo', inbox:'Trả lời inbox khách', calendar:'Lịch content 7 ngày', image:'Thiết kế ảnh sản phẩm', website:'Làm website demo'};
   var tips={
     post:'Điền tên shop (bắt buộc) và tên sản phẩm của anh/chị, thêm ưu đãi nếu có, rồi bấm “Tạo bài viết ngay”. Xong bấm “Chép bài viết” và “Mở Facebook” để đăng luôn ạ.',
     inbox:'Bấm thử một câu khách hay hỏi có sẵn, hoặc dán câu hỏi thật shop mình vừa nhận, điền thêm giá/ship nếu có rồi bấm “Tạo câu trả lời” ạ.',
     calendar:'Nhập sản phẩm chính, chọn mục tiêu tuần này rồi bấm “Lên lịch 7 ngày chi tiết”. Nhớ bấm “Xem thêm” ở từng ngày để đọc bài viết hoàn chỉnh ạ.',
-    image:'Chọn ảnh sản phẩm rõ nét nhất của shop, điền tên shop/sản phẩm/ưu đãi/giá, chọn 1 trong 3 mẫu poster rồi bấm “Thiết kế poster + viết caption ngay”. Demo này chỉ dùng được 1 lần nên anh/chị chọn ảnh ưng ý nhất nhé.'
+    image:'Chọn ảnh sản phẩm rõ nét nhất của shop, điền tên shop/sản phẩm/ưu đãi/giá, chọn 1 trong 3 mẫu poster rồi bấm “Thiết kế poster + viết caption ngay”. Demo này chỉ dùng được 1 lần nên anh/chị chọn ảnh ưng ý nhất nhé.',
+    website:'Nhập tên shop và tên sản phẩm, chọn ngành hàng và màu chủ đạo (hoặc để “Tự động theo ngành”), tải ảnh sản phẩm lên làm hình chủ đạo nếu có, rồi bấm “Dựng website demo ngay”. Bản demo gồm 6 section và chỉ để xem trước ngay trên trang — không chép hay tải về được ạ.'
   };
   botSay('Dạ, An mở công cụ <b>'+esc(names[tool]||'demo')+'</b> cho anh/chị đây ạ. Cách làm: '+tips[tool]);
   setTimeout(function(){
@@ -2092,7 +2345,7 @@ chatForm.addEventListener('submit',function(e){
   if(needs.length){ consult(needs[0], needs.slice(1)); return; }
   /* Khách mới chỉ nói mình bán gì -> ghi nhận, hỏi việc muốn AI đỡ */
   if(biz){
-    botSay('Dạ, shop mình làm về <b>'+esc(biz)+'</b> ạ — ngành này dùng AI đỡ việc rất rõ luôn. Để An tư vấn đúng trọng tâm: anh/chị đang muốn AI đỡ <b>việc gì nhất</b> cho shop — viết bài quảng cáo mỗi ngày, trả lời inbox khách, lên lịch content, hay thiết kế ảnh sản phẩm ạ?');
+    botSay('Dạ, shop mình làm về <b>'+esc(biz)+'</b> ạ — ngành này dùng AI đỡ việc rất rõ luôn. Để An tư vấn đúng trọng tâm: anh/chị đang muốn AI đỡ <b>việc gì nhất</b> cho shop — viết bài quảng cáo mỗi ngày, trả lời inbox khách, lên lịch content, thiết kế ảnh sản phẩm, hay làm website cho shop ạ?');
     setChips(START_CHIPS); return;
   }
   /* Chưa rõ ý -> phản chiếu lại và hỏi đúng 1 câu về nhu cầu, tuyệt đối không xin thông tin */

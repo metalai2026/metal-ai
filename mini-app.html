@@ -204,7 +204,7 @@ section[id],.hero{scroll-margin-top:72px}
 .chat-panel .chat-box{height:100%;min-height:0}
 .chat-panel .chat-msgs{min-height:0}
 .chat-panel .chat-head,.chat-panel .chat-input{flex:none}
-.chat-panel .chat-chips{flex:none;max-height:118px;overflow-y:auto}
+.chat-panel .chat-chips{flex:none}
 .chat-close{margin-left:auto;border:1px solid var(--line2);background:var(--surface);color:var(--ink2);width:38px;height:38px;min-height:38px;border-radius:50%;cursor:pointer;font-size:18px;line-height:1;flex:none}
 @media(max-width:720px){.chat-fab{bottom:86px;right:12px;height:58px;padding:6px 14px 6px 6px;gap:9px}.fab-icon{width:44px;height:44px}.fab-copy strong{font-size:13.5px}.fab-copy small{font-size:11px}.chat-panel{bottom:158px;right:12px;height:min(560px,calc(100dvh - 176px))}}
 @media(max-width:380px){.fab-copy small{display:none}.fab-copy strong{font-size:13px}}
@@ -291,7 +291,9 @@ section[id],.hero{scroll-margin-top:72px}
 .msg ul{margin:6px 0 0;padding-left:18px}
 .msg .mini-btn{margin-top:9px}
 .mini-btn{display:inline-flex;align-items:center;border:0;border-radius:9px;padding:9px 13px;background:var(--grad);color:#fff;font-weight:700;font-size:12.5px;cursor:pointer;min-height:38px}
-.chat-chips{display:flex;gap:8px;flex-wrap:wrap;padding:0 16px 10px;background:var(--surface)}
+.chat-chips{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;padding:2px 16px 12px;background:var(--surface);scrollbar-width:none}
+.chat-chips::-webkit-scrollbar{display:none}
+.chat-chips .chip{flex:none;white-space:nowrap}
 .chat-input{display:flex;gap:9px;padding:12px;border-top:1px solid var(--line);background:var(--surface2)}
 .chat-input input{flex:1;border:1px solid var(--line);border-radius:11px;padding:12px 13px;background:var(--surface);color:var(--ink);outline:none;min-width:0}
 .chat-input input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(8,119,216,.14)}
@@ -541,7 +543,7 @@ footer strong{color:var(--navy);font-size:19px}
             <div class="tool-pane" data-pane="image" hidden>
               <div id="imgFormWrap">
                 <h3>Thiết kế ảnh sản phẩm từ ảnh của bạn</h3>
-                <p class="hint">Tải ảnh sản phẩm thật của shop lên — Metal.AI dựng thành <strong>poster sản phẩm hoàn thiện</strong> chuẩn đăng Facebook/Zalo: ảnh phủ toàn bộ khung trên (nền mờ chính là ảnh của bạn nên ảnh ngang/dọc đều đầy khung, không bị cắt mất sản phẩm), panel dưới dựng <strong>theo đúng nội dung bạn nhập</strong> — nhãn ngành hàng, tên sản phẩm viết hoa đúng chuẩn tiêu đề, dòng lợi ích, giá tự định dạng (gõ 395000 sẽ thành 395.000đ), huy hiệu % giảm giá tự đọc từ ưu đãi, kèm caption viết sẵn. Chọn 1 trong 3 mẫu poster ở dưới trước khi bấm thiết kế. <span class="demo-badge">Demo 1 lần duy nhất</span></p>
+                <p class="hint">Tải ảnh sản phẩm thật của shop lên — Metal.AI dựng thành <strong>poster sản phẩm hoàn thiện</strong> chuẩn đăng Facebook/Zalo theo phong cách poster studio: ảnh sản phẩm nằm trọn trong <strong>thẻ bo góc lớn đổ bóng mềm</strong> trên nền thương hiệu của mẫu bạn chọn (nền mờ bên trong thẻ là chính ảnh của bạn nên ảnh ngang/dọc đều không bị cắt mất sản phẩm), huy hiệu % giảm giá chồng lên góc thẻ, ribbon ưu đãi, bên dưới là <strong>nội dung dựng theo đúng những gì bạn nhập</strong> — tên sản phẩm viết hoa đúng chuẩn tiêu đề, dòng lợi ích, giá tự định dạng (gõ 395000 sẽ thành 395.000đ), nút kêu gọi inbox và hàng điểm tin cậy theo ngành hàng, kèm caption viết sẵn. Chọn 1 trong 3 mẫu poster ở dưới trước khi bấm thiết kế. <span class="demo-badge">Demo 1 lần duy nhất</span></p>
                 <div class="field">
                   <label for="imgFile">Ảnh sản phẩm của bạn *</label>
                   <label class="upload-zone" for="imgFile">
@@ -1370,9 +1372,9 @@ function wrapText(ctx,text,x,y,maxW,lineH,maxLines){
 }
 /* ---------- Poster sản phẩm hoàn thiện: ảnh phủ toàn khung + panel nội dung dựng theo đúng content khách nhập ---------- */
 var POSTER_TPLS={
-  navy:{panel:'#07294d',panel2:'#0a3a68',ink:'#ffffff',sub:'rgba(255,255,255,.86)',faint:'rgba(255,255,255,.55)',line:'rgba(255,255,255,.2)',accent1:'#ffb020',accent2:'#ff8a3c',offerInk:'#3d2700',mark1:'#0da8c7',mark2:'#0877d8',markInk:'#ffffff',cat:'#6fd3ee',price:'#ffd35c',cta1:'#ffb020',cta2:'#ff8a3c',ctaInk:'#3d2700',badge1:'#ff5a3c',badge2:'#e63b3b',shadow:'rgba(2,16,36,.5)'},
-  light:{panel:'#ffffff',panel2:'#edf3f8',ink:'#0b2a4a',sub:'rgba(11,42,74,.82)',faint:'rgba(11,42,74,.5)',line:'rgba(11,42,74,.14)',accent1:'#0877d8',accent2:'#0da8c7',offerInk:'#ffffff',mark1:'#0da8c7',mark2:'#0877d8',markInk:'#ffffff',cat:'#0877d8',price:'#c77400',cta1:'#0a4d8c',cta2:'#0da8c7',ctaInk:'#ffffff',badge1:'#ff5a3c',badge2:'#e63b3b',shadow:'rgba(11,42,74,.25)'},
-  bold:{panel:'#14181d',panel2:'#1f262f',ink:'#ffffff',sub:'rgba(255,255,255,.84)',faint:'rgba(255,255,255,.5)',line:'rgba(255,255,255,.16)',accent1:'#ffb020',accent2:'#ff8a3c',offerInk:'#231600',mark1:'#ffb020',mark2:'#ff8a3c',markInk:'#231600',cat:'#ffb020',price:'#ffb020',cta1:'#ffb020',cta2:'#ff8a3c',ctaInk:'#231600',badge1:'#ff5a3c',badge2:'#e63b3b',shadow:'rgba(0,0,0,.55)'}
+  navy:{panel:'#07294d',panel2:'#0a3a68',bg1:'#0c3f73',bg2:'#062544',deco:'#0da8c7',headSub:'rgba(255,255,255,.85)',pill:'rgba(255,255,255,.15)',pillInk:'#bfe9f7',ink:'#ffffff',sub:'rgba(255,255,255,.86)',faint:'rgba(255,255,255,.55)',line:'rgba(255,255,255,.22)',accent1:'#ffb020',accent2:'#ff8a3c',offerInk:'#3d2700',mark1:'#0da8c7',mark2:'#0877d8',markInk:'#ffffff',cat:'#6fd3ee',price:'#ffd35c',cta1:'#ffb020',cta2:'#ff8a3c',ctaInk:'#3d2700',badge1:'#ff5a3c',badge2:'#e63b3b',shadow:'rgba(2,16,36,.5)'},
+  light:{panel:'#ffffff',panel2:'#edf3f8',bg1:'#ffffff',bg2:'#e7f1f9',deco:'#0da8c7',headSub:'rgba(11,42,74,.62)',pill:'#dff0fa',pillInk:'#065fae',ink:'#0b2a4a',sub:'rgba(11,42,74,.82)',faint:'rgba(11,42,74,.5)',line:'rgba(11,42,74,.16)',accent1:'#0877d8',accent2:'#0da8c7',offerInk:'#ffffff',mark1:'#0da8c7',mark2:'#0877d8',markInk:'#ffffff',cat:'#0877d8',price:'#c77400',cta1:'#0a4d8c',cta2:'#0da8c7',ctaInk:'#ffffff',badge1:'#ff5a3c',badge2:'#e63b3b',shadow:'rgba(11,42,74,.28)'},
+  bold:{panel:'#14181d',panel2:'#1f262f',bg1:'#252d37',bg2:'#11151a',deco:'#ffb020',headSub:'rgba(255,255,255,.8)',pill:'rgba(255,255,255,.12)',pillInk:'#ffd35c',ink:'#ffffff',sub:'rgba(255,255,255,.84)',faint:'rgba(255,255,255,.5)',line:'rgba(255,255,255,.18)',accent1:'#ffb020',accent2:'#ff8a3c',offerInk:'#231600',mark1:'#ffb020',mark2:'#ff8a3c',markInk:'#231600',cat:'#ffb020',price:'#ffb020',cta1:'#ffb020',cta2:'#ff8a3c',ctaInk:'#231600',badge1:'#ff5a3c',badge2:'#e63b3b',shadow:'rgba(0,0,0,.55)'}
 };
 var imgTpl='navy';
 function rrPath(ctx,x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
@@ -1439,129 +1441,129 @@ function drawDesigned(cb){
   var P=POSTER_TPLS[imgTpl]||POSTER_TPLS.navy;
   var prof=contentProfile(name,shop);
   var benefit=benefitIn||prof.benefit;
-  var MX=64, CW=S-MX*2, PH=612;
+  var MX=56, CW=S-MX*2;
   var discM=(' '+offer+' ').match(/(\d{1,3})\s*%/);
   var disc=discM?discM[1]:null;
-  /* nền panel dưới (phần nội dung) */
-  var pg=ctx.createLinearGradient(0,PH,0,S); pg.addColorStop(0,P.panel); pg.addColorStop(1,P.panel2);
-  ctx.fillStyle=pg; ctx.fillRect(0,0,S,S);
-  /* ===== VÙNG ẢNH: phủ toàn bộ bề ngang khung, nền là chính ảnh đó làm mờ để ảnh mọi tỉ lệ đều đầy khung mà không bị cắt mất sản phẩm ===== */
-  ctx.save(); ctx.beginPath(); ctx.rect(0,0,S,PH); ctx.clip();
-  ctx.fillStyle='#dfe7ee'; ctx.fillRect(0,0,S,PH);
+  /* ===== NỀN POSTER: gradient theo mẫu + quầng sáng trang trí sau thẻ ảnh (phong cách poster sản phẩm studio) ===== */
+  var bg=ctx.createLinearGradient(0,0,S*0.3,S);
+  bg.addColorStop(0,P.bg1); bg.addColorStop(1,P.bg2);
+  ctx.fillStyle=bg; ctx.fillRect(0,0,S,S);
+  ctx.save();
+  ctx.globalAlpha=.15; ctx.fillStyle=P.deco;
+  ctx.beginPath(); ctx.arc(S-40,110,215,0,7); ctx.fill();
+  ctx.globalAlpha=.09;
+  ctx.beginPath(); ctx.arc(16,S-170,250,0,7); ctx.fill();
+  ctx.restore();
+  /* ===== HEADER: logo chữ cái + tên shop + nhãn ngành hàng dạng pill ===== */
+  ctx.font='800 15px '+F;
+  var pillW=Math.min(ctx.measureText(prof.label).width+38,CW*0.52);
+  var mg=ctx.createLinearGradient(MX,40,MX+54,94); mg.addColorStop(0,P.mark1); mg.addColorStop(1,P.mark2);
+  ctx.save(); ctx.shadowColor='rgba(0,0,0,.28)'; ctx.shadowBlur=12; ctx.shadowOffsetY=4;
+  ctx.fillStyle=mg; rrPath(ctx,MX,40,54,54,15); ctx.fill(); ctx.restore();
+  ctx.fillStyle=P.markInk; ctx.font='900 28px '+F; ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillText((shop.charAt(0)||'M').toUpperCase(),MX+27,68);
+  ctx.textBaseline='alphabetic'; ctx.textAlign='left';
+  var nameMaxW=CW-70-pillW-22;
+  var ss=30; ctx.font='800 '+ss+'px '+F; ctx.fillStyle=P.ink;
+  while(ss>18 && ctx.measureText(shop.toUpperCase()).width>nameMaxW){ ss-=2; ctx.font='800 '+ss+'px '+F; }
+  ctx.fillText(fitLine(ctx,shop.toUpperCase(),nameMaxW),MX+70,68);
+  ctx.font='600 17px '+F; ctx.fillStyle=P.headSub;
+  ctx.fillText('Sản phẩm nổi bật hôm nay',MX+70,93);
+  ctx.fillStyle=P.pill; rrPath(ctx,S-MX-pillW,47,pillW,40,20); ctx.fill();
+  ctx.fillStyle=P.pillInk; ctx.font='800 15px '+F; ctx.textAlign='center';
+  ctx.fillText(fitLine(ctx,prof.label,pillW-24),S-MX-pillW/2,73);
+  ctx.textAlign='left';
+  /* ===== THẺ ẢNH SẢN PHẨM: bo góc lớn, đổ bóng mềm; ảnh nằm trọn trong thẻ trên nền mờ của chính ảnh đó nên không bị cắt mất sản phẩm ===== */
+  var cardY=126, cardH=472, cardR=34;
+  ctx.save(); ctx.shadowColor=P.shadow; ctx.shadowBlur=38; ctx.shadowOffsetY=16;
+  ctx.fillStyle='#ffffff'; rrPath(ctx,MX,cardY,CW,cardH,cardR); ctx.fill(); ctx.restore();
+  ctx.save(); rrPath(ctx,MX,cardY,CW,cardH,cardR); ctx.clip();
+  ctx.fillStyle='#dfe7ee'; ctx.fillRect(MX,cardY,CW,cardH);
   if(imgBitmap){
     var iw=imgBitmap.naturalWidth||imgBitmap.width, ih=imgBitmap.naturalHeight||imgBitmap.height;
-    var bsc=Math.max(S/iw,PH/ih)*1.12, bw=iw*bsc, bh=ih*bsc;
-    try{ ctx.filter='blur(26px) brightness(.82) saturate(1.05)'; }catch(e){}
-    ctx.drawImage(imgBitmap,(S-bw)/2,(PH-bh)/2,bw,bh);
+    var bsc=Math.max(CW/iw,cardH/ih)*1.15, bw=iw*bsc, bh=ih*bsc;
+    try{ ctx.filter='blur(24px) brightness(.85) saturate(1.05)'; }catch(e){}
+    ctx.drawImage(imgBitmap,MX+(CW-bw)/2,cardY+(cardH-bh)/2,bw,bh);
     try{ ctx.filter='none'; }catch(e){}
-    var sc=Math.min(S/iw,PH/ih), dw=iw*sc, dh=ih*sc, dx=(S-dw)/2, dy=(PH-dh)/2;
-    ctx.save(); ctx.shadowColor='rgba(0,0,0,.4)'; ctx.shadowBlur=36; ctx.shadowOffsetY=12;
-    ctx.fillStyle='#ffffff'; ctx.fillRect(dx,dy,dw,dh); ctx.restore();
-    ctx.drawImage(imgBitmap,dx,dy,dw,dh);
+    var sc=Math.min(CW/iw,cardH/ih), dw=iw*sc, dh=ih*sc;
+    ctx.drawImage(imgBitmap,MX+(CW-dw)/2,cardY+(cardH-dh)/2,dw,dh);
   }
-  /* phủ tối ở đầu ảnh để header luôn đọc rõ, và hoà màu ở chân ảnh vào panel */
-  var tg=ctx.createLinearGradient(0,0,0,170); tg.addColorStop(0,'rgba(3,18,36,.52)'); tg.addColorStop(1,'rgba(3,18,36,0)');
-  ctx.fillStyle=tg; ctx.fillRect(0,0,S,170);
-  var bg2=ctx.createLinearGradient(0,PH-110,0,PH); bg2.addColorStop(0,'rgba(0,0,0,0)'); bg2.addColorStop(1,P.panel);
-  ctx.fillStyle=bg2; ctx.fillRect(0,PH-110,S,110);
   ctx.restore();
-  /* vạch accent ngăn ảnh và panel */
-  var ag=ctx.createLinearGradient(MX,0,S-MX,0); ag.addColorStop(0,P.accent1); ag.addColorStop(1,P.accent2);
-  ctx.fillStyle=ag; ctx.fillRect(0,PH,S,5);
-  /* ===== HEADER TRÊN ẢNH: logo chữ cái + tên shop ===== */
-  var mg=ctx.createLinearGradient(MX,34,MX+56,90); mg.addColorStop(0,P.mark1); mg.addColorStop(1,P.mark2);
-  ctx.save(); ctx.shadowColor='rgba(0,0,0,.3)'; ctx.shadowBlur=14; ctx.shadowOffsetY=4;
-  ctx.fillStyle=mg; rrPath(ctx,MX,34,56,56,16); ctx.fill(); ctx.restore();
-  ctx.fillStyle=P.markInk; ctx.font='900 30px '+F; ctx.textAlign='center'; ctx.textBaseline='middle';
-  ctx.fillText((shop.charAt(0)||'M').toUpperCase(),MX+28,63);
-  ctx.textBaseline='alphabetic'; ctx.textAlign='left'; ctx.fillStyle='#ffffff';
-  var ss=31; ctx.font='800 '+ss+'px '+F;
-  while(ss>19 && ctx.measureText(shop.toUpperCase()).width>CW-300){ ss-=2; ctx.font='800 '+ss+'px '+F; }
-  ctx.fillText(fitLine(ctx,shop.toUpperCase(),CW-300),MX+72,62);
-  ctx.font='600 18px '+F; ctx.fillStyle='rgba(255,255,255,.85)';
-  ctx.fillText('Sản phẩm nổi bật hôm nay',MX+72,88);
-  ctx.textAlign='right'; ctx.fillStyle='rgba(255,255,255,.75)'; ctx.font='800 16px '+F;
-  ctx.fillText('POSTER SẢN PHẨM',S-MX,58);
-  ctx.font='600 16px '+F;
-  ctx.fillText('Chuẩn đăng Facebook · Zalo',S-MX,84);
-  ctx.textAlign='left';
-  /* ===== HUY HIỆU GIẢM GIÁ: đọc % từ chính ưu đãi khách nhập ===== */
+  ctx.strokeStyle=P.line; ctx.lineWidth=2; rrPath(ctx,MX,cardY,CW,cardH,cardR); ctx.stroke();
+  /* ===== HUY HIỆU GIẢM GIÁ: chồng lên góc thẻ ảnh, % đọc từ chính ưu đãi khách nhập ===== */
   if(disc){
-    ctx.save(); ctx.translate(S-138,196); ctx.rotate(-0.14);
-    ctx.shadowColor='rgba(0,0,0,.35)'; ctx.shadowBlur=20; ctx.shadowOffsetY=7;
-    var dg=ctx.createLinearGradient(-64,-64,64,64); dg.addColorStop(0,P.badge1); dg.addColorStop(1,P.badge2);
-    ctx.fillStyle=dg; ctx.beginPath(); ctx.arc(0,0,64,0,7); ctx.fill();
+    ctx.save(); ctx.translate(S-MX-16,cardY+6); ctx.rotate(-0.14);
+    ctx.shadowColor='rgba(0,0,0,.35)'; ctx.shadowBlur=18; ctx.shadowOffsetY=6;
+    var dg=ctx.createLinearGradient(-60,-60,60,60); dg.addColorStop(0,P.badge1); dg.addColorStop(1,P.badge2);
+    ctx.fillStyle=dg; ctx.beginPath(); ctx.arc(0,0,60,0,7); ctx.fill();
     ctx.shadowColor='transparent'; ctx.shadowBlur=0; ctx.shadowOffsetY=0;
     ctx.strokeStyle='rgba(255,255,255,.65)'; ctx.lineWidth=2; ctx.setLineDash([6,5]);
-    ctx.beginPath(); ctx.arc(0,0,53,0,7); ctx.stroke(); ctx.setLineDash([]);
+    ctx.beginPath(); ctx.arc(0,0,49,0,7); ctx.stroke(); ctx.setLineDash([]);
     ctx.fillStyle='#ffffff'; ctx.textAlign='center';
-    ctx.font='900 40px '+F; ctx.fillText('-'+disc+'%',0,4);
-    ctx.font='800 15px '+F; ctx.fillText('GIẢM NGAY',0,32);
+    ctx.font='900 37px '+F; ctx.fillText('-'+disc+'%',0,3);
+    ctx.font='800 14px '+F; ctx.fillText('GIẢM NGAY',0,29);
     ctx.restore(); ctx.textAlign='left';
   }
-  /* ===== RIBBON ƯU ĐÃI: pill chồng lên mép ảnh / panel ===== */
-  var contentTop=PH+(offer?54:34);
+  /* ===== RIBBON ƯU ĐÃI: pill chồng lên mép dưới thẻ ảnh ===== */
+  var zoneBottom=cardY+cardH, contentY;
   if(offer){
-    ctx.font='800 24px '+F;
-    var ow=Math.min(ctx.measureText(offer.toUpperCase()).width+92,CW);
+    ctx.font='800 23px '+F;
+    var ow=Math.min(ctx.measureText(offer.toUpperCase()).width+88,CW);
     var og=ctx.createLinearGradient(MX,0,MX+ow,0); og.addColorStop(0,P.accent1); og.addColorStop(1,P.accent2);
-    ctx.save(); ctx.shadowColor=P.shadow; ctx.shadowBlur=18; ctx.shadowOffsetY=6;
-    ctx.fillStyle=og; rrPath(ctx,MX,PH-25,ow,52,26); ctx.fill(); ctx.restore();
-    ctx.fillStyle=P.offerInk; ctx.beginPath(); ctx.arc(MX+27,PH+1,7,0,7); ctx.fill();
-    ctx.fillStyle=P.offerInk;
-    ctx.fillText(fitLine(ctx,offer.toUpperCase(),ow-84),MX+48,PH+10);
-  }
-  /* ===== PANEL NỘI DUNG: nhãn ngành hàng + tên sản phẩm theo đúng content ===== */
-  ctx.fillStyle=P.cat; ctx.font='800 19px '+F;
-  ctx.fillText(prof.label,MX,contentTop+18);
-  ctx.textAlign='right'; ctx.fillStyle=P.faint; ctx.font='600 16px '+F;
-  ctx.fillText('Thiết kế bởi Metal.AI',S-MX,contentTop+18);
-  ctx.textAlign='left';
+    ctx.save(); ctx.shadowColor=P.shadow; ctx.shadowBlur=16; ctx.shadowOffsetY=6;
+    ctx.fillStyle=og; rrPath(ctx,MX,zoneBottom-27,ow,54,27); ctx.fill(); ctx.restore();
+    ctx.fillStyle=P.offerInk; ctx.beginPath(); ctx.arc(MX+27,zoneBottom,7,0,7); ctx.fill();
+    ctx.fillText(fitLine(ctx,offer.toUpperCase(),ow-80),MX+46,zoneBottom+8);
+    contentY=zoneBottom+50;
+  } else contentY=zoneBottom+36;
+  /* ===== TÊN SẢN PHẨM + DÒNG LỢI ÍCH: dựng theo đúng content khách nhập ===== */
   var dispName=titleCaseVi(name);
-  var ns=54; ctx.font='900 '+ns+'px '+F;
+  var ns=56; ctx.font='900 '+ns+'px '+F;
   var lines=wrapLines(ctx,dispName,CW,2);
-  if(lines.length===1){ ns=58; ctx.font='900 '+ns+'px '+F; lines=wrapLines(ctx,dispName,CW,2); }
-  var lineH=Math.round(ns*1.18), titleTop=contentTop+40;
+  if(lines.length===1){ ns=62; ctx.font='900 '+ns+'px '+F; lines=wrapLines(ctx,dispName,CW,2); }
+  var lineH=Math.round(ns*1.18), titleTop=contentY+6;
   ctx.fillStyle=P.ink;
   lines.forEach(function(l,i){ ctx.fillText(l,MX,titleTop+ns+i*lineH); });
   var titleBottom=titleTop+ns+(lines.length-1)*lineH;
-  /* dòng lợi ích: ưu tiên điểm nổi bật khách nhập, không có thì lấy theo ngành hàng */
+  ctx.textAlign='right'; ctx.fillStyle=P.faint; ctx.font='600 15px '+F;
+  ctx.fillText('Thiết kế bởi Metal.AI',S-MX,titleTop+22);
+  ctx.textAlign='left';
   if(benefit){
-    drawCheck(ctx,MX+11,titleBottom+30,11,P.accent1,P.offerInk==='#ffffff'?'#ffffff':P.panel);
-    ctx.fillStyle=P.sub; ctx.font='500 22px '+F;
-    ctx.fillText(fitLine(ctx,benefit,CW-40),MX+34,titleBottom+38);
+    drawCheck(ctx,MX+11,titleBottom+32,11,P.accent1,(imgTpl==='light')?'#ffffff':P.bg2);
+    ctx.fillStyle=P.sub; ctx.font='500 21px '+F;
+    ctx.fillText(fitLine(ctx,benefit,CW-40),MX+34,titleBottom+40);
   }
-  /* ===== HÀNG GIÁ + NÚT INBOX (neo ở đáy panel) ===== */
+  /* ===== HÀNG GIÁ + NÚT INBOX ===== */
   var ctaTxt='INBOX NGAY';
-  ctx.font='800 26px '+F;
+  ctx.font='800 25px '+F;
   var ctaW=ctx.measureText(ctaTxt).width+118;
-  var ctaX=S-MX-ctaW, ctaY=S-168, ctaH=66;
+  var ctaX=S-MX-ctaW, ctaY=S-196, ctaH=64;
   if(price){
-    ctx.fillStyle=P.faint; ctx.font='700 16px '+F; ctx.fillText('GIÁ BÁN',MX,S-158);
-    var ps=54; ctx.font='900 '+ps+'px '+F;
-    while(ps>30 && ctx.measureText(price).width>CW-ctaW-36){ ps-=3; ctx.font='900 '+ps+'px '+F; }
-    ctx.fillStyle=P.price; ctx.fillText(price,MX,S-104);
+    ctx.fillStyle=P.faint; ctx.font='700 15px '+F; ctx.fillText('GIÁ BÁN',MX,ctaY+15);
+    var ps=52; ctx.font='900 '+ps+'px '+F;
+    while(ps>28 && ctx.measureText(price).width>CW-ctaW-34){ ps-=3; ctx.font='900 '+ps+'px '+F; }
+    ctx.fillStyle=P.price; ctx.fillText(price,MX,ctaY+64);
   } else {
-    ctx.fillStyle=P.faint; ctx.font='700 17px '+F;
-    ctx.fillText(fitLine(ctx,shop.toUpperCase(),CW-ctaW-36),MX,S-118);
+    ctx.fillStyle=P.sub; ctx.font='700 20px '+F;
+    ctx.fillText(fitLine(ctx,shop.toUpperCase(),CW-ctaW-34),MX,ctaY+40);
   }
   var cg=ctx.createLinearGradient(ctaX,0,ctaX+ctaW,0); cg.addColorStop(0,P.cta1); cg.addColorStop(1,P.cta2);
   ctx.save(); ctx.shadowColor=P.shadow; ctx.shadowBlur=18; ctx.shadowOffsetY=6;
-  ctx.fillStyle=cg; rrPath(ctx,ctaX,ctaY,ctaW,ctaH,33); ctx.fill(); ctx.restore();
+  ctx.fillStyle=cg; rrPath(ctx,ctaX,ctaY,ctaW,ctaH,32); ctx.fill(); ctx.restore();
   ctx.fillStyle=P.ctaInk;
-  ctx.beginPath(); ctx.arc(ctaX+34,ctaY+ctaH/2,13,0,7); ctx.fill();
+  ctx.beginPath(); ctx.arc(ctaX+33,ctaY+ctaH/2,13,0,7); ctx.fill();
   ctx.fillStyle=(imgTpl==='light')?'#0a4d8c':'#ffb020';
-  ctx.beginPath(); ctx.arc(ctaX+29,ctaY+ctaH/2-1,2.4,0,7); ctx.arc(ctaX+34,ctaY+ctaH/2-1,2.4,0,7); ctx.arc(ctaX+39,ctaY+ctaH/2-1,2.4,0,7); ctx.fill();
-  ctx.fillStyle=P.ctaInk; ctx.font='800 26px '+F; ctx.textAlign='center'; ctx.textBaseline='middle';
-  ctx.fillText(ctaTxt,ctaX+ctaW/2+16,ctaY+ctaH/2+1);
+  ctx.beginPath(); ctx.arc(ctaX+28,ctaY+ctaH/2-1,2.4,0,7); ctx.arc(ctaX+33,ctaY+ctaH/2-1,2.4,0,7); ctx.arc(ctaX+38,ctaY+ctaH/2-1,2.4,0,7); ctx.fill();
+  ctx.fillStyle=P.ctaInk; ctx.font='800 25px '+F; ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillText(ctaTxt,ctaX+ctaW/2+15,ctaY+ctaH/2+1);
   ctx.textBaseline='alphabetic'; ctx.textAlign='left';
   /* ===== HÀNG ĐIỂM TIN CẬY THEO NGÀNH HÀNG ===== */
-  ctx.fillStyle=P.line; ctx.fillRect(MX,S-72,CW,1.5);
-  var tfs=19; ctx.font='600 '+tfs+'px '+F;
+  ctx.fillStyle=P.line; ctx.fillRect(MX,S-88,CW,1.5);
+  var tfs=18; ctx.font='600 '+tfs+'px '+F;
   var tws=prof.trust.map(function(s){ return 34+ctx.measureText(s).width; });
   var tSum=tws.reduce(function(a,b){ return a+b; },0);
-  if(tSum>CW){ tfs=17; ctx.font='600 '+tfs+'px '+F; tws=prof.trust.map(function(s){ return 32+ctx.measureText(s).width; }); tSum=tws.reduce(function(a,b){ return a+b; },0); }
-  var tGap=Math.max((CW-tSum)/2,8), tx=MX, ty=S-34;
+  if(tSum>CW){ tfs=16; ctx.font='600 '+tfs+'px '+F; tws=prof.trust.map(function(s){ return 32+ctx.measureText(s).width; }); tSum=tws.reduce(function(a,b){ return a+b; },0); }
+  var tGap=Math.max((CW-tSum)/2,8), tx=MX, ty=S-44;
   prof.trust.forEach(function(s,i){
     drawCheck(ctx,tx+11,ty-7,11,P.mark2,P.markInk);
     ctx.fillStyle=P.sub; ctx.fillText(s,tx+32,ty);
@@ -1610,7 +1612,7 @@ function runImage(){
       outTitle.textContent=TOOL_TITLES.image;
       outBox.className='out-box'; outBox.innerHTML='';
       var wrap=document.createElement('div'); wrap.className='design-result';
-      wrap.innerHTML='<img class="designed" alt="Poster sản phẩm hoàn thiện Metal.AI dựng từ ảnh của bạn: ảnh phủ toàn khung, panel nội dung theo đúng sản phẩm gồm nhãn ngành hàng, tên sản phẩm, điểm nổi bật, ưu đãi, giá bán và nút inbox">'+
+      wrap.innerHTML='<img class="designed" alt="Poster sản phẩm hoàn thiện Metal.AI dựng từ ảnh của bạn: ảnh sản phẩm trong thẻ bo góc lớn trên nền thương hiệu, kèm nhãn ngành hàng, tên sản phẩm, điểm nổi bật, ưu đãi, giá bán và nút inbox">'+
         '<div class="design-caption"></div>'+
         '<div class="design-actions"><a class="btn" download="metal-ai-thiet-ke-anh.jpg">Tải ảnh đã thiết kế</a><button type="button" class="btn ghost" id="btnCopyCap">Chép caption đi kèm</button></div>'+
         '<div class="demo-done"><h4>Bạn vừa dùng xong lượt demo thiết kế ảnh (1 lần)</h4><p>Demo ảnh đến đây là đóng lại. Muốn thiết kế ảnh & viết content không giới hạn mỗi ngày theo đúng phong cách shop mình, bạn xem các gói bên dưới — hoặc để lại thông tin đăng ký, đội ngũ Metal.AI demo tiếp trực tiếp trên sản phẩm của bạn.</p><div class="row"><a class="btn" href="#san-pham">Xem sản phẩm & giá →</a><a class="btn ghost" href="#dang-ky">Đăng ký tư vấn miễn phí</a><button type="button" class="btn ghost" data-open-chat>Chat với An</button></div></div>';
@@ -1620,7 +1622,7 @@ function runImage(){
       outBox.appendChild(wrap);
       lastText=capText;
       btnCopy.hidden=false; btnVariant.hidden=true;
-      outCount.textContent='1 poster sản phẩm hoàn thiện 1080×1080 (ảnh phủ khung + panel nội dung theo sản phẩm) + caption hoàn chỉnh · Demo 1 lần đã dùng';
+      outCount.textContent='1 poster sản phẩm hoàn thiện 1080×1080 (thẻ ảnh studio trên nền thương hiệu + nội dung dựng theo đúng sản phẩm) + caption hoàn chỉnh · Demo 1 lần đã dùng';
       outTime.textContent='Tạo lúc '+new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'});
       publishPanel.className='publish'; linkedPack.className='linked-pack'; linkedPack.innerHTML='';
       document.getElementById('btnCopyCap').addEventListener('click',function(){ copyLastText('Đã chép caption — dán kèm ảnh vừa tải khi đăng Facebook nhé'); });
@@ -1775,7 +1777,7 @@ var NEED_INFO={
     steps:'nhập <b>sản phẩm/dịch vụ chính</b> → chọn <b>mục tiêu tuần này</b> → bấm <b>Lên lịch 7 ngày chi tiết</b> → bấm <b>“Xem thêm”</b> ở từng ngày để đọc bài viết hoàn chỉnh, chép từng bài hoặc chép cả tuần một lần',
     why:'trong gói, lịch content được lên theo đúng đợt bán, ngày lễ và sản phẩm thật của shop anh/chị, tuần nào cũng có sẵn thay vì lên thử một tuần như demo'},
   image:{label:'thiết kế ảnh sản phẩm để đăng bán', productId:'marketing', demo:'image', demoName:'Thiết kế ảnh sản phẩm',
-    solve:'Khách chỉ cần có ảnh sản phẩm chụp thật — AI dựng thành poster sản phẩm hoàn thiện: ảnh phủ toàn bộ khung trên (nền mờ là chính ảnh đó nên không bị cắt mất sản phẩm), panel dưới dựng theo đúng nội dung khách nhập gồm nhãn ngành hàng, tên sản phẩm, dòng lợi ích, giá tự định dạng, huy hiệu % giảm giá đọc từ ưu đãi và nút kêu gọi inbox, đồng thời viết sẵn caption đi kèm. Ra một poster vuông 1080×1080 tải về đăng được ngay.',
+    solve:'Khách chỉ cần có ảnh sản phẩm chụp thật — AI dựng thành poster sản phẩm hoàn thiện kiểu studio: ảnh nằm trọn trong thẻ bo góc lớn đổ bóng mềm trên nền thương hiệu (nền mờ trong thẻ là chính ảnh đó nên không bị cắt mất sản phẩm), huy hiệu % giảm giá đọc từ ưu đãi chồng lên góc thẻ, phía dưới là nội dung dựng theo đúng những gì khách nhập gồm tên sản phẩm viết hoa chuẩn tiêu đề, dòng lợi ích, giá tự định dạng, nút kêu gọi inbox và hàng điểm tin cậy theo ngành hàng, đồng thời viết sẵn caption đi kèm. Ra một poster vuông 1080×1080 tải về đăng được ngay.',
     steps:'chuẩn bị sẵn <b>1 ảnh sản phẩm rõ nét</b> → bấm chọn ảnh tải lên → điền <b>tên shop, tên sản phẩm, điểm nổi bật (không bắt buộc), ưu đãi, giá</b> → chọn <b>1 trong 3 mẫu poster</b> (Navy chuyên nghiệp / Trắng tối giản / Đậm nổi bật) → bấm <b>Thiết kế poster + viết caption ngay</b> → tải poster về và chép caption để đăng. Lưu ý nhỏ: demo thiết kế ảnh chỉ dùng được <b>1 lần</b> nên anh/chị chọn ảnh ưng ý nhất nhé',
     why:'bản đầy đủ thiết kế không giới hạn, theo đúng màu sắc và phong cách riêng của shop anh/chị'},
   video:{label:'làm video bán hàng (TikTok / Reels)', productId:'marketing', demo:'post', demoName:'Viết bài quảng cáo',
@@ -1829,9 +1831,9 @@ function detectProduct(text){
 
 /* ---------- Các đoạn tư vấn ---------- */
 var START_CHIPS=[
-  {label:'Tôi muốn AI viết bài quảng cáo mỗi ngày', act:'need', val:'content'},
-  {label:'Khách inbox nhiều, tôi trả lời không xuể', act:'need', val:'inbox'},
-  {label:'Hướng dẫn tôi dùng thử demo', act:'demoguide'}
+  {label:'AI viết bài quảng cáo giúp tôi', act:'need', val:'content'},
+  {label:'Tôi quá tải vì inbox khách', act:'need', val:'inbox'},
+  {label:'Hướng dẫn dùng thử demo', act:'demoguide'}
 ];
 function leadChips(){
   if(ctx.leadDeclined) return [];
@@ -1869,8 +1871,7 @@ function demoGuide(){
     {label:'Thử viết bài quảng cáo', act:'demo', val:'post'},
     {label:'Thử trả lời inbox', act:'demo', val:'inbox'},
     {label:'Thử lịch content 7 ngày', act:'demo', val:'calendar'},
-    {label:'Thử thiết kế ảnh sản phẩm', act:'demo', val:'image'},
-    {label:'An gợi ý giúp tôi nên thử gì', act:'askneed'}
+    {label:'Thử thiết kế ảnh sản phẩm', act:'demo', val:'image'}
   ]);
 }
 function openDemo(tool){
@@ -2130,7 +2131,7 @@ function bindChatOpeners(scope){
 bindChatOpeners(document);
 
 /* greeting */
-botSay('Dạ An chào anh/chị ạ! An là tư vấn viên của <b>Metal.AI</b>.<br><br>Anh/chị cứ nhắn tự do cho An: <b>mình đang bán gì, đang muốn AI đỡ việc gì nhất</b> (viết bài, trả lời inbox, làm ảnh, lên lịch đăng…) — An nghe xong sẽ tư vấn đúng việc đó và chỉ cách dùng thử demo ngay trên trang. Không cần để lại thông tin gì đâu ạ.<br><br>Anh/chị đang cần AI đỡ việc gì nhất ạ?', 300);
+botSay('Dạ An chào anh/chị ạ! An là tư vấn viên của <b>Metal.AI</b>.<br><br>Anh/chị cứ nhắn tự do cho An: <b>mình đang bán gì, đang muốn AI đỡ việc gì nhất</b> — An tư vấn đúng việc đó và chỉ cách dùng thử demo ngay trên trang, không cần để lại thông tin gì đâu ạ.', 300);
 setChips(START_CHIPS);
 
 /* bottom nav active state */

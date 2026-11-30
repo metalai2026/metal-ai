@@ -19,7 +19,7 @@
   --line:#C9E0F3; --line2:#9CC6EA;
   /* 1 gradient nhấn duy nhất cyan → xanh dương cho toàn trang */
   --grad:linear-gradient(115deg,#0ab0d6,#0a84d8 52%,#2456d6);
-  /* Màu nhấn chung cho cả 4 gói — phân biệt bằng số 01–04, không phân biệt bằng màu */
+  /* Màu nhấn mặc định; từng gói 01–04 có màu riêng theo cấp độ (khai ở khối .acc-1…acc-4 cuối stylesheet) */
   --acc:#0A77D8; --acc-soft:#E1F1FC; --acc-grad:var(--grad);
   --shadow:0 14px 38px rgba(13,71,130,.12); --shadow-lg:0 24px 56px rgba(13,71,130,.16);
   --green:#17875A; --amber:#b7791f; --red:#D64545;
@@ -161,8 +161,10 @@ section[id],.hero{scroll-margin-top:72px}
 .out-head h3{font-size:16px;margin:0}
 .out-actions{display:flex;gap:8px}
 .out-box{flex:1;border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:18px;font-size:14.5px;color:var(--ink2);white-space:pre-wrap;word-break:break-word;min-height:300px}
-.out-box.empty{display:grid;place-items:center;text-align:center;color:var(--muted2);white-space:normal}
-.out-box.empty .big{font-size:15px;font-weight:700;color:var(--muted);max-width:340px}
+.out-box.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--muted2);white-space:normal}
+.out-box.empty>div{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;max-width:440px;margin:0 auto}
+.out-box.empty .big{font-size:15px;font-weight:700;color:var(--muted);max-width:340px;text-align:center}
+.out-box.empty p{text-align:center;margin-left:auto;margin-right:auto}
 .out-box h4{margin:0 0 6px;font-size:14px;color:var(--navy)}
 .out-meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:12px;color:var(--muted2)}
 .linked-pack{margin-top:14px;background:var(--cyan-soft);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:13.5px;color:var(--ink2);display:none}
@@ -557,7 +559,7 @@ footer::before{content:'';position:absolute;top:-1px;left:0;right:0;height:2px;b
 .kicker-row{text-align:center}
 .kw{background:linear-gradient(115deg,#0891B2,#0A84D8 55%,#2456D6);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 8px rgba(62,201,232,.22))}
 
-/* --- Cả 4 gói dùng CHUNG 1 màu nhấn (--acc / --acc-grad khai báo ở :root) — phân biệt bằng số 01–04 --- */
+/* --- Các thành phần trong thẻ đọc màu nhấn từ --acc / --acc-grad của chính gói đó (màu từng gói khai ở khối acc-1…acc-4 cuối stylesheet) --- */
 /* Thẻ sản phẩm (prod) theo màu nhấn chung */
 .prod{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
 .prod.acc:before{background:var(--acc-grad)}
@@ -694,6 +696,26 @@ section{padding:64px 0}
 .btn,.pill,.chip,.tool-tab,.show-tab,.topnav a,.foot-top,.foot-col ul a{transition-timing-function:var(--ease)}
 @media (hover:hover){
   .prod:hover,.prod.acc:hover,.detail-card:hover,.detail-card.acc:hover,.hero-card:hover,.quiz:hover,.feedback-slot:hover,.faq details:hover{transform:none;border-color:rgba(10,132,216,.5);box-shadow:0 22px 48px rgba(13,71,130,.18),0 0 24px rgba(10,150,210,.18),inset 0 1px 0 rgba(255,255,255,.7)}
+}
+
+/* ================= MÀU THEO CẤP ĐỘ TỪNG GÓI (chỉ đổi màu nhấn, giữ nguyên template thẻ & nền sáng) =================
+   Gói 1 Kỹ năng Marketing: cyan · Gói 2 Trợ lý AI Marketing: xanh dương · Gói 3 Trợ lý AI Bán hàng: tím · Gói 4 Phòng ban Một người: vàng gold.
+   Áp đồng bộ: thẻ sản phẩm, thẻ chi tiết gói, ô chọn gói trong form, gợi ý quiz — tất cả đều đọc --acc của chính gói đó. */
+.acc-1{--acc:#07809E;--acc-soft:#E0F4F9;--acc-grad:linear-gradient(115deg,#0AB0D6,#07809E)}
+.acc-2{--acc:#0A6FD0;--acc-soft:#E1F1FC;--acc-grad:linear-gradient(115deg,#0A84D8,#2456D6)}
+.acc-3{--acc:#7C3AED;--acc-soft:#F0EAFB;--acc-grad:linear-gradient(115deg,#9333EA,#6D28D9)}
+.acc-4{--acc:#A96F0B;--acc-soft:#FAF0DA;--acc-grad:linear-gradient(115deg,#D99A1F,#B7791F)}
+/* Nút đăng ký trong thẻ sản phẩm + ô chọn gói dùng đúng màu gói */
+.prod.acc .cta-row .btn:not(.ghost){background:var(--acc-grad)}
+.prod-opt.acc input{accent-color:var(--acc)}
+.prod-opt.acc strong{color:var(--ink)}
+/* Gợi ý quiz nhuộm theo màu gói được gợi ý */
+.quiz-result.acc{background:var(--acc-soft);border:1px solid color-mix(in srgb, var(--acc) 38%, transparent)}
+.quiz-result.acc b{color:var(--acc)}
+.quiz-result.acc .btn{background:var(--acc-grad)}
+/* Hover phát sáng theo màu của chính gói đó */
+@media (hover:hover){
+  .prod.acc:hover,.detail-card.acc:hover{border-color:color-mix(in srgb, var(--acc) 55%, transparent);box-shadow:0 22px 48px color-mix(in srgb, var(--acc) 20%, transparent),0 0 24px color-mix(in srgb, var(--acc) 16%, transparent),inset 0 1px 0 rgba(255,255,255,.7)}
 }
 </style>
 <script>try{if(window.matchMedia&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){document.documentElement.classList.add('js-fx');}}catch(e){}</script>
@@ -2696,7 +2718,8 @@ document.querySelectorAll('#quizPills .pill').forEach(function(p){
     document.querySelectorAll('#quizPills .pill').forEach(function(x){x.classList.remove('active');});
     p.classList.add('active');
     var key=p.getAttribute('data-quiz'), box=document.getElementById('quizResult');
-    box.className='quiz-result show';
+    var quizAcc={skills:1,marketing:2,sales:3,setup:4}[key]||1;
+    box.className='quiz-result show acc acc-'+quizAcc;
     box.innerHTML=QUIZ_TXT[key]+'<br><button type="button" class="btn small" style="margin-top:10px" data-quiz-reg="'+key+'">Đăng ký gói gợi ý →</button>';
     box.querySelector('[data-quiz-reg]').addEventListener('click',function(){ preselectProduct(key); document.getElementById('dang-ky').scrollIntoView({behavior:reduce?'auto':'smooth'}); });
   });

@@ -71,12 +71,28 @@ h1,h2,h3{line-height:1.22;color:var(--navy)}
 .mini-demo .who{font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--cyan);margin-bottom:5px}
 .mini-demo + .mini-demo{margin-top:10px}
 .hero-card .go{margin-top:14px;width:100%}
-.ex-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
-.ex-tab{border:1px solid var(--line2);background:var(--surface2);color:var(--ink2);border-radius:999px;padding:8px 13px;font-size:12.5px;font-weight:800;cursor:pointer;min-height:38px}
-.ex-tab.active{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 8px 18px rgba(8,119,216,.22)}
-.ex-pane{display:none}
-.ex-pane.active{display:block}
-.ex-note{font-size:12px;color:var(--muted);margin:12px 0 0}
+.hc-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px}
+.hc-head h3{margin-bottom:0}
+.hc-badge{flex:none;background:#fff3d6;color:#7a5200;border:1px solid #f0d48a;font-size:11px;font-weight:800;border-radius:999px;padding:4px 10px;white-space:nowrap}
+@media (prefers-color-scheme: dark){.hc-badge{background:#3a2f10;color:#f5d67a;border-color:#6b5a1f}}
+.show-tabs{display:flex;gap:4px;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:12px}
+.show-tab{flex:1 1 0;min-width:0;border:0;background:transparent;border-radius:999px;padding:8px 4px;min-height:38px;font-size:12.5px;font-weight:800;color:var(--muted);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.show-tab.active{background:var(--grad);color:#fff;box-shadow:0 5px 14px rgba(8,119,216,.3)}
+.show-pane[hidden]{display:none}
+.show-tabs-more{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--surface2);border:1px solid var(--line);border-radius:18px;padding:4px;margin-bottom:8px}
+.show-tabs-more[hidden]{display:none}
+.show-tabs-more .show-tab{border-radius:14px}
+.show-more-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;border:1px dashed var(--line2);background:transparent;color:var(--blue-d);font-weight:800;font-size:13px;border-radius:999px;padding:9px 12px;min-height:40px;cursor:pointer;margin-bottom:12px}
+.show-more-btn:hover{background:var(--cyan-soft);border-color:var(--blue)}
+@media(max-width:720px){
+  .hero{padding-top:16px}
+  .hero-grid{gap:18px}
+  .hero p.lead{margin-bottom:12px}
+  .hero-card{padding:16px}
+  .hc-head{margin-bottom:8px}
+  .show-tabs{margin-bottom:8px}
+}
+@media(max-width:480px){.show-tab{font-size:11px;padding:8px 2px}}
 
 /* ---------- Buttons ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:13px 20px;background:var(--grad);color:#fff;font-weight:800;font-size:14px;cursor:pointer;text-decoration:none;box-shadow:0 10px 24px rgba(8,119,216,.22);transition:transform .18s,box-shadow .18s;min-height:48px}
@@ -277,7 +293,7 @@ section[id],.hero{scroll-margin-top:72px}
 .chat-panel .chat-head,.chat-panel .chat-input{flex:none}
 .chat-panel .chat-chips{flex:none}
 .chat-close{margin-left:auto;border:1px solid var(--line2);background:var(--surface);color:var(--ink2);width:38px;height:38px;min-height:38px;border-radius:50%;cursor:pointer;font-size:18px;line-height:1;flex:none}
-@media(max-width:720px){.chat-fab{bottom:86px;right:12px;height:58px;padding:6px 14px 6px 6px;gap:9px}.fab-icon{width:44px;height:44px}.fab-copy strong{font-size:13.5px}.fab-copy small{font-size:11px}.chat-panel{bottom:158px;right:12px;height:min(560px,calc(100dvh - 176px))}}
+@media(max-width:720px){.chat-fab{bottom:86px;right:12px;width:58px;height:58px;padding:6px;gap:0;justify-content:center}.fab-icon{width:44px;height:44px}.fab-copy{display:none}.fab-badge{right:0;top:-4px}.chat-panel{bottom:158px;right:12px;height:min(560px,calc(100dvh - 176px))}}
 @media(max-width:380px){.fab-copy small{display:none}.fab-copy strong{font-size:13px}}
 
 /* ---------- Products ---------- */
@@ -527,63 +543,96 @@ footer strong{color:var(--navy);font-size:19px}
         </div>
       </div>
       <div class="hero-card" aria-label="Ví dụ kết quả AI tạo ra">
-        <h3>Ví dụ demo — AI viết cho từng ngành</h3>
-        <div class="ex-tabs" role="tablist" aria-label="Ví dụ theo ngành">
-          <button type="button" class="ex-tab active" data-ex="ex-bedding" role="tab" aria-selected="true">Chăn ga</button>
-          <button type="button" class="ex-tab" data-ex="ex-fashion" role="tab" aria-selected="false">Thời trang</button>
-          <button type="button" class="ex-tab" data-ex="ex-spa" role="tab" aria-selected="false">Spa &amp; mỹ phẩm</button>
+        <div class="hc-head">
+          <h3>Ví dụ: AI viết bài cho 7 ngành khác nhau</h3>
+          <span class="hc-badge">Ví dụ demo</span>
         </div>
-        <div class="ex-pane active" id="ex-bedding" role="tabpanel">
+        <div class="show-tabs" role="tablist" aria-label="Chọn ngành để xem ví dụ">
+          <button type="button" class="show-tab active" data-show="bedding" role="tab" aria-selected="true">Chăn ga gối đệm</button>
+          <button type="button" class="show-tab" data-show="fashion" role="tab" aria-selected="false">Thời trang</button>
+          <button type="button" class="show-tab" data-show="spa" role="tab" aria-selected="false">Spa &amp; Mỹ phẩm</button>
+        </div>
+        <div class="show-tabs-more" id="showMoreTabs" hidden>
+          <button type="button" class="show-tab" data-show="food" role="tab" aria-selected="false">Đồ ăn &amp; Đồ uống</button>
+          <button type="button" class="show-tab" data-show="edu" role="tab" aria-selected="false">Giáo dục &amp; Đào tạo</button>
+          <button type="button" class="show-tab" data-show="home" role="tab" aria-selected="false">Gia dụng</button>
+          <button type="button" class="show-tab" data-show="finance" role="tab" aria-selected="false">Tài chính &amp; Kế toán</button>
+        </div>
+        <button type="button" class="show-more-btn" id="showMoreBtn" aria-expanded="false" aria-controls="showMoreTabs"><span>＋ Mở thêm ngành khác</span></button>
+        <div class="show-pane" data-show-pane="bedding" role="tabpanel">
           <div class="mini-demo">
             <div class="who">Khách nhập</div>
             “Bộ chăn ga cotton — giảm 20%, freeship” · ngành Chăn ga gối đệm · giọng Thân thiện
           </div>
           <div class="mini-demo">
             <div class="who">Metal.AI trả ra</div>
-            Một bài đăng Facebook hoàn chỉnh có câu mở đầu bắt trend, 3 lợi ích, ưu đãi và lời kêu gọi comment size giường để chốt đơn qua inbox.
+            “Đêm nào cũng trằn trọc vì nóng lưng, thử đổi sang chăn ga cotton xem sao 🌙 Chất cotton mềm mát, thấm hút tốt, nằm êm cả đêm không bí bách. Đợt này giảm 20% + freeship toàn quốc — comment size giường (1m6, 1m8 hay 2m) để shop tư vấn đúng bộ cho nhà mình nhé!”
           </div>
         </div>
-        <div class="ex-pane" id="ex-fashion" role="tabpanel">
+        <div class="show-pane" data-show-pane="fashion" role="tabpanel" hidden>
           <div class="mini-demo">
             <div class="who">Khách nhập</div>
-            “Áo khoác nỉ nữ — giảm 30%, còn đủ size S–XL” · ngành Thời trang · giọng Trẻ trung
+            “Đầm suông linen mùa hè — giảm 15%, freeship đơn từ 399K” · ngành Thời trang · giọng Thân thiện
           </div>
           <div class="mini-demo">
             <div class="who">Metal.AI trả ra</div>
-            Bài đăng gợi ý 3 cách phối áo khoác nỉ theo dáng người, bảng size rõ ràng và lời kêu gọi comment chiều cao + cân nặng để tư vấn size qua inbox.
+            “Nắng lên rồi, tủ đồ cần một chiếc đầm linen mặc mát cả ngày 🌿 Form suông che khuyết điểm, chất linen thoáng nhẹ không nhăn nhàu — đi làm hay đi chơi đều xinh. Tuần này giảm 15% + freeship đơn từ 399K, comment chiều cao &amp; cân nặng để shop tư vấn size chuẩn cho bạn nhé!”
           </div>
         </div>
-        <div class="ex-pane" id="ex-spa" role="tabpanel">
+        <div class="show-pane" data-show-pane="spa" role="tabpanel" hidden>
           <div class="mini-demo">
             <div class="who">Khách nhập</div>
-            “Serum dưỡng da ban đêm — tặng 1 mặt nạ khi đặt lịch trong tuần” · ngành Spa &amp; mỹ phẩm · giọng Nhẹ nhàng, tư vấn
+            “Serum vitamin C dưỡng sáng da — mua 1 tặng 1, freeship” · ngành Spa &amp; Mỹ phẩm · giọng Sang trọng
           </div>
           <div class="mini-demo">
             <div class="who">Metal.AI trả ra</div>
-            Bài đăng hướng dẫn ngắn gọn 3 bước dùng serum buổi tối, lịch chăm sóc mẫu 7 ngày và lời kêu gọi inbox đặt lịch tư vấn da miễn phí.
+            “Làn da xỉn màu sau những ngày nắng gắt cần được nâng niu đúng cách ✨ Serum vitamin C cô đặc giúp da sáng khỏe, đều màu và căng bóng sau mỗi lần dùng. Ưu đãi mua 1 tặng 1 kèm freeship — inbox để được tư vấn liệu trình hợp với làn da của bạn.”
           </div>
         </div>
-        <p class="ex-note">Các ví dụ trên là bản demo do AI tạo sẵn, chưa phải bài của khách thật.</p>
+        <div class="show-pane" data-show-pane="food" role="tabpanel" hidden>
+          <div class="mini-demo">
+            <div class="who">Khách nhập</div>
+            “Combo bánh tráng trộn + trà tắc — giảm 25%, giao nhanh trong ngày” · ngành Đồ ăn &amp; Đồ uống · giọng Thân thiện
+          </div>
+          <div class="mini-demo">
+            <div class="who">Metal.AI trả ra</div>
+            “Trời nóng thế này mà có ly trà tắc mát lạnh kèm bịch bánh tráng trộn cay cay thì hết sảy 🍋 Bánh tráng trộn tay trong ngày, topping đầy đặn, trà tắc pha chua ngọt vừa miệng, uống một ngụm là tỉnh cả người. Combo đang giảm 25% và giao nhanh trong ngày — comment “COMBO” để shop lên đơn giao tận nơi cho bạn nhé!”
+          </div>
+        </div>
+        <div class="show-pane" data-show-pane="edu" role="tabpanel" hidden>
+          <div class="mini-demo">
+            <div class="who">Khách nhập</div>
+            “Khóa học tiếng Anh giao tiếp online — tặng buổi học thử, ưu đãi học phí tháng này” · ngành Giáo dục &amp; Đào tạo · giọng Thân thiện
+          </div>
+          <div class="mini-demo">
+            <div class="who">Metal.AI trả ra</div>
+            “Học tiếng Anh mãi mà vẫn ngại mở miệng nói? Vấn đề thường không nằm ở ngữ pháp, mà ở chỗ chưa có môi trường luyện nói mỗi ngày 🎯 Khóa giao tiếp online đi theo lộ trình rõ ràng từng cấp độ, có giáo viên sửa phát âm và đồng hành suốt khóa. Tháng này tặng 1 buổi học thử miễn phí — comment “HỌC THỬ” để được xếp lịch và tư vấn lộ trình hợp với bạn.”
+          </div>
+        </div>
+        <div class="show-pane" data-show-pane="home" role="tabpanel" hidden>
+          <div class="mini-demo">
+            <div class="who">Khách nhập</div>
+            “Nồi chiên không dầu 5 lít — giảm 30%, bảo hành 12 tháng” · ngành Gia dụng · giọng Bán hàng mạnh
+          </div>
+          <div class="mini-demo">
+            <div class="who">Metal.AI trả ra</div>
+            “Chiên rán không cần canh dầu mỡ, bếp vẫn sạch bong ✨ Nồi chiên không dầu 5 lít nấu được nguyên con gà, chín đều hai mặt, ăn giòn mà không ngấy dầu, vệ sinh xong chỉ mất 1 phút. Đợt này giảm 30% kèm bảo hành 12 tháng chính hãng — comment “NỒI CHIÊN” để shop báo giá và giữ ưu đãi hôm nay cho bạn nhé!”
+          </div>
+        </div>
+        <div class="show-pane" data-show-pane="finance" role="tabpanel" hidden>
+          <div class="mini-demo">
+            <div class="who">Khách nhập</div>
+            “Dịch vụ kế toán trọn gói cho doanh nghiệp nhỏ — báo cáo thuế đúng hạn, phí minh bạch” · ngành Tài chính &amp; Kế toán · giọng Sang trọng
+          </div>
+          <div class="mini-demo">
+            <div class="who">Metal.AI trả ra</div>
+            “Cuối quý lại đau đầu vì sổ sách và hạn nộp báo cáo thuế? 📊 Dịch vụ kế toán trọn gói lo trọn từ chứng từ, kê khai đến báo cáo đúng hạn theo quy định hiện hành — số liệu rõ ràng, minh bạch, tra cứu lại bất cứ lúc nào, phí chốt ngay từ đầu không phát sinh mập mờ. Inbox để được tư vấn gói hợp với quy mô doanh nghiệp của bạn.”
+          </div>
+        </div>
         <a class="btn go" href="#trai-nghiem">Thử với sản phẩm của tôi ↓</a>
       </div>
     </div>
   </div>
-
-  <script>
-  /* Hero example tabs: Chăn ga / Thời trang / Spa & mỹ phẩm */
-  (function(){
-    var tabs=document.querySelectorAll('.ex-tab');
-    tabs.forEach(function(tab){
-      tab.addEventListener('click',function(){
-        tabs.forEach(function(t){t.classList.remove('active');t.setAttribute('aria-selected','false');});
-        document.querySelectorAll('.ex-pane').forEach(function(p){p.classList.remove('active');});
-        tab.classList.add('active');tab.setAttribute('aria-selected','true');
-        var pane=document.getElementById(tab.getAttribute('data-ex'));
-        if(pane) pane.classList.add('active');
-      });
-    });
-  })();
-  </script>
 
   <!-- PLAYGROUND -->
   <section id="trai-nghiem">
@@ -645,6 +694,9 @@ footer strong{color:var(--navy);font-size:19px}
                   <option>Mỹ phẩm & Spa</option>
                   <option>Chăn ga gối đệm</option>
                   <option>Đồ ăn & Đồ uống</option>
+                  <option>Gia dụng</option>
+                  <option>Tài chính & Kế toán</option>
+                  <option>Giáo dục & Đào tạo</option>
                   <option>Dịch vụ & Khóa học</option>
                   <option>Khác</option>
                 </select>
@@ -717,6 +769,9 @@ footer strong{color:var(--navy);font-size:19px}
                   <option>Mỹ phẩm & Spa</option>
                   <option>Chăn ga gối đệm</option>
                   <option>Đồ ăn & Đồ uống</option>
+                  <option>Gia dụng</option>
+                  <option>Tài chính & Kế toán</option>
+                  <option>Giáo dục & Đào tạo</option>
                   <option>Dịch vụ & Khóa học</option>
                   <option>Khác</option>
                 </select>
@@ -805,6 +860,9 @@ footer strong{color:var(--navy);font-size:19px}
                   <option>Mỹ phẩm & Spa</option>
                   <option>Chăn ga gối đệm</option>
                   <option>Đồ ăn & Đồ uống</option>
+                  <option>Gia dụng</option>
+                  <option>Tài chính & Kế toán</option>
+                  <option>Giáo dục & Đào tạo</option>
                   <option>Dịch vụ & Khóa học</option>
                   <option>Khác</option>
                 </select>
@@ -1369,6 +1427,33 @@ function resetOut(){
   document.getElementById('pubStep2').classList.remove('done');
 }
 document.querySelectorAll('.tool-tab').forEach(function(t){ t.addEventListener('click',function(){ switchTool(t.getAttribute('data-tool')); }); });
+
+/* ---------- Showcase ví dụ 7 ngành ở hero (3 tab chính + 4 tab mở thêm) ---------- */
+document.querySelectorAll('.show-tab').forEach(function(t){
+  t.addEventListener('click',function(){
+    var key=t.getAttribute('data-show');
+    document.querySelectorAll('.show-tab').forEach(function(x){
+      var on=x===t; x.classList.toggle('active',on); x.setAttribute('aria-selected',on?'true':'false');
+    });
+    document.querySelectorAll('.show-pane').forEach(function(p){
+      p.hidden = p.getAttribute('data-show-pane')!==key;
+    });
+  });
+});
+var showMoreBtn=document.getElementById('showMoreBtn');
+var showMoreTabs=document.getElementById('showMoreTabs');
+if(showMoreBtn && showMoreTabs){
+  showMoreBtn.addEventListener('click',function(){
+    var open=showMoreTabs.hidden;
+    showMoreTabs.hidden=!open;
+    showMoreBtn.setAttribute('aria-expanded',open?'true':'false');
+    showMoreBtn.querySelector('span').textContent=open?'− Thu gọn ngành khác':'＋ Mở thêm ngành khác';
+    if(!open && showMoreTabs.querySelector('.show-tab.active')){
+      var first=document.querySelector('.show-tab[data-show="bedding"]');
+      if(first) first.click();
+    }
+  });
+}
 var gotoWeb=document.getElementById('gotoWebsiteDemo');
 if(gotoWeb){ gotoWeb.addEventListener('click',function(){ switchTool('website'); var pg=document.querySelector('.playground'); if(pg) pg.scrollIntoView({behavior:reduce?'auto':'smooth'}); }); }
 
@@ -1458,6 +1543,9 @@ var INDUSTRY_POINTS={
   'Mỹ phẩm & Spa':['Thành phần rõ ràng, phù hợp dùng hằng ngày','Được tư vấn cách dùng theo tình trạng da của bạn','Theo dõi và đồng hành trong suốt quá trình sử dụng'],
   'Chăn ga gối đệm':['Chất liệu thoáng mát, nằm êm, dễ giặt và nhanh khô','Nhiều mẫu và đủ size giường 1m6 / 1m8 / 2m','Được tư vấn chọn size và màu hợp phòng ngủ của bạn'],
   'Đồ ăn & Đồ uống':['Làm mới mỗi ngày, nguyên liệu chọn trong ngày','Vị được chỉnh theo khẩu vị số đông, dễ ăn, dễ ghiền','Đóng gói sạch sẽ, giao tới nơi còn nguyên vẹn'],
+  'Gia dụng':['Bền bỉ, dễ dùng, tiết kiệm điện cho sinh hoạt cả nhà','Bảo hành chính hãng rõ ràng, có phiếu bảo hành đi kèm','Giao tận nhà và hướng dẫn sử dụng tận tình'],
+  'Tài chính & Kế toán':['Kê khai & báo cáo đúng hạn, đúng quy định hiện hành','Số liệu rõ ràng, minh bạch, tra cứu lại được bất cứ lúc nào','Có người phụ trách riêng, giải đáp tận tình khi cần'],
+  'Giáo dục & Đào tạo':['Lộ trình học rõ ràng theo từng cấp độ, bám sát mục tiêu của bạn','Giáo viên đồng hành, sửa bài và giải đáp trong suốt khóa học','Học linh hoạt theo thời gian của bạn, có buổi học thử trước khi đăng ký'],
   'Dịch vụ & Khóa học':['Lộ trình rõ ràng, học xong áp dụng được ngay vào việc thật','Có người đồng hành và giải đáp trong suốt quá trình','Cam kết hỗ trợ đến khi bạn làm được'],
   'Khác':['Chất lượng được kiểm tra kỹ trước khi giao tới tay bạn','Được tư vấn kỹ trước khi mua, không mua nhầm','Hỗ trợ sau bán hàng rõ ràng, liên hệ là có người trả lời']
 };
@@ -1466,6 +1554,9 @@ var HASHTAGS={
   'Mỹ phẩm & Spa':'#mypham #chamsocda #spa',
   'Chăn ga gối đệm':'#changagoidem #phongngudep #giacngon',
   'Đồ ăn & Đồ uống':'#doanngon #anuong #foodreview',
+  'Gia dụng':'#giadung #nhabepthongminh #tienichgiadinh',
+  'Tài chính & Kế toán':'#ketoan #baocaothue #doanhnghiepnho',
+  'Giáo dục & Đào tạo':'#giaoduc #khoahoc #hoctap',
   'Dịch vụ & Khóa học':'#khoahoc #phattrienbanthan #dichvu',
   'Khác':'#muasamonline #shoptot #dealhot'
 };
@@ -1883,12 +1974,14 @@ function titleCaseVi(s){
 /* Đọc đúng content khách nhập để dựng poster theo ngành hàng đó, không dùng một khuôn cho mọi sản phẩm */
 function contentProfile(name,shop){
   var t=(name+' '+shop).toLowerCase();
-  if(/sách|tài liệu|kế toán|khóa học|khóa|học|đào tạo|academy|trung tâm|giáo trình|tuyển sinh/.test(t)) return {label:'SÁCH & TÀI LIỆU CHUYÊN NGÀNH',benefit:'Nội dung biên soạn thực tế — học xong áp dụng ngay vào công việc',trust:['Nội dung chuẩn chuyên môn','Học xong áp dụng ngay','Tư vấn chọn đúng tài liệu']};
+  if(/kế toán|thuế|tài chính|báo cáo thuế|sổ sách/.test(t)) return {label:'TÀI CHÍNH & KẾ TOÁN',benefit:'Kê khai & báo cáo đúng hạn, số liệu rõ ràng — minh bạch ngay từ đầu',trust:['Đúng hạn, đúng quy định','Số liệu minh bạch','Người phụ trách riêng']};
+  if(/sách|tài liệu|khóa học|khóa|học|đào tạo|academy|trung tâm|giáo trình|tuyển sinh/.test(t)) return {label:'SÁCH & TÀI LIỆU CHUYÊN NGÀNH',benefit:'Nội dung biên soạn thực tế — học xong áp dụng ngay vào công việc',trust:['Nội dung chuẩn chuyên môn','Học xong áp dụng ngay','Tư vấn chọn đúng tài liệu']};
   if(/chăn|ga gối|gối|đệm|nệm|drap/.test(t)) return {label:'CHĂN GA GỐI ĐỆM',benefit:'Chất liệu thoáng mát, nằm êm — đổi trả dễ nếu chưa ưng',trust:['Ảnh thật 100%','Đổi size tận nơi','Freeship đơn hôm nay']};
   if(/serum|mỹ phẩm|kem|spa|chăm sóc da|son|skincare|làm đẹp/.test(t)) return {label:'MỸ PHẨM & CHĂM SÓC DA',benefit:'Hàng chính hãng, tư vấn đúng loại da trước khi chốt đơn',trust:['Chính hãng 100%','Tư vấn đúng loại da','Hỗ trợ sau bán hàng']};
   if(/áo|quần|váy|đầm|thời trang|giày|dép|túi xách|fashion/.test(t)) return {label:'THỜI TRANG',benefit:'Form chuẩn như ảnh, chất vải đẹp — nhận hàng kiểm tra trước',trust:['Ảnh thật 100%','Đổi size dễ dàng','Kiểm tra khi nhận hàng']};
   if(/ăn|uống|trà|cà phê|cafe|bánh|thực phẩm|nhà hàng|quán|đồ uống/.test(t)) return {label:'ẨM THỰC & ĐỒ UỐNG',benefit:'Làm mới mỗi ngày, nguyên liệu sạch — giao nhanh còn nóng',trust:['Nguyên liệu tươi sạch','Đóng gói cẩn thận','Giao nhanh trong ngày']};
   if(/điện thoại|laptop|máy tính|điện máy|phụ kiện|tai nghe|đồng hồ/.test(t)) return {label:'CÔNG NGHỆ & PHỤ KIỆN',benefit:'Hàng chính hãng, bảo hành đầy đủ — test máy kỹ trước khi giao',trust:['Chính hãng 100%','Bảo hành đầy đủ','Hỗ trợ kỹ thuật tận tâm']};
+  if(/gia dụng|nồi chiên|nồi cơm|máy xay|hút bụi|quạt điện|ấm siêu tốc|bếp từ|máy lọc nước/.test(t)) return {label:'ĐỒ GIA DỤNG',benefit:'Bền bỉ, dễ dùng cho cả nhà — bảo hành chính hãng rõ ràng',trust:['Bảo hành chính hãng','Giao hàng tận nhà','Đổi trả dễ dàng']};
   return {label:'SẢN PHẨM NỔI BẬT HÔM NAY',benefit:'Ảnh thật từ shop, tư vấn kỹ đúng nhu cầu trước khi chốt đơn',trust:['Ảnh thật 100%','Tư vấn tận tâm','Hỗ trợ sau bán hàng']};
 }
 function drawDesigned(cb){
@@ -2116,6 +2209,9 @@ var WEB_IND_PAL={
   'Mỹ phẩm & Spa':{p:'#a85d78',d:'#4a2436',a:'#f2c14e',s:'#faf0f2'},
   'Chăn ga gối đệm':{p:'#0f5e6b',d:'#07303a',a:'#ffc53d',s:'#e9f6f7'},
   'Đồ ăn & Đồ uống':WEB_PALS.orange,
+  'Gia dụng':WEB_PALS.green,
+  'Tài chính & Kế toán':WEB_PALS.charcoal,
+  'Giáo dục & Đào tạo':WEB_PALS.blue,
   'Dịch vụ & Khóa học':WEB_PALS.blue,
   'Khác':WEB_PALS.blue
 };

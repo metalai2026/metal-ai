@@ -13,7 +13,7 @@
 <style>
 :root{
   --bg:#f2f8fc; --bg2:#eaf4fb; --surface:#ffffff; --surface2:#f6fbff;
-  --ink:#0e2c47; --ink2:#234a6b; --muted:#5d7c95; --muted2:#7f9cb2;
+  --ink:#0e2c47; --ink2:#234a6b; --muted:#4e7089; --muted2:#688aa1;
   --navy:#062b59; --blue:#0877d8; --blue-d:#065fae; --cyan:#0da8c7; --cyan-soft:#e2f6fb;
   --line:#d6e9f5; --line2:#bcdcf2;
   --grad:linear-gradient(115deg,#0756b5,#078bd8 58%,#17b3d4);
@@ -297,7 +297,7 @@ section[id],.hero{scroll-margin-top:72px}
 @media(max-width:380px){.fab-copy small{display:none}.fab-copy strong{font-size:13px}}
 
 /* ---------- Products ---------- */
-#san-pham{background:linear-gradient(180deg,transparent,var(--bg2) 18%,var(--bg2) 82%,transparent)}
+#san-pham{background:linear-gradient(180deg,transparent,color-mix(in srgb, var(--bg2) 84%, transparent) 18%,color-mix(in srgb, var(--bg2) 84%, transparent) 82%,transparent)}
 .quiz{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:20px 22px;margin-bottom:26px}
 .quiz h3{font-size:16px;margin-bottom:6px}
 .quiz p{font-size:13.5px;color:var(--muted);margin-bottom:14px}
@@ -403,7 +403,7 @@ section[id],.hero{scroll-margin-top:72px}
 .chat-input button{flex:none}
 
 /* ---------- Register form ---------- */
-#dang-ky{background:linear-gradient(180deg,transparent,var(--bg2) 20%,transparent)}
+#dang-ky{background:linear-gradient(180deg,transparent,color-mix(in srgb, var(--bg2) 84%, transparent) 20%,transparent)}
 .reg-box{max-width:880px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow-lg);padding:30px}
 @media(max-width:560px){.reg-box{padding:22px 16px}}
 .reg-box h2{font-size:clamp(23px,3.2vw,32px);font-weight:900;text-transform:uppercase;text-align:center;margin-bottom:6px}
@@ -511,9 +511,118 @@ footer strong{color:var(--navy);font-size:19px}
   *,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
   .reveal{opacity:1;transform:none}
 }
+
+/* ================= NỀN AI ĐỘNG · KICKER · MÀU NHẤN TỪNG GÓI · TỐI ƯU UI/UX ================= */
+/* --- Lớp nền động toàn trang: quầng sáng gradient trôi chậm (canvas neural ở JS cuối trang) --- */
+.bg-orbs{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.bg-net{position:fixed;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
+.bg-orb{position:absolute;border-radius:50%;will-change:transform}
+.bg-orb.o1{width:54vw;height:54vw;min-width:360px;min-height:360px;left:-15vw;top:-18vw;background:radial-gradient(circle at 38% 38%,rgba(23,179,212,.22),rgba(23,179,212,0) 66%);animation:orbA 27s ease-in-out infinite alternate}
+.bg-orb.o2{width:46vw;height:46vw;min-width:320px;min-height:320px;right:-13vw;top:34vh;background:radial-gradient(circle at 55% 45%,rgba(8,119,216,.17),rgba(8,119,216,0) 66%);animation:orbB 34s ease-in-out infinite alternate}
+.bg-orb.o3{width:40vw;height:40vw;min-width:300px;min-height:300px;left:26vw;bottom:-22vw;background:radial-gradient(circle at 50% 50%,rgba(122,90,245,.11),rgba(122,90,245,0) 66%);animation:orbC 39s ease-in-out infinite alternate}
+@keyframes orbA{from{transform:translate(0,0) scale(1)}to{transform:translate(6vw,5vh) scale(1.14)}}
+@keyframes orbB{from{transform:translate(0,0) scale(1.08)}to{transform:translate(-5vw,-4vh) scale(.94)}}
+@keyframes orbC{from{transform:translate(0,0) scale(.95)}to{transform:translate(-4vw,-6vh) scale(1.1)}}
+@media(max-width:720px){.bg-orb{opacity:.5}.bg-orb.o1{animation-duration:42s}.bg-orb.o2{animation-duration:50s}.bg-orb.o3{display:none}}
+/* Điện thoại: nén hero để huy hiệu "Ví dụ demo", hàng tab và nút "Mở thêm ngành khác" nằm trọn phía trên vùng nút chat nổi + thanh điều hướng đáy ngay từ màn hình đầu */
+@media(max-width:720px){
+  .hero{padding-top:10px}
+  .hero .sec-kicker{margin-bottom:10px;padding:5px 12px}
+  .hero h1{font-size:25px;margin-bottom:10px}
+  .hero p.lead{font-size:14.5px;line-height:1.55;margin-bottom:12px}
+  .hero-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:2px}
+  .hero-steps .step{flex-direction:column;align-items:center;text-align:center;gap:6px;padding:10px 6px;border-radius:16px;font-size:12px;line-height:1.35}
+  .hero-steps .step b{width:24px;height:24px;font-size:12px}
+  .hero-grid{gap:14px}
+  .hero-card{padding:14px}
+  .hc-head{margin-bottom:6px}
+  .show-tabs{margin-bottom:6px}
+  .show-more-btn{margin-bottom:8px;scroll-margin-bottom:110px}
+  .show-tab{scroll-margin-bottom:110px}
+}
+
+/* --- Nhãn chủ đề (kicker) phía trên tiêu đề + từ khóa gradient phát sáng nhẹ --- */
+.sec-kicker{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:900;letter-spacing:1.6px;text-transform:uppercase;color:var(--blue-d);background:var(--cyan-soft);border:1px solid var(--line2);border-radius:999px;padding:6px 13px;margin:0 0 14px}
+.sec-kicker::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--cyan);flex:none;animation:kickPulse 2.4s ease-in-out infinite}
+@keyframes kickPulse{0%,100%{box-shadow:0 0 0 2px rgba(13,168,199,.25)}50%{box-shadow:0 0 0 5px rgba(13,168,199,.04)}}
+.kicker-row{text-align:center}
+.kw{background:linear-gradient(115deg,#0756b5,#078bd8 55%,#17b3d4);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 9px rgba(13,168,199,.30))}
+@media (prefers-color-scheme: dark){
+  .sec-kicker{color:#7cc7f2}
+  .kw{background-image:linear-gradient(115deg,#63b8f7,#3ec9e8 55%,#57e6cf);filter:drop-shadow(0 2px 10px rgba(62,201,232,.35))}
+}
+
+/* --- Màu nhấn riêng cho từng gói (giữ tông navy/cyan chung, khác sắc độ) --- */
+.acc-1{--acc:#0786a3;--acc-soft:#e0f5fa;--acc-grad:linear-gradient(115deg,#0786a3,#0fb3d9)}
+.acc-2{--acc:#0877d8;--acc-soft:#e2f0fc;--acc-grad:linear-gradient(115deg,#0756b5,#0a8fe0)}
+.acc-3{--acc:#6a4bd8;--acc-soft:#eeeafd;--acc-grad:linear-gradient(115deg,#5f43c9,#8f6bf2)}
+.acc-4{--acc:#a97c05;--acc-soft:#fbf0cd;--acc-grad:linear-gradient(115deg,#c9930a,#eda912)}
+@media (prefers-color-scheme: dark){
+  .acc-1{--acc:#2ec5e8;--acc-soft:#0d3242}
+  .acc-2{--acc:#4aa8f0;--acc-soft:#0e3355}
+  .acc-3{--acc:#a78bfa;--acc-soft:#241d4d}
+  .acc-4{--acc:#eec25a;--acc-soft:#3d2f0d}
+}
+/* Thẻ sản phẩm (prod) theo màu gói */
+.prod{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.prod.acc:before{background:var(--acc-grad)}
+.prod.acc .tag{color:var(--acc)}
+.prod.acc .price-box .price{color:var(--acc)}
+.prod.acc .price-box .save{background:var(--acc-soft);color:var(--acc)}
+.prod.acc .feats li svg{stroke:var(--acc)}
+.prod-chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 15px}
+.prod-chips span{font-size:11px;font-weight:800;letter-spacing:.2px;padding:5px 10px;border-radius:999px;background:var(--acc-soft);color:var(--acc);border:1px solid color-mix(in srgb, var(--acc) 32%, transparent)}
+/* Thẻ chi tiết sản phẩm theo màu gói */
+.detail-card{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.detail-card.acc::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--acc-grad);z-index:2}
+.detail-card.acc .detail-num{background:var(--acc-grad);box-shadow:0 10px 22px color-mix(in srgb, var(--acc) 35%, transparent)}
+.detail-card.acc .detail-title .kicker{color:var(--acc)}
+.detail-card.acc .detail-price .now{color:var(--acc)}
+.detail-card.acc .detail-price .save2{background:var(--acc-soft);color:var(--acc)}
+.detail-card.acc .detail-col ul li::before{background:var(--acc)}
+.detail-card.acc .detail-col h4 span{background:var(--acc-soft)}
+.detail-card.acc .detail-col h4 span svg{stroke:var(--acc)}
+.detail-card.acc .detail-foot .btn:not(.ghost){background:var(--acc-grad)}
+/* Ô chọn sản phẩm trong form đăng ký theo màu gói */
+.prod-opt.acc small{color:var(--acc)}
+.prod-opt.acc:has(input:checked){border-color:var(--acc);background:var(--acc-soft)}
+
+/* --- Nhịp section thoáng hơn + thẻ nâng lên khi di chuột (chỉ thiết bị có hover) --- */
+section{padding:58px 0}
+.sec-head{margin-bottom:30px}
+@media(max-width:720px){section{padding:42px 0}}
+@media (hover:hover){
+  .prod:hover{transform:translateY(-4px)}
+  .prod.acc:hover{border-color:var(--acc);box-shadow:0 22px 46px color-mix(in srgb, var(--acc) 24%, transparent)}
+  .detail-card:hover{transform:translateY(-4px)}
+  .detail-card.acc:hover{border-color:var(--acc);box-shadow:0 22px 48px color-mix(in srgb, var(--acc) 20%, transparent)}
+  .hero-card,.quiz{transition:transform .25s ease,box-shadow .25s ease}
+  .hero-card:hover,.quiz:hover{transform:translateY(-3px)}
+  .feedback-slot{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+  .feedback-slot:hover{transform:translateY(-3px);border-color:var(--cyan);box-shadow:var(--shadow)}
+  .faq details{transition:border-color .2s ease,box-shadow .2s ease}
+  .faq details:hover{border-color:var(--line2);box-shadow:var(--shadow)}
+}
+
+/* --- Nút bấm & trạng thái tương tác rõ ràng hơn --- */
+.btn{transition:transform .18s ease,box-shadow .18s ease,filter .18s ease}
+.btn:hover{filter:brightness(1.05)}
+.btn.ghost:hover{border-color:var(--blue);background:var(--cyan-soft);filter:none}
+.pill{transition:background .18s ease,color .18s ease,border-color .18s ease}
+.pill:hover{border-color:var(--blue);color:var(--blue-d)}
+.chip{transition:border-color .18s ease,color .18s ease,background .18s ease}
+.show-tab{transition:background .18s ease,color .18s ease}
+.tool-tab{transition:color .18s ease,background .18s ease}
+.topnav a{transition:background .18s ease,color .18s ease}
+a:focus-visible,button:focus-visible,summary:focus-visible,[role="tab"]:focus-visible,.prod-opt:focus-visible{outline:3px solid rgba(8,119,216,.55);outline-offset:2px}
+@media (prefers-color-scheme: dark){a:focus-visible,button:focus-visible,summary:focus-visible,[role="tab"]:focus-visible,.prod-opt:focus-visible{outline-color:rgba(62,201,232,.7)}}
 </style>
 </head>
 <body>
+
+<!-- Lớp nền AI động: quầng sáng trôi + mạng neural (canvas), nằm dưới mọi nội dung -->
+<div class="bg-orbs" aria-hidden="true"><span class="bg-orb o1"></span><span class="bg-orb o2"></span><span class="bg-orb o3"></span></div>
+<canvas class="bg-net" id="bgNet" aria-hidden="true"></canvas>
 
 <header class="appbar">
   <div class="wrap appbar-in">
@@ -534,7 +643,8 @@ footer strong{color:var(--navy);font-size:19px}
   <div class="hero">
     <div class="wrap hero-grid">
       <div>
-        <h1>Đừng chỉ nghe về AI.<br><span class="blue">Hãy thử cho AI làm việc</span> <span class="cyan">trên sản phẩm của bạn.</span></h1>
+        <span class="sec-kicker">Metal.AI · Trải nghiệm trực tiếp</span>
+        <h1>Đừng chỉ nghe về AI.<br><span class="kw">Hãy thử cho AI làm việc</span> <span class="cyan">trên sản phẩm của bạn.</span></h1>
         <p class="lead">Nhập tên shop &amp; sản phẩm của bạn — Metal.AI làm thử ngay 5 việc mỗi ngày: viết bài quảng cáo, trả lời inbox, lên lịch content 7 ngày có sẵn bài hoàn chỉnh, thiết kế poster từ ảnh bạn tải lên <em>(demo 1 lần)</em> và dựng website demo 6 section khớp màu &amp; hình sản phẩm. Xem ngay tại đây — hợp thì chọn gói, chưa hợp cứ mang mẫu về dùng. Website demo chỉ để xem trước, website thật nằm trong gói Phòng ban Một người.</p>
         <div class="hero-steps">
           <span class="step"><b>1</b> Nhập tên shop & sản phẩm của bạn</span>
@@ -638,7 +748,8 @@ footer strong{color:var(--navy);font-size:19px}
   <section id="trai-nghiem">
     <div class="wrap">
       <div class="sec-head reveal">
-        <h2>Trải nghiệm <span class="blue">Metal.AI trực tiếp</span></h2>
+        <span class="sec-kicker">Dùng thử miễn phí · 5 công cụ AI</span>
+        <h2>Trải nghiệm <span class="kw">Metal.AI trực tiếp</span></h2>
         <p>Chọn một công cụ bên dưới và thử ngay trên sản phẩm của bạn.</p>
       </div>
 
@@ -952,7 +1063,8 @@ footer strong{color:var(--navy);font-size:19px}
   <section id="san-pham">
     <div class="wrap">
       <div class="sec-head reveal">
-        <h2>4 sản phẩm <span class="blue">Metal.AI</span></h2>
+        <span class="sec-kicker">Bảng giá · Chọn gói theo nhu cầu</span>
+        <h2>4 sản phẩm <span class="kw">Metal.AI</span></h2>
         <p>Từ nền tảng kỹ năng đến hệ thống phòng ban AI một người. Bạn vừa thử phần nổi của tảng băng — mỗi gói dưới đây là phần AI làm việc thật, đều đặn mỗi ngày cho shop của bạn.</p>
       </div>
 
@@ -976,14 +1088,15 @@ footer strong{color:var(--navy);font-size:19px}
   <section id="chi-tiet-san-pham">
     <div class="wrap">
       <div class="sec-head reveal">
-        <h2>Mô tả chi tiết <span class="blue">4 sản phẩm Metal.AI</span></h2>
+        <span class="sec-kicker">Đi sâu vào từng gói</span>
+        <h2>Mô tả chi tiết <span class="kw">4 sản phẩm Metal.AI</span></h2>
         <p>Không chỉ là bảng giá — mỗi gói dưới đây đang thu gọn phần chi tiết: bấm <strong>“Xem thêm chi tiết”</strong> ở từng gói để mở ra đầy đủ phần dành cho ai, bạn nhận được những gì cụ thể và dùng vào việc hằng ngày ra sao. Đọc kỹ rồi chọn gói, hoặc nhắn cho An ở góc màn hình để được gợi ý đúng trường hợp của bạn.</p>
       </div>
 
       <div class="detail-list">
 
         <!-- 01 -->
-        <article class="detail-card reveal">
+        <article class="detail-card reveal acc acc-1">
           <div class="detail-top">
             <div class="detail-num">01</div>
             <div class="detail-title">
@@ -1024,7 +1137,7 @@ footer strong{color:var(--navy);font-size:19px}
         </article>
 
         <!-- 02 -->
-        <article class="detail-card reveal">
+        <article class="detail-card reveal acc acc-2">
           <div class="detail-top">
             <div class="detail-num">02</div>
             <div class="detail-title">
@@ -1066,7 +1179,7 @@ footer strong{color:var(--navy);font-size:19px}
         </article>
 
         <!-- 03 -->
-        <article class="detail-card reveal">
+        <article class="detail-card reveal acc acc-3">
           <div class="detail-top">
             <div class="detail-num">03</div>
             <div class="detail-title">
@@ -1107,7 +1220,7 @@ footer strong{color:var(--navy);font-size:19px}
         </article>
 
         <!-- 04 -->
-        <article class="detail-card reveal">
+        <article class="detail-card reveal acc acc-4">
           <div class="detail-top">
             <div class="detail-num">04</div>
             <div class="detail-title">
@@ -1162,7 +1275,8 @@ footer strong{color:var(--navy);font-size:19px}
   <section id="feedback">
     <div class="wrap">
       <div class="sec-head reveal">
-        <h2>Feedback của <span class="blue">người dùng</span></h2>
+        <span class="sec-kicker">Phản hồi từ người dùng</span>
+        <h2>Feedback của <span class="kw">người dùng</span></h2>
         <p>Ảnh chụp phản hồi thật từ khách hàng đã trải nghiệm Metal.AI — khu vực này đã chừa sẵn 10 vị trí để đăng ảnh ngay khi có.</p>
       </div>
       <div class="feedback-grid reveal" id="feedbackGrid" aria-label="Thư viện ảnh feedback của người dùng">
@@ -1191,7 +1305,8 @@ footer strong{color:var(--navy);font-size:19px}
   <section id="dang-ky">
     <div class="wrap">
       <div class="reg-box reveal">
-        <h2>Đăng ký <span class="blue">tư vấn & nhận demo</span></h2>
+        <div class="kicker-row"><span class="sec-kicker">Tư vấn 1-1 · Miễn phí</span></div>
+        <h2>Đăng ký <span class="kw">tư vấn & nhận demo</span></h2>
         <p class="intro">Để lại thông tin, đội ngũ Metal.AI liên hệ tư vấn 1-1 và demo trực tiếp trên sản phẩm của bạn — miễn phí, không ràng buộc.</p>
         <div class="form-status" id="formStatus" role="status"></div>
         <form id="regForm" novalidate>
@@ -1237,7 +1352,8 @@ footer strong{color:var(--navy);font-size:19px}
   <section>
     <div class="wrap">
       <div class="sec-head reveal" style="text-align:center;margin-left:auto;margin-right:auto">
-        <h2>Câu hỏi <span class="blue">thường gặp</span></h2>
+        <span class="sec-kicker">Giải đáp thắc mắc</span>
+        <h2>Câu hỏi <span class="kw">thường gặp</span></h2>
       </div>
       <div class="faq reveal">
         <details><summary>Tôi đăng bài AI viết lên Facebook của mình bằng cách nào?</summary><p>Ngay trong công cụ viết bài ở đầu trang: nhập tên shop và sản phẩm của bạn, AI viết bài mang đúng tên shop. Viết xong, khung kết quả hướng dẫn từng bước — bấm “Chép bài viết”, rồi bấm “Mở Facebook”, dán vào ô đăng bài trên trang cá nhân hoặc fanpage của bạn và bấm Đăng. Toàn bộ chưa tới 1 phút và không cần đăng nhập gì thêm trong app.</p></details>
@@ -2322,13 +2438,20 @@ document.getElementById('btnWebsite').addEventListener('click',runWebsite);
 
 /* ================= PRODUCTS RENDER ================= */
 var checkSvg='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0da8c7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+var PROD_CHIPS={
+  skills:['Tư duy Marketing','Chân dung khách hàng','Xây thương hiệu'],
+  marketing:['Content mỗi ngày','Ảnh & video AI','Lịch đăng bài'],
+  sales:['Trả lời inbox','Phân loại khách','Chăm sóc khách chưa mua'],
+  setup:['Trọn bộ hệ thống','Tự động hóa n8n & Make','Website mini']
+};
 var prodGrid=document.getElementById('prodGrid');
 PRODUCTS.forEach(function(p,idx){
   var save=p.old-p.price;
-  var card=document.createElement('article'); card.className='prod reveal'+(p.featured?' featured':'');
+  var card=document.createElement('article'); card.className='prod reveal acc acc-'+(idx+1)+(p.featured?' featured':'');
   card.innerHTML=
     '<span class="tag">0'+(idx+1)+' · '+esc(p.tag)+'</span>'+(p.featured?'<span class="badge">Được chọn nhiều</span>':'')+
     '<h3>'+esc(p.name)+'</h3><p class="desc">'+esc(p.desc)+'</p>'+
+    '<div class="prod-chips">'+(PROD_CHIPS[p.id]||[]).map(function(c){return '<span>'+esc(c)+'</span>';}).join('')+'</div>'+
     '<div class="price-box"><span class="old">Giá gốc: '+money(p.old)+'</span><div class="price">'+money(p.price).replace('đ','')+'<small>đ</small></div><span class="save">Tiết kiệm '+money(save)+'</span></div>'+
     '<ul class="feats">'+p.feats.map(function(f){return '<li>'+checkSvg+'<span>'+esc(f)+'</span></li>';}).join('')+'</ul>'+
     '<div class="note">'+esc(p.note)+'</div>'+
@@ -2367,8 +2490,8 @@ document.querySelectorAll('#quizPills .pill').forEach(function(p){
 
 /* ================= REGISTER FORM ================= */
 var prodOpts=document.getElementById('prodOpts');
-PRODUCTS.forEach(function(p){
-  var l=document.createElement('label'); l.className='prod-opt';
+PRODUCTS.forEach(function(p,pi){
+  var l=document.createElement('label'); l.className='prod-opt acc acc-'+(pi+1);
   l.innerHTML='<input type="checkbox" name="products" value="'+esc(p.name)+'" data-id="'+p.id+'" data-price="'+p.price+'"><span><strong>'+esc(p.name)+'</strong><small>'+money(p.price)+'</small></span>';
   prodOpts.appendChild(l);
 });
@@ -2905,6 +3028,47 @@ if(finePointer && !reduce){
     }
   },{passive:true});
 }
+
+/* ================= NỀN MẠNG NEURAL ĐỘNG (canvas nhẹ, chỉ máy tính) ================= */
+(function(){
+  var cv=document.getElementById('bgNet');
+  if(!cv || reduce) return;
+  var coarse = window.matchMedia && window.matchMedia('(pointer:coarse)').matches;
+  if(coarse || window.innerWidth<860) return; /* điện thoại: tắt hẳn canvas, chỉ còn quầng sáng CSS rất nhẹ */
+  var ctx=cv.getContext('2d'); if(!ctx) return;
+  var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  var DPR=Math.min(window.devicePixelRatio||1,1.5);
+  var W=0,H=0,pts=[],raf=null,LINK=135;
+  function build(){
+    W=window.innerWidth; H=window.innerHeight;
+    cv.width=Math.round(W*DPR); cv.height=Math.round(H*DPR);
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+    var n=Math.max(18,Math.min(42,Math.round(W*H/45000))); pts=[];
+    for(var i=0;i<n;i++) pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.22,vy:(Math.random()-.5)*.22,r:Math.random()*1.3+.7});
+  }
+  function frame(){
+    ctx.clearRect(0,0,W,H);
+    var i,j,p,q,dx,dy,d2,max2=LINK*LINK;
+    for(i=0;i<pts.length;i++){ p=pts[i]; p.x+=p.vx; p.y+=p.vy; if(p.x<0||p.x>W)p.vx*=-1; if(p.y<0||p.y>H)p.vy*=-1; }
+    ctx.lineWidth=1;
+    for(i=0;i<pts.length;i++) for(j=i+1;j<pts.length;j++){
+      p=pts[i]; q=pts[j]; dx=p.x-q.x; dy=p.y-q.y; d2=dx*dx+dy*dy;
+      if(d2<max2){ ctx.strokeStyle='rgba(13,150,199,'+(0.10*(1-d2/max2)).toFixed(3)+')'; ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y); ctx.stroke(); }
+    }
+    ctx.fillStyle=dark?'rgba(56,198,232,.5)':'rgba(8,119,216,.32)';
+    for(i=0;i<pts.length;i++){ p=pts[i]; ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,6.2832); ctx.fill(); }
+    raf=requestAnimationFrame(frame);
+  }
+  function start(){ if(!raf){ build(); raf=requestAnimationFrame(frame); } }
+  function stop(){ if(raf){ cancelAnimationFrame(raf); raf=null; } ctx.clearRect(0,0,W,H); }
+  document.addEventListener('visibilitychange',function(){ if(document.hidden) stop(); else start(); });
+  var rto=null;
+  window.addEventListener('resize',function(){
+    clearTimeout(rto);
+    rto=setTimeout(function(){ if(window.innerWidth<860){ stop(); } else if(!document.hidden){ stop(); start(); } },220);
+  },{passive:true});
+  start();
+})();
 
 /* bottom nav active state */
 var navLinks=document.querySelectorAll('.bottomnav a');

@@ -144,12 +144,60 @@ section[id],.hero{scroll-margin-top:72px}
 .typing i{width:7px;height:7px;border-radius:50%;background:var(--cyan);animation:blink 1s infinite}
 .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
 @keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
-.cal-list{display:grid;gap:10px}
-.cal-day{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--surface2)}
+.cal-list{display:grid;gap:12px}
+.cal-day{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--surface2)}
 .cal-day .d{font-size:11px;font-weight:900;letter-spacing:.8px;text-transform:uppercase;color:var(--cyan)}
-.cal-day .t{font-weight:800;font-size:14px;color:var(--ink);margin:2px 0}
+.cal-day .t{font-weight:800;font-size:15px;color:var(--ink);margin:2px 0}
 .cal-day .f{font-size:12.5px;color:var(--muted)}
 .cal-day .hook{font-size:13px;color:var(--ink2);font-style:italic;margin-top:4px}
+.cal-day .meta-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.cal-day .meta-row span{font-size:11px;font-weight:700;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 9px;color:var(--ink2)}
+.cal-day details{margin-top:10px;border-top:1px dashed var(--line2);padding-top:10px}
+.cal-day details summary{font-weight:800;font-size:13px;color:var(--blue-d);cursor:pointer;min-height:36px;display:flex;align-items:center}
+.cal-day .full-content{white-space:pre-wrap;word-break:break-word;font-size:13.5px;line-height:1.65;color:var(--ink2);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:13px 14px;margin-top:6px}
+.cal-day .full-note{font-size:12px;color:var(--muted);margin-top:8px}
+.cal-day .copy-day{margin-top:8px}
+
+/* ---------- Image design demo ---------- */
+.upload-zone{position:relative;display:block;border:2px dashed var(--line2);border-radius:14px;background:var(--surface);padding:16px;text-align:center;cursor:pointer}
+.upload-zone:hover,.upload-zone:focus-within{border-color:var(--blue)}
+.upload-zone input{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
+.upload-zone .uz-title{font-weight:800;font-size:14px;color:var(--ink)}
+.upload-zone .uz-sub{font-size:12.5px;color:var(--muted);margin-top:3px}
+.upload-preview{display:none;margin-top:12px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.upload-preview.show{display:block}
+.upload-preview img{width:100%;height:180px;object-fit:cover;display:block}
+.demo-badge{display:inline-flex;align-items:center;gap:6px;background:#fff3d6;color:#7a5200;border:1px solid #f0d48a;font-size:11.5px;font-weight:800;border-radius:999px;padding:5px 10px}
+@media (prefers-color-scheme: dark){.demo-badge{background:#3a2f10;color:#f5d67a;border-color:#6b5a1f}}
+.locked-box{display:none;border:1px solid var(--line2);background:var(--cyan-soft);border-radius:14px;padding:16px}
+.locked-box.show{display:block}
+.locked-box h4{margin:0 0 6px;font-size:15px}
+.locked-box p{font-size:13.5px;color:var(--muted);margin:0 0 12px}
+.design-result{display:grid;gap:14px}
+.design-result img.designed{width:100%;max-width:520px;margin:0 auto;border-radius:14px;border:1px solid var(--line);display:block;box-shadow:var(--shadow)}
+.design-caption{white-space:pre-wrap;word-break:break-word;font-size:14px;line-height:1.65;color:var(--ink2);background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:14px}
+.design-actions{display:flex;gap:10px;flex-wrap:wrap}
+.design-actions .btn{flex:1;min-width:160px}
+.demo-done{margin-top:14px;border:2px solid var(--blue);border-radius:14px;padding:16px;background:var(--surface2)}
+.demo-done h4{margin:0 0 6px;font-size:15px;color:var(--navy)}
+@media (prefers-color-scheme: dark){.demo-done h4{color:var(--ink)}}
+.demo-done p{font-size:13.5px;color:var(--muted);margin:0 0 12px}
+.demo-done .row{display:flex;gap:10px;flex-wrap:wrap}
+.demo-done .row .btn{flex:1;min-width:150px}
+
+/* ---------- Floating chat (An) ---------- */
+.chat-fab{position:fixed;right:18px;bottom:18px;z-index:120;width:62px;height:62px;border-radius:50%;border:0;background:var(--grad);color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 12px 32px rgba(8,119,216,.45);animation:fabGlow 1.6s ease-in-out infinite}
+.chat-fab .fab-face{font-weight:900;font-size:22px;line-height:1}
+.chat-fab .fab-dot{position:absolute;top:2px;right:2px;width:14px;height:14px;border-radius:50%;background:#22c55e;border:2px solid #fff}
+.chat-fab-label{position:fixed;right:88px;bottom:32px;z-index:120;background:var(--navy);color:#fff;font-size:12.5px;font-weight:800;padding:8px 12px;border-radius:999px;box-shadow:var(--shadow-lg);animation:fabGlow 1.6s ease-in-out infinite;pointer-events:none}
+@media (prefers-color-scheme: dark){.chat-fab-label{background:#eaf4fc;color:#0e2c47}}
+@keyframes fabGlow{0%,100%{box-shadow:0 12px 32px rgba(8,119,216,.45),0 0 0 0 rgba(13,168,199,.55)}50%{box-shadow:0 12px 36px rgba(8,119,216,.6),0 0 0 12px rgba(13,168,199,0)}}
+.chat-panel{position:fixed;right:16px;bottom:92px;z-index:121;width:min(392px,calc(100vw - 24px));max-height:min(640px,calc(100dvh - 120px));display:none;flex-direction:column}
+.chat-panel.open{display:flex}
+.chat-panel .chat-box{height:auto;max-height:min(640px,calc(100dvh - 120px))}
+.chat-panel .chat-msgs{min-height:220px}
+.chat-close{margin-left:auto;border:1px solid var(--line2);background:var(--surface);color:var(--ink2);width:38px;height:38px;min-height:38px;border-radius:50%;cursor:pointer;font-size:18px;line-height:1;flex:none}
+@media(max-width:720px){.chat-fab{bottom:86px;right:14px}.chat-fab-label{display:none}.chat-panel{bottom:158px;right:12px}}
 
 /* ---------- Products ---------- */
 #san-pham{background:linear-gradient(180deg,transparent,var(--bg2) 18%,var(--bg2) 82%,transparent)}
@@ -256,7 +304,7 @@ footer strong{color:var(--navy);font-size:19px}
 .reveal.visible{opacity:1;transform:none}
 @media(max-width:640px){
   .tool-tabs{flex-wrap:wrap;overflow-x:visible}
-  .tool-tab{flex:1 1 33.33%;min-width:0;padding:12px 6px;font-size:12.5px;gap:6px}
+  .tool-tab{flex:1 1 50%;min-width:0;padding:12px 6px;font-size:12.5px;gap:6px}
   .tool-tab svg{display:none}
 }
 @media(prefers-reduced-motion:reduce){
@@ -273,7 +321,7 @@ footer strong{color:var(--navy);font-size:19px}
     <nav class="topnav" aria-label="Điều hướng chính">
       <a href="#trai-nghiem">Trải nghiệm AI</a>
       <a href="#san-pham">Sản phẩm</a>
-      <a href="#tu-van">Tư vấn viên An</a>
+      <a href="#dang-ky" data-open-chat>Tư vấn viên An</a>
       <a class="cta" href="#dang-ky">Đăng ký tư vấn</a>
     </nav>
   </div>
@@ -285,10 +333,10 @@ footer strong{color:var(--navy);font-size:19px}
     <div class="wrap hero-grid">
       <div>
         <h1>Đừng chỉ nghe về AI.<br><span class="blue">Hãy thử cho AI làm việc</span> <span class="cyan">trên sản phẩm của bạn.</span></h1>
-        <p class="lead">Nhập thử tên sản phẩm của bạn vào khung bên dưới — Metal.AI viết bài quảng cáo, trả lời inbox khách và lên lịch content 7 ngày ngay tại chỗ. Thấy hợp thì chọn gói, chưa hợp thì cứ mang bài mẫu về dùng.</p>
+        <p class="lead">Nhập thử tên sản phẩm của bạn vào khung bên dưới — Metal.AI viết bài quảng cáo, trả lời inbox khách, lên lịch content 7 ngày chi tiết và thiết kế ảnh sản phẩm từ ảnh bạn tải lên. Thấy hợp thì chọn gói, chưa hợp thì cứ mang bài mẫu về dùng.</p>
         <div class="hero-steps">
           <span class="step"><b>1</b> Nhập tên shop & sản phẩm của bạn</span>
-          <span class="step"><b>2</b> AI viết bài theo đúng shop bạn</span>
+          <span class="step"><b>2</b> AI viết bài & thiết kế ảnh theo shop bạn</span>
           <span class="step"><b>3</b> Chép & đăng lên Facebook của bạn</span>
         </div>
       </div>
@@ -312,7 +360,7 @@ footer strong{color:var(--navy);font-size:19px}
     <div class="wrap">
       <div class="sec-head reveal">
         <h2>Trải nghiệm <span class="blue">Metal.AI trực tiếp</span></h2>
-        <p>Ba việc mà chủ shop phải làm mỗi ngày — để AI làm thử ngay trước mắt bạn, trên chính tên shop và sản phẩm của bạn. Bài viết xong là chép sang Facebook của bạn đăng luôn theo hướng dẫn từng bước. Bản đầy đủ trong các gói sản phẩm còn nhớ được sản phẩm, giá và giọng văn riêng của shop bạn.</p>
+        <p>Bốn việc mà chủ shop phải làm mỗi ngày — để AI làm thử ngay trước mắt bạn, trên chính tên shop và sản phẩm của bạn. Lịch content 7 ngày nay có nội dung hoàn chỉnh cho từng ngày (bấm “Xem thêm” để đọc & chép). Riêng demo thiết kế ảnh từ ảnh sản phẩm của bạn chỉ dùng được <strong>1 lần</strong> — dùng xong app sẽ dẫn bạn sang phần sản phẩm & đăng ký để mở bản đầy đủ.</p>
       </div>
 
       <div class="playground reveal">
@@ -328,6 +376,10 @@ footer strong{color:var(--navy);font-size:19px}
           <button class="tool-tab" type="button" data-tool="calendar" role="tab" aria-selected="false">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 9h18"/></svg>
             Lịch content 7 ngày
+          </button>
+          <button class="tool-tab" type="button" data-tool="image" role="tab" aria-selected="false" id="tabImage">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>
+            Thiết kế ảnh sản phẩm
           </button>
         </div>
 
@@ -436,7 +488,49 @@ footer strong{color:var(--navy);font-size:19px}
                   <button type="button" class="pill" data-goal="launch">Ra mắt sản phẩm</button>
                 </div>
               </div>
-              <button class="btn block" type="button" id="btnCal">Lên lịch 7 ngày</button>
+              <button class="btn block" type="button" id="btnCal">Lên lịch 7 ngày chi tiết</button>
+              <p class="hint" style="margin-top:10px;margin-bottom:0">Mỗi ngày đều có sẵn: chủ đề, định dạng, giờ đăng gợi ý, hook, CTA và <strong>nội dung bài viết hoàn chỉnh</strong> — bấm “Xem thêm” ở từng ngày trong khung kết quả để đọc và chép về đăng.</p>
+            </div>
+
+            <!-- IMAGE DESIGN FORM -->
+            <div class="tool-pane" data-pane="image" hidden>
+              <div id="imgFormWrap">
+                <h3>Thiết kế ảnh sản phẩm từ ảnh của bạn</h3>
+                <p class="hint">Tải ảnh sản phẩm thật của shop lên — Metal.AI ghép khung thiết kế, tiêu đề, ưu đãi và lời kêu gọi lên ảnh, đồng thời viết sẵn caption đi kèm. <span class="demo-badge">Demo 1 lần duy nhất</span></p>
+                <div class="field">
+                  <label for="imgFile">Ảnh sản phẩm của bạn *</label>
+                  <label class="upload-zone" for="imgFile">
+                    <input id="imgFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
+                    <div class="uz-title">Bấm để chọn ảnh sản phẩm</div>
+                    <div class="uz-sub">JPG / PNG / WEBP — ảnh rõ nét, chụp thẳng sản phẩm sẽ đẹp nhất. Ảnh chỉ xử lý ngay trên máy của bạn, không tải lên máy chủ.</div>
+                  </label>
+                  <div class="upload-preview" id="imgPreviewWrap"><img id="imgPreview" alt="Ảnh sản phẩm bạn vừa tải lên"></div>
+                </div>
+                <div class="field">
+                  <label for="imgShop">Tên shop / fanpage *</label>
+                  <input id="imgShop" type="text" placeholder="VD: Shop Chăn Ga Mây Trắng" autocomplete="off">
+                </div>
+                <div class="field">
+                  <label for="imgName">Tên sản phẩm *</label>
+                  <input id="imgName" type="text" placeholder="VD: Bộ chăn ga cotton 4 món" autocomplete="off">
+                </div>
+                <div class="field">
+                  <label for="imgOffer">Ưu đãi in trên ảnh <span class="opt">(không bắt buộc)</span></label>
+                  <input id="imgOffer" type="text" placeholder="VD: Giảm 20% + Freeship hôm nay" autocomplete="off">
+                </div>
+                <div class="field">
+                  <label for="imgPrice">Giá bán in trên ảnh <span class="opt">(không bắt buộc)</span></label>
+                  <input id="imgPrice" type="text" placeholder="VD: 499.000đ" autocomplete="off">
+                </div>
+                <button class="btn block" type="button" id="btnImage">Thiết kế ảnh + viết caption ngay</button>
+                <p class="hint" style="margin-top:10px;margin-bottom:0">Lưu ý: đây là bản demo nên mỗi khách chỉ thiết kế được 1 ảnh. Muốn thiết kế không giới hạn theo đúng bộ nhận diện của shop, xem các gói ở phần sản phẩm bên dưới.</p>
+              </div>
+              <div class="locked-box" id="imgLocked">
+                <h4>Demo thiết kế ảnh đã dùng xong</h4>
+                <p>Bạn đã dùng lượt demo thiết kế ảnh miễn phí của mình. Bản đầy đủ trong gói Trợ lý AI Marketing thiết kế không giới hạn, đúng màu & phong cách riêng của shop bạn.</p>
+                <a class="btn block" href="#san-pham" style="margin-bottom:10px">Xem sản phẩm & giá →</a>
+                <a class="btn ghost block" href="#dang-ky">Đăng ký tư vấn miễn phí</a>
+              </div>
             </div>
           </div>
 
@@ -504,36 +598,8 @@ footer strong{color:var(--navy);font-size:19px}
     </div>
   </section>
 
-  <!-- CHAT AN -->
-  <section id="tu-van">
-    <div class="wrap chat-shell">
-      <div class="chat-side reveal">
-        <h2>Hỏi <span class="blue">An</span> — tư vấn viên Metal.AI</h2>
-        <p>An là trợ lý tư vấn chạy ngay trên trang này: hỏi giá, hỏi gói nào hợp, hoặc để lại số điện thoại để chuyên viên người thật gọi lại tư vấn 1-1.</p>
-        <ul>
-          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0da8c7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Trả lời ngay về cả 4 sản phẩm và giá — không phải chờ đợi</span></li>
-          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0da8c7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Hỏi đúng nhu cầu của bạn trước khi gợi ý gói, không tư vấn lan man</span></li>
-          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0da8c7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Thông tin bạn để lại trong chat được gửi thẳng về hệ thống Metal.AI như form đăng ký</span></li>
-        </ul>
-      </div>
+  <!-- Tư vấn với An nay là nút nổi phát sáng ở góc màn hình (xem cuối trang) -->
 
-      <div class="chat-box reveal">
-        <div class="chat-head">
-          <div class="avatar">A</div>
-          <div>
-            <div class="nm">An — Tư vấn viên Metal.AI</div>
-            <div class="st">● Đang trực tuyến · trả lời ngay</div>
-          </div>
-        </div>
-        <div class="chat-msgs" id="chatMsgs" aria-live="polite"></div>
-        <div class="chat-chips" id="chatChips"></div>
-        <form class="chat-input" id="chatForm">
-          <input id="chatText" type="text" placeholder="Nhắn cho An…" autocomplete="off" aria-label="Nhắn cho An">
-          <button class="btn" type="submit">Gửi</button>
-        </form>
-      </div>
-    </div>
-  </section>
 
   <!-- REGISTER -->
   <section id="dang-ky">
@@ -588,6 +654,9 @@ footer strong{color:var(--navy);font-size:19px}
       </div>
       <div class="faq reveal">
         <details><summary>Tôi đăng bài AI viết lên Facebook của mình bằng cách nào?</summary><p>Ngay trong công cụ viết bài ở đầu trang: nhập tên shop và sản phẩm của bạn, AI viết bài mang đúng tên shop. Viết xong, khung kết quả hướng dẫn từng bước — bấm “Chép bài viết”, rồi bấm “Mở Facebook”, dán vào ô đăng bài trên trang cá nhân hoặc fanpage của bạn và bấm Đăng. Toàn bộ chưa tới 1 phút và không cần đăng nhập gì thêm trong app.</p></details>
+        <details><summary>Lịch content 7 ngày có nội dung đầy đủ không?</summary><p>Có. Mỗi ngày trong lịch đều có chủ đề, định dạng, giờ đăng gợi ý, hook, CTA và một bài viết hoàn chỉnh — bấm “Xem thêm” ngay dưới từng ngày để đọc toàn bộ nội dung và chép về đăng. Bấm “Chép kết quả” ở đầu khung kết quả để chép cả 7 bài một lần.</p></details>
+        <details><summary>Demo thiết kế ảnh sản phẩm dùng được mấy lần?</summary><p>Mỗi khách được demo 1 lần: tải ảnh sản phẩm của bạn lên, app trả ra ảnh đã ghép khung thiết kế (tiêu đề, ưu đãi, giá, tên shop) kèm caption viết sẵn để tải về đăng luôn. Dùng xong, demo ảnh sẽ đóng lại và app dẫn bạn sang phần sản phẩm — bản đầy đủ trong gói Trợ lý AI Marketing thiết kế không giới hạn theo đúng phong cách shop bạn.</p></details>
+        <details><summary>Chat với An ở đâu?</summary><p>Bấm nút tròn phát sáng có chữ A ở góc dưới bên phải màn hình — cửa sổ chat với An sẽ mở ra ngay tại chỗ, không cần rời trang.</p></details>
         <details><summary>App có đăng bài thẳng lên Facebook của tôi được không?</summary><p>Tính năng kết nối tài khoản Facebook để đăng 1 chạm đang được Metal.AI hoàn thiện — phần này cần Facebook cấp quyền đăng bài cho ứng dụng và một hệ thống máy chủ để giữ kết nối an toàn, nên chưa có trong bản hiện tại. Trong lúc chờ, cách chép — dán ở trên cho ra đúng bài viết đó trên chính Facebook của bạn, chỉ thêm một thao tác dán.</p></details>
         <details><summary>Bản trải nghiệm trên trang này khác gì bản trong gói sản phẩm?</summary><p>Bản trên trang chạy theo mẫu chung cho mọi ngành hàng. Bản trong gói được nạp đúng sản phẩm, bảng giá, chính sách ship và giọng văn riêng của shop bạn, nên câu trả lời nhất quán và dùng được ngay trong vận hành hằng ngày.</p></details>
         <details><summary>Tôi chưa có kinh nghiệm dùng AI thì bắt đầu từ đâu?</summary><p>Bắt đầu từ gói Kỹ năng Marketing (599.000đ) để nắm nền tảng, sau đó mở rộng sang trợ lý AI và hệ thống tự động hóa khi đã rõ nhu cầu.</p></details>
@@ -607,9 +676,32 @@ footer strong{color:var(--navy);font-size:19px}
 <nav class="bottomnav" aria-label="Điều hướng nhanh">
   <a href="#trai-nghiem" class="active">Trải nghiệm</a>
   <a href="#san-pham">Sản phẩm</a>
-  <a href="#tu-van">Hỏi An</a>
+  <a href="#dang-ky" data-open-chat>Hỏi An</a>
   <a href="#dang-ky">Đăng ký</a>
 </nav>
+
+<span class="chat-fab-label" aria-hidden="true">Chat với An — tư vấn ngay</span>
+<button class="chat-fab" type="button" id="chatFab" aria-label="Mở chat tư vấn với An" aria-expanded="false" aria-controls="chatPanel">
+  <span class="fab-face">A</span><span class="fab-dot" aria-hidden="true"></span>
+</button>
+<div class="chat-panel" id="chatPanel" role="dialog" aria-label="Chat với An — tư vấn viên Metal.AI">
+  <div class="chat-box">
+    <div class="chat-head">
+      <div class="avatar">A</div>
+      <div>
+        <div class="nm">An — Tư vấn viên Metal.AI</div>
+        <div class="st">● Đang trực tuyến · trả lời ngay</div>
+      </div>
+      <button class="chat-close" type="button" id="chatClose" aria-label="Đóng chat">×</button>
+    </div>
+    <div class="chat-msgs" id="chatMsgs" aria-live="polite"></div>
+    <div class="chat-chips" id="chatChips"></div>
+    <form class="chat-input" id="chatForm">
+      <input id="chatText" type="text" placeholder="Nhắn cho An…" autocomplete="off" aria-label="Nhắn cho An">
+      <button class="btn" type="submit">Gửi</button>
+    </form>
+  </div>
+</div>
 
 <div class="toast" id="toast" role="status"></div>
 
@@ -672,7 +764,7 @@ var outBox=document.getElementById('outBox'), outTitle=document.getElementById('
     outCount=document.getElementById('outCount'), outTime=document.getElementById('outTime'),
     linkedPack=document.getElementById('linkedPack'),
     publishPanel=document.getElementById('publishPanel');
-var TOOL_TITLES={post:'Bài quảng cáo AI vừa viết', inbox:'Câu trả lời inbox AI gợi ý', calendar:'Lịch content 7 ngày của bạn'};
+var TOOL_TITLES={post:'Bài quảng cáo AI vừa viết', inbox:'Câu trả lời inbox AI gợi ý', calendar:'Lịch content 7 ngày chi tiết của bạn', image:'Ảnh đã thiết kế + caption đi kèm'};
 
 function switchTool(name){
   currentTool=name; lastVariant=0;
@@ -913,34 +1005,233 @@ var CAL={
     ['Chủ nhật','Tổng kết tuần ra mắt + FAQ','Bài hỏi — đáp','Giải đáp toàn bộ thắc mắc về {P} sau tuần ra mắt','Comment câu hỏi còn lại của bạn']
   ]
 };
+var CAL_TIME=['19:30','11:30','20:00','12:00','19:00','20:30','09:00'];
+var CAL_FULL={
+  sales:[
+    '😩 {P} — GIẢI PHÁP CHO NỖI ĐAU MÀ KHÁCH CỦA BẠN ĐANG GẶNG MỖI NGÀY\n\nBạn có từng rơi vào cảnh: cần dùng thì không có sẵn, mua vội ở nơi khác thì chất lượng không như ý, tiền mất mà việc vẫn dở dang?\n\nĐó là lý do shop mang {P} về và giữ bán liên tục tới hôm nay.\n\n✓ Được chọn lọc kỹ trước khi lên kệ, không bán hàng trôi nổi\n✓ Tư vấn đúng nhu cầu trước khi chốt, không ép mua\n✓ Hỗ trợ đầy đủ sau bán hàng, có vấn đề là có người xử lý\n\nĐừng để nỗi đau cũ lặp lại thêm một lần nữa chỉ vì chần chừ.\n\n👉 Comment "TƯ VẤN" ngay dưới bài này, shop tư vấn miễn phí và báo giá chi tiết cho bạn trong hôm nay.\n\n#shoponline #muasamthongminh',
+    '🎥 3 ĐIỀU VỀ {P} MÀ CHỈ NGƯỜI ĐÃ DÙNG MỚI BIẾT\n\nĐiều 1: Nhìn bên ngoài thì đơn giản, nhưng chất lượng nằm ở chi tiết mà ảnh chụp thường không thấy hết — phải cầm tận tay mới rõ.\n\nĐiều 2: Dùng đúng cách ngay từ đầu sẽ bền và hiệu quả hơn hẳn. Khách của shop đều được hướng dẫn kỹ phần này khi mua.\n\nĐiều 3: Đây là mặt hàng khách quay lại mua lần 2 và giới thiệu người quen nhiều nhất tại shop trong thời gian qua.\n\nVideo hôm nay shop quay cận cảnh từng chi tiết để bạn xem trước khi quyết định — xem hết video để thấy rõ nhất nhé.\n\n👉 Cần báo giá hôm nay, inbox cho shop kèm mẫu bạn đang quan tâm, shop trả lời ngay.\n\n#reviewthat #trainghiemthat',
+    '💬 KHÁCH NÓI GÌ SAU KHI DÙNG {P}?\n\nBài này shop không tự khen sản phẩm của mình nữa — để khách đã mua nói thay:\n\n"Ban đầu mình cũng phân vân như mọi người, dùng rồi mới thấy đáng tiền." (trích feedback thật của khách — shop thay bằng feedback thật của bạn khi đăng)\n\nLý do khách chọn {P} ở shop thường chỉ gói trong 3 ý:\n✓ Đúng như tư vấn, nhận hàng không bị "khác xa ảnh"\n✓ Có vấn đề là được hỗ trợ nhanh, không bị bỏ mặc\n✓ Giá đi cùng chất lượng, không phải rẻ nhất nhưng đáng nhất\n\n👉 Đặt hàng qua inbox ngay hôm nay — số lượng đợt này có hạn, shop ưu tiên khách nhắn trước.\n\n#feedbackkhachhang #khachthatviecthat',
+    '❓ 5 CÂU HỎI KHÁCH HỎI NHIỀU NHẤT VỀ {P} — SHOP TRẢ LỜI HẾT TRONG BÀI NÀY\n\n1. {P} có đúng như hình không?\n→ Có. Ảnh shop đăng là ảnh thật của sản phẩm, nhận hàng bạn được kiểm tra trước.\n\n2. Giá đã là tốt nhất chưa?\n→ Đây là giá niêm yết kèm đầy đủ hỗ trợ sau bán hàng của shop, không phát sinh thêm chi phí ẩn.\n\n3. Ship bao lâu?\n→ Shop giao toàn quốc, thường 2–4 ngày tùy khu vực. Bạn cho shop xin tỉnh/thành, shop báo thời gian chính xác.\n\n4. Nhận hàng không ưng thì sao?\n→ Liên hệ shop ngay khi nhận, shop hỗ trợ xử lý theo đúng chính sách đã tư vấn lúc mua.\n\n5. Mua lần đầu có được tư vấn kỹ không?\n→ Có, shop tư vấn theo đúng nhu cầu của bạn trước khi chốt đơn.\n\n👉 Còn câu nào chưa rõ, comment ngay dưới bài — shop trả lời hết trong hôm nay.\n\n#hoidap #tuvanthat',
+    '🔥 CUỐI TUẦN NÀY, {P} CÓ GÌ KHÁC?\n\nCuối tuần là lúc khách của shop chốt đơn nhiều nhất — vì có thời gian xem kỹ, hỏi kỹ và so sánh kỹ.\n\n{P} tại shop cuối tuần này:\n✓ Hàng có sẵn, chốt là đóng gói gửi đi ngay\n✓ Được tư vấn 1-1 để chọn đúng mẫu phù hợp nhất\n✓ Ưu đãi của đợt này vẫn đang áp dụng (bạn điền ưu đãi thật của shop vào đây khi đăng)\n\nShop nói thẳng: ưu đãi theo đợt, hết đợt là về giá thường, shop không giữ suất cho khách nhắn muộn được.\n\n👉 Chốt đơn trước Chủ nhật để giữ ưu đãi — inbox cho shop ngay bây giờ nhé.\n\n#dealcuoituan #muangaykeolo',
+    '🔴 HÔM NAY SHOP DÙNG THỬ {P} TRỰC TIẾP — XEM TẬN MẮT TRƯỚC KHI MUA\n\nMua online sợ nhất là "ảnh một đằng, hàng một nẻo". Nên hôm nay shop lên live / quay video dài dùng thử {P} trực tiếp, không cắt ghép phần quan trọng:\n\n• Mở hộp và kiểm tra chi tiết ngay trên sóng\n• Dùng thử thực tế để bạn thấy đúng hiệu quả thật\n• Trả lời trực tiếp mọi câu hỏi về giá, cách dùng và chính sách của shop\n\nBạn đang phân vân điểm nào về {P}, vào xem là rõ nhất — thật hơn mọi lời quảng cáo.\n\n👉 Comment ngay trong live / dưới video để được tư vấn trực tiếp và giữ ưu đãi dành cho khách xem hôm nay.\n\n#livethat #dungthuthat',
+    '🌿 TỔNG KẾT TUẦN: KHÁCH CHỌN {P} VÌ LÝ DO NÀO NHẤT?\n\nMột tuần nữa trôi qua, shop ngồi tổng kết lại lý do khách chốt {P} nhiều nhất — và câu trả lời lặp lại nhiều nhất là: "được tư vấn kỹ và yên tâm sau khi mua".\n\nSản phẩm tốt là điều kiện cần, nhưng thứ giữ khách ở lại là cách shop đồng hành sau khi nhận hàng. Đó là điều shop cam kết giữ nguyên trong tuần mới:\n\n✓ Tư vấn đúng nhu cầu, không bán bằng mọi giá\n✓ Hàng đúng như mô tả, kiểm tra được khi nhận\n✓ Hỗ trợ sau bán hàng rõ ràng, liên hệ là có người trả lời\n\n👉 Tuần mới shop vẫn giữ một số suất ưu đãi cho khách nhắn sớm — inbox cho shop để giữ suất của bạn nhé.\n\n#tongkettuan #camonkhachhang'
+  ],
+  engage:[
+    '🌞 ĐẦU TUẦN CỦA BẠN THẾ NÀO?\n\nThứ 2 rồi — shop mở hàng tuần mới bằng một câu hỏi nhỏ cho vui nhà vui cửa:\n\nTrong tuần vừa rồi, điều khiến bạn đau đầu nhất liên quan tới {P} là gì?\n\nA. Chưa tìm được nơi mua uy tín\nB. Giá mỗi nơi một kiểu, không biết tin ai\nC. Mua rồi nhưng dùng chưa hiệu quả\nD. Chưa có thời gian tìm hiểu kỹ\n\nMỗi đáp án shop đều gặp ở khách của mình mỗi ngày — và mỗi trường hợp lại có cách xử lý khác nhau.\n\n👉 Comment đáp án của bạn (A / B / C / D) nhé, shop đọc hết và trả lời từng bạn. Biết đâu câu trả lời của shop đúng ngay vấn đề bạn đang gặp.\n\n#dautuan #tuongtac',
+    '💡 1 MẸO NHỎ GIÚP BẠN DÙNG SẢN PHẨM NGÀNH NÀY TỐT HƠN HẲN\n\nRất nhiều khách dùng sản phẩm một thời gian rồi than "sao không hiệu quả như người ta" — mà lỗi thường nằm ở một thói quen rất nhỏ ngay từ đầu.\n\nMẹo hôm nay của shop:\n✓ Đừng dùng theo cảm tính — hãy bắt đầu đúng hướng dẫn cơ bản nhất trong vài lần đầu\n✓ Kiên trì đủ thời gian tối thiểu trước khi kết luận hiệu quả\n✓ Khi thấy chưa ổn, hỏi lại nơi bán trước khi bỏ dở — đa số trường hợp chỉ sai một bước nhỏ\n\nVới {P}, shop luôn dặn khách 3 điều này khi mua, và đó là lý do khách của shop ít khi "mua về để đó".\n\n👉 Lưu bài này lại để dùng khi cần, và chia sẻ cho người quen đang dùng sai cách nhé.\n\n#meohay #kienthuc',
+    '🎬 MỘT NGÀY CHUẨN BỊ {P} Ở SHOP DIỄN RA NHƯ THẾ NÀO?\n\nKhách chỉ thấy sản phẩm khi nó đã đẹp đẽ trên kệ. Còn đây là phần ít ai thấy:\n\nBuổi sáng: kiểm tra lại toàn bộ hàng về, loại bỏ ngay những sản phẩm không đạt chuẩn — dù chỉ là lỗi nhỏ.\nBuổi trưa: đóng gói từng đơn, kiểm tra lần cuối trước khi dán tem gửi đi.\nBuổi chiều: trả lời inbox, tư vấn cho khách đang phân vân — có khách hỏi 3 ngày mới chốt, shop vẫn tư vấn như ngày đầu.\n\nShop tin một điều: khách cảm nhận được sự kỹ lưỡng đó khi mở hộp hàng ra.\n\n👉 Thả tim nếu bạn thích xem hậu trường kiểu này, shop sẽ quay thường xuyên hơn.\n\n#hậutruong #motngaycuashop',
+    '🤔 NẾU PHẢI CHỌN 1 TRONG 2, BẠN CHỌN BÊN NÀO?\n\nHôm nay shop nhờ bạn làm "giám khảo" giúp một việc:\n\n{P} hiện có 2 phiên bản mà khách của shop đang chia làm hai phe rõ rệt:\n\n🅰 Phiên bản A — thiên về sự tiện lợi, dùng nhanh, hợp người bận rộn\n🅱 Phiên bản B — thiên về trải nghiệm đầy đủ, hợp người thích chăm chút từng chi tiết\n\nKhông có đáp án đúng — chỉ có đáp án hợp với bạn. Kết quả bình chọn hôm nay cũng giúp shop quyết định nhập mạnh phiên bản nào trong đợt tới.\n\n👉 Comment A hoặc B và nói thêm một câu lý do của bạn nhé — shop đọc hết!\n\n#binhchon #bạnchọnbênnào',
+    '📖 CÂU CHUYỆN THẬT: KHÁCH ĐÃ THAY ĐỔI THẾ NÀO SAU KHI DÙNG {P}\n\nShop kể lại câu chuyện này với sự đồng ý của khách (bạn thay tên và chi tiết bằng câu chuyện khách thật của shop khi đăng nhé).\n\nNgày đầu nhắn cho shop, bạn ấy chỉ hỏi đúng một câu: "Em phân vân lâu rồi, sợ mua về lại không dùng được như lần trước".\n\nShop không vội chốt đơn. Shop hỏi kỹ nhu cầu, tư vấn đúng phiên bản phù hợp, và dặn cách dùng trong những ngày đầu.\n\nHai tuần sau, bạn ấy nhắn lại: lần này thì dùng đều, và điều bạn ấy hài lòng nhất không phải sản phẩm — mà là "có người đồng hành trong lúc dùng".\n\n👉 Nếu bạn thấy câu chuyện này giống trường hợp của mình, chia sẻ bài viết này — và cứ nhắn cho shop, shop tư vấn kỹ như vậy cho bạn.\n\n#cauchuyenthat #khachhang',
+    '🎁 MINI GAME NHẸ CUỐI TUẦN — ĐOÁN ĐÚNG CÓ QUÀ\n\nThử tài tinh mắt của bạn với {P} nhé:\n\nTrong ảnh bài viết này, có MỘT chi tiết mà chỉ khách đã mua {P} ở shop mới nhận ra ngay. Bạn đoán đó là chi tiết gì?\n\n🎁 Shop tặng quà nhỏ cho 3 bạn comment đáp án đúng và nhanh nhất.\n⏰ Công bố kết quả vào tối Chủ nhật ngay dưới bài này.\n\nGợi ý nhỏ: hãy nhìn vào phần mà shop luôn kiểm tra kỹ nhất trước khi gửi hàng cho khách.\n\n👉 Comment đáp án của bạn + tag 1 người bạn vào chơi cùng cho vui nhé!\n\n#minigame #cuoituanvui',
+    '🙋 HỎI ĐÁP CỘNG ĐỒNG — BẠN THẮC MẮC GÌ VỀ {P}, CỨ HỎI\n\nChủ nhật là ngày shop dành riêng để trả lời cộng đồng:\n\nBất kỳ thắc mắc nào về {P} — giá cả, cách dùng, cách chọn phiên bản, chính sách của shop — bạn cứ để lại dưới comment, shop trả lời hết trong hôm nay, không câu nào bị bỏ sót.\n\nCâu hỏi nào được nhiều bạn quan tâm nhất, tuần tới shop sẽ làm hẳn một bài / video riêng để giải đáp chi tiết.\n\n👉 Để lại câu hỏi của bạn ngay dưới bài này nhé. Hỏi càng cụ thể, shop trả lời càng trúng ý bạn.\n\n#hoidap #congđong'
+  ],
+  launch:[
+    '👀 MỘT THỨ MỚI SẮP CÓ MẶT TẠI SHOP…\n\nShop giữ bí mật này suốt thời gian qua, hôm nay mới dám hé lộ tấm ảnh đầu tiên.\n\nChưa nói được tên, chưa nói được giá — chỉ bật mí một điều: đây là thứ khách của shop hỏi nhiều nhất trong suốt thời gian qua mà shop chưa từng có để bán.\n\nẢnh úp mở trong bài này chứa một gợi ý duy nhất về nó. Bạn tinh mắt có đoán ra được không?\n\n👉 Comment dự đoán của bạn ngay dưới bài — dự đoán đúng và sớm nhất sẽ có quà khi sản phẩm chính thức ra mắt.\n\n#sapramat #comingsoon',
+    '🧩 VẤN ĐỀ NÀY BAO LÂU NAY CHƯA AI GIẢI QUYẾT TỬ TẾ — CHO TỚI TUẦN NÀY\n\nKhách của shop than đi than lại một chuyện: dùng sản phẩm hiện tại thì thiếu một điều quan trọng, mà tìm khắp nơi cũng không có lựa chọn nào giải quyết trọn vẹn.\n\nShop đã ghi lại từng góp ý đó. Và sản phẩm sắp ra mắt của shop được làm ra để giải quyết đúng vấn đề ấy — không thêm thắt những thứ thừa, chỉ tập trung vào điều khách cần nhất.\n\nNgày ra mắt đang rất gần rồi.\n\n👉 Bấm theo dõi page để không bỏ lỡ ngày ra mắt — suất đầu tiên luôn có ưu đãi riêng cho người theo dõi từ đầu.\n\n#sapramat #giaiquyetvande',
+    '✨ HÉ LỘ CHI TIẾT ĐẦU TIÊN CỦA {P}\n\nHôm nay shop chính thức hé lộ chi tiết đầu tiên của {P} — và đây cũng là phần shop tâm đắc nhất trong toàn bộ sản phẩm:\n\nChi tiết này được làm đi làm lại nhiều lần mới đạt đúng ý shop muốn: vừa là điểm khác biệt lớn nhất so với những gì bạn từng thấy trên thị trường, vừa là thứ khách sẽ cảm nhận được ngay trong lần dùng đầu tiên.\n\nẢnh cận cảnh trong bài là hàng thật 100%, không chỉnh sửa để "nịnh mắt".\n\n👉 Comment cảm nhận đầu tiên của bạn về {P} nhé — shop rất muốn nghe ý kiến thật trước ngày ra mắt.\n\n#helo #sanphammoi',
+    '📝 DANH SÁCH CHỜ {P} CHÍNH THỨC MỞ\n\nTin vui cho bạn đã theo dõi từ những ngày úp mở đầu tiên: danh sách chờ {P} chính thức mở từ hôm nay.\n\nVì sao nên vào danh sách chờ?\n✓ Được báo giá và thông tin đầy đủ TRƯỚC ngày mở bán công khai\n✓ Suất sớm có ưu đãi riêng, không áp dụng khi mở bán đại trà\n✓ Được tư vấn 1-1 để chắc chắn {P} hợp với nhu cầu của bạn trước khi quyết định\n\nSố suất sớm có giới hạn theo đúng lượng hàng đợt đầu shop chuẩn bị được.\n\n👉 Comment "ĐĂNG KÝ" ngay dưới bài, shop inbox xác nhận suất chờ cho bạn trong hôm nay.\n\n#danhsachcho #uudaisom',
+    '🚀 {P} CHÍNH THỨC RA MẮT HÔM NAY\n\nNgày bạn chờ đã tới: {P} chính thức có mặt tại shop từ hôm nay.\n\nToàn bộ thông tin bạn cần đều có trong bài này:\n✓ {P} giải quyết đúng vấn đề mà khách của shop than phiền bấy lâu\n✓ Chi tiết sản phẩm đã được hé lộ và kiểm chứng trong suốt tuần qua\n✓ Giá mở bán và ưu đãi ngày ra mắt áp dụng cho khách chốt trong hôm nay\n✓ Cách đặt hàng: inbox cho shop, được tư vấn xác nhận trước khi chốt\n\nĐợt hàng đầu tiên số lượng có hạn — shop ưu tiên theo thứ tự inbox.\n\n👉 Inbox chốt đơn ngay trong ngày ra mắt để giữ ưu đãi của bạn nhé.\n\n#ramat #sanphammoi',
+    '💬 NHỮNG KHÁCH ĐẦU TIÊN NÓI GÌ VỀ {P}?\n\n{P} mới ra mắt được ít ngày, nhưng những phản hồi đầu tiên đã về tới shop (bạn cập nhật feedback thật của khách khi đăng bài này nhé):\n\nĐiểm khách nhắc tới nhiều nhất: đúng như những gì shop hé lộ trong tuần ra mắt — không "quảng cáo một đằng, sản phẩm một nẻo".\n\nShop cảm ơn những khách đầu tiên đã tin tưởng chốt đơn ngay từ đợt mở bán. Phản hồi của các bạn là cơ sở để shop giữ chất lượng ổn định cho các đợt sau.\n\n👉 Đặt hàng qua inbox ngay hôm nay — đợt đầu đang vơi dần, shop sẽ thông báo ngay khi hết hàng đợt này.\n\n#feedback #khachdautien',
+    '📌 TỔNG KẾT TUẦN RA MẮT {P} + GIẢI ĐÁP TOÀN BỘ THẮC MẮC\n\nTuần ra mắt {P} khép lại, shop tổng hợp và trả lời một lần toàn bộ thắc mắc khách hỏi nhiều nhất:\n\n1. {P} khác gì sản phẩm trước đây của shop?\n→ Khác ở đúng chi tiết đã hé lộ trong tuần: giải quyết trọn vẹn vấn đề khách góp ý bấy lâu.\n\n2. Hết đợt đầu thì bao giờ có lại?\n→ Shop đang chuẩn bị đợt tiếp theo, khách inbox giữ chỗ sẽ được báo trước.\n\n3. Mua trong tuần ra mắt có còn ưu đãi không?\n→ Ưu đãi ra mắt chỉ áp dụng trong tuần này; từ tuần sau về chính sách thường.\n\n4. Chưa chắc {P} hợp với mình thì sao?\n→ Cứ inbox, shop tư vấn kỹ theo nhu cầu của bạn trước — hợp mới mua.\n\n👉 Còn câu hỏi nào còn lại, comment dưới bài — shop trả lời hết nhé.\n\n#tongket #faq'
+  ]
+};
 function runCal(){
   var prod=document.getElementById('cProduct').value.trim();
   if(!prod){ toast('Bạn nhập sản phẩm / dịch vụ chính trước nhé'); document.getElementById('cProduct').focus(); return; }
+  var ind=document.getElementById('cIndustry').value;
   var goal=getGoal()||'sales';
+  var goalLabel=goal==='sales'?'Bán hàng':goal==='engage'?'Tăng tương tác':'Ra mắt sản phẩm';
   thinking(function(){
-    var rows=CAL[goal];
+    var rows=CAL[goal], fulls=CAL_FULL[goal];
     outTitle.textContent=TOOL_TITLES.calendar;
     outBox.className='out-box'; outBox.innerHTML='';
     var list=document.createElement('div'); list.className='cal-list';
-    var plain=['Lịch content 7 ngày cho: '+prod+' (mục tiêu: '+(goal==='sales'?'Bán hàng':goal==='engage'?'Tăng tương tác':'Ra mắt sản phẩm')+')',''];
-    rows.forEach(function(r){
-      var topic=r[1].replace(/\{P\}/g,prod), hook=r[3].replace(/\{P\}/g,prod);
+    var plain=['LỊCH CONTENT 7 NGÀY CHI TIẾT cho: '+prod+' · Ngành: '+ind+' · Mục tiêu: '+goalLabel,'Bấm "Chép kết quả" để lấy toàn bộ 7 bài viết hoàn chỉnh dưới đây.',''];
+    rows.forEach(function(r,idx){
+      var topic=r[1].replace(/\{P\}/g,prod), hook=r[3].replace(/\{P\}/g,prod), full=fulls[idx].replace(/\{P\}/g,prod);
       var d=document.createElement('div'); d.className='cal-day';
-      d.innerHTML='<div class="d">'+esc(r[0])+' · '+esc(r[2])+'</div><div class="t">'+esc(topic)+'</div><div class="hook">Hook gợi ý: “'+esc(hook)+'”</div><div class="f">CTA: '+esc(r[4])+'</div>';
+      d.innerHTML='<div class="d">'+esc(r[0])+' · '+esc(r[2])+'</div><div class="t">'+esc(topic)+'</div><div class="hook">Hook gợi ý: “'+esc(hook)+'”</div><div class="f">CTA: '+esc(r[4])+'</div>'+
+        '<div class="meta-row"><span>Giờ đăng gợi ý: '+esc(CAL_TIME[idx])+'</span><span>Định dạng: '+esc(r[2])+'</span><span>'+full.length+' ký tự nội dung</span></div>'+
+        '<details><summary>Xem thêm — đọc nội dung bài viết hoàn chỉnh của '+esc(r[0])+'</summary><div class="full-content"></div><button type="button" class="btn ghost small copy-day">Chép riêng bài '+esc(r[0])+'</button><div class="full-note">Mẹo: thay các chỗ shop dặn trong ngoặc bằng thông tin / feedback thật của shop bạn trước khi đăng.</div></details>';
+      d.querySelector('.full-content').textContent=full;
+      d.querySelector('.copy-day').addEventListener('click',function(){
+        var txt=full;
+        function ok(){ toast('Đã chép bài '+r[0]+' — dán vào Facebook là đăng được'); }
+        if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(ok).catch(function(){ ok(); }); } else { ok(); }
+      });
       list.appendChild(d);
-      plain.push(r[0]+' — '+topic+' ('+r[2]+') | Hook: '+hook+' | CTA: '+r[4]);
+      plain.push('════════ '+r[0].toUpperCase()+' · '+topic+' ════════');
+      plain.push('Định dạng: '+r[2]+' · Giờ đăng gợi ý: '+CAL_TIME[idx]);
+      plain.push('Hook: '+hook);
+      plain.push('CTA: '+r[4]);
+      plain.push('');
+      plain.push(full);
+      plain.push('');
     });
     outBox.appendChild(list);
     lastText=plain.join('\n');
     btnCopy.hidden=false; btnVariant.hidden=true;
-    outCount.textContent='7 ngày · 7 bài đã lên sẵn chủ đề, hook và CTA';
+    outCount.textContent='7 ngày · 7 bài viết hoàn chỉnh — bấm “Xem thêm” ở từng ngày để đọc';
     outTime.textContent='Tạo lúc '+new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'});
+    publishPanel.className='publish';
     linkedPack.className='linked-pack show';
-    linkedPack.innerHTML='Lịch này do <b>Trợ lý Nội dung</b> trong gói <b>Trợ lý AI Marketing (2.999.000đ)</b> đảm nhiệm mỗi tuần — bản đầy đủ còn viết luôn nội dung chi tiết từng bài cho bạn duyệt.<br><button type="button" class="btn small" id="calReg">Đăng ký gói này →</button>';
+    linkedPack.innerHTML='Lịch chi tiết này do <b>Trợ lý Nội dung</b> trong gói <b>Trợ lý AI Marketing (2.999.000đ)</b> đảm nhiệm mỗi tuần — bản đầy đủ lên lịch tự động theo đúng sản phẩm, giá và giọng văn riêng của shop bạn, bạn chỉ cần duyệt.<br><button type="button" class="btn small" id="calReg">Đăng ký gói này →</button>';
     document.getElementById('calReg').addEventListener('click',function(){ preselectProduct('marketing'); document.getElementById('dang-ky').scrollIntoView({behavior:reduce?'auto':'smooth'}); });
   });
 }
 document.getElementById('btnCal').addEventListener('click',runCal);
+
+/* ================= TOOL 4: IMAGE DESIGN (DEMO 1 LẦN) ================= */
+var imgDemoUsed=false, imgBitmap=null, imgFileName='';
+var imgFileEl=document.getElementById('imgFile');
+imgFileEl.addEventListener('change',function(){
+  var f=imgFileEl.files && imgFileEl.files[0];
+  if(!f) return;
+  if(!/^image\//.test(f.type)){ toast('File này không phải ảnh — bạn chọn lại ảnh sản phẩm nhé'); return; }
+  imgFileName=f.name;
+  var url=URL.createObjectURL(f);
+  var pv=document.getElementById('imgPreview');
+  pv.src=url;
+  document.getElementById('imgPreviewWrap').className='upload-preview show';
+  var im=new Image();
+  im.onload=function(){ imgBitmap=im; };
+  im.onerror=function(){ imgBitmap=null; toast('Chưa đọc được ảnh này — bạn thử ảnh JPG/PNG khác nhé'); };
+  im.src=url;
+  var shop=document.getElementById('pShop').value.trim(), nm=document.getElementById('pName').value.trim();
+  if(shop && !document.getElementById('imgShop').value.trim()) document.getElementById('imgShop').value=shop;
+  if(nm && !document.getElementById('imgName').value.trim()) document.getElementById('imgName').value=nm;
+});
+function wrapText(ctx,text,x,y,maxW,lineH,maxLines){
+  var words=(''+text).split(/\s+/), line='', lines=[];
+  for(var i=0;i<words.length;i++){
+    var test=line?line+' '+words[i]:words[i];
+    if(ctx.measureText(test).width>maxW && line){ lines.push(line); line=words[i]; if(lines.length>=maxLines) break; }
+    else line=test;
+  }
+  if(line && lines.length<maxLines) lines.push(line);
+  lines.forEach(function(l,i){ ctx.fillText(l,x,y+i*lineH); });
+  return lines.length;
+}
+function drawDesigned(cb){
+  var S=1080, cv=document.createElement('canvas'); cv.width=S; cv.height=S;
+  var ctx=cv.getContext('2d');
+  var shop=document.getElementById('imgShop').value.trim();
+  var name=document.getElementById('imgName').value.trim();
+  var offer=document.getElementById('imgOffer').value.trim();
+  var price=document.getElementById('imgPrice').value.trim();
+  var g=ctx.createLinearGradient(0,0,S,S); g.addColorStop(0,'#062b59'); g.addColorStop(.55,'#0877d8'); g.addColorStop(1,'#0da8c7');
+  ctx.fillStyle=g; ctx.fillRect(0,0,S,S);
+  ctx.fillStyle='rgba(255,255,255,.14)';
+  for(var i=0;i<26;i++){ ctx.beginPath(); ctx.arc((i*173)%S,(i*289)%S,3,0,7); ctx.fill(); }
+  /* header: shop name */
+  ctx.fillStyle='#ffffff'; ctx.textAlign='center';
+  ctx.font='800 40px "Be Vietnam Pro", system-ui, sans-serif';
+  wrapText(ctx,shop.toUpperCase(),S/2,86,S-140,48,1);
+  ctx.font='600 25px "Be Vietnam Pro", system-ui, sans-serif'; ctx.fillStyle='rgba(255,255,255,.85)';
+  ctx.fillText('Sản phẩm nổi bật hôm nay',S/2,132);
+  /* product photo card */
+  var px=70,py=168,pw=S-140,ph=560, r=28;
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(px+r,py); ctx.arcTo(px+pw,py,px+pw,py+ph,r); ctx.arcTo(px+pw,py+ph,px,py+ph,r); ctx.arcTo(px,py+ph,px,py,r); ctx.arcTo(px,py,px+pw,py,r); ctx.closePath();
+  ctx.clip();
+  ctx.fillStyle='#ffffff'; ctx.fillRect(px,py,pw,ph);
+  if(imgBitmap){
+    var iw=imgBitmap.naturalWidth||imgBitmap.width, ih=imgBitmap.naturalHeight||imgBitmap.height;
+    var sc=Math.max(pw/iw,ph/ih), dw=iw*sc, dh=ih*sc;
+    ctx.drawImage(imgBitmap, px+(pw-dw)/2, py+(ph-dh)/2, dw, dh);
+  }
+  ctx.restore();
+  ctx.strokeStyle='rgba(255,255,255,.65)'; ctx.lineWidth=3;
+  ctx.beginPath();
+  ctx.moveTo(px+r,py); ctx.arcTo(px+pw,py,px+pw,py+ph,r); ctx.arcTo(px+pw,py+ph,px,py+ph,r); ctx.arcTo(px,py+ph,px,py,r); ctx.arcTo(px,py,px+pw,py,r); ctx.closePath(); ctx.stroke();
+  /* offer badge */
+  if(offer){
+    ctx.font='800 30px "Be Vietnam Pro", system-ui, sans-serif';
+    var tw=Math.min(ctx.measureText(offer.toUpperCase()).width+52, S-160);
+    var bx=S/2-tw/2, by=py+ph-34;
+    ctx.fillStyle='#ffb020';
+    ctx.beginPath();
+    if(ctx.roundRect) ctx.roundRect(bx,by,tw,58,29); else ctx.rect(bx,by,tw,58);
+    ctx.fill();
+    ctx.fillStyle='#4a2f00';
+    wrapText(ctx,offer.toUpperCase(),S/2,by+40,tw-30,36,1);
+    ctx.fillStyle='#ffffff';
+  }
+  /* bottom: product name + price + CTA */
+  ctx.textAlign='center'; ctx.fillStyle='#ffffff';
+  ctx.font='900 52px "Be Vietnam Pro", system-ui, sans-serif';
+  var used=wrapText(ctx,name,S/2,836,S-120,60,2);
+  var y2=836+used*60+8;
+  if(price){ ctx.font='800 44px "Be Vietnam Pro", system-ui, sans-serif'; ctx.fillStyle='#ffe08a'; ctx.fillText('Giá: '+price,S/2,y2); y2+=58; }
+  ctx.font='700 30px "Be Vietnam Pro", system-ui, sans-serif'; ctx.fillStyle='rgba(255,255,255,.92)';
+  ctx.fillText('Inbox ngay hôm nay để được tư vấn & giữ ưu đãi',S/2,Math.min(y2+6,1018));
+  ctx.font='600 22px "Be Vietnam Pro", system-ui, sans-serif'; ctx.fillStyle='rgba(255,255,255,.7)';
+  ctx.fillText('Thiết kế bởi Metal.AI',S/2,1052);
+  cb(cv.toDataURL('image/jpeg',0.92));
+}
+function lockImageDemo(){
+  imgDemoUsed=true;
+  document.getElementById('imgFormWrap').style.display='none';
+  document.getElementById('imgLocked').className='locked-box show';
+  var tab=document.getElementById('tabImage');
+  if(tab) tab.innerHTML=tab.innerHTML.replace('Thiết kế ảnh sản phẩm','Thiết kế ảnh sản phẩm ✓');
+}
+function runImage(){
+  if(imgDemoUsed){ toast('Demo thiết kế ảnh đã dùng xong — xem gói đầy đủ ở phần sản phẩm nhé'); document.getElementById('san-pham').scrollIntoView({behavior:reduce?'auto':'smooth'}); return; }
+  if(!imgBitmap){ toast('Bạn tải ảnh sản phẩm của mình lên trước nhé — đó là ảnh AI sẽ thiết kế lại'); imgFileEl.focus(); return; }
+  var shop=document.getElementById('imgShop').value.trim();
+  if(!shop){ toast('Bạn nhập tên shop / fanpage — tên shop sẽ in trên ảnh thiết kế'); document.getElementById('imgShop').focus(); return; }
+  var name=document.getElementById('imgName').value.trim();
+  if(!name){ toast('Bạn nhập tên sản phẩm — tên này sẽ in trên ảnh và trong caption'); document.getElementById('imgName').focus(); return; }
+  var offer=document.getElementById('imgOffer').value.trim();
+  var price=document.getElementById('imgPrice').value.trim();
+  thinking(function(){
+    drawDesigned(function(dataUrl){
+      var caption=[];
+      caption.push('✨ '+name+' — LÊN SÓNG TẠI '+shop.toUpperCase()+' ✨');
+      caption.push('');
+      caption.push('Ảnh thật 100% từ shop, thiết kế lại gọn gàng để bạn nhìn phát là thấy rõ sản phẩm. '+name+' là mặt hàng đang được khách hỏi nhiều nhất tại '+shop+' trong đợt này.');
+      caption.push('');
+      caption.push('Vì sao khách chọn '+name+' tại '+shop+':');
+      caption.push('✓ Ảnh thật, nhận hàng được kiểm tra trước khi thanh toán');
+      caption.push('✓ Được tư vấn kỹ theo đúng nhu cầu trước khi chốt đơn');
+      caption.push('✓ Hỗ trợ đầy đủ sau bán hàng — liên hệ là có người trả lời');
+      if(offer){ caption.push(''); caption.push('ƯU ĐÃI ĐANG ÁP DỤNG: '+offer+'. Ưu đãi theo đợt, số lượng có hạn — bạn nhắn sớm để shop giữ suất nhé.'); }
+      if(price){ caption.push(''); caption.push('Giá bán: '+price); }
+      caption.push('');
+      caption.push('Bạn cần tư vấn thêm cứ comment hoặc inbox ngay cho '+shop+' — shop trả lời nhanh và tư vấn đúng trường hợp của bạn.');
+      caption.push('');
+      caption.push('— '+shop+' —');
+      caption.push('#shoponline #muasamonline #dealhot');
+      var capText=caption.join('\n');
+      outTitle.textContent=TOOL_TITLES.image;
+      outBox.className='out-box'; outBox.innerHTML='';
+      var wrap=document.createElement('div'); wrap.className='design-result';
+      wrap.innerHTML='<img class="designed" alt="Ảnh sản phẩm đã được Metal.AI thiết kế lại với khung, tiêu đề và ưu đãi">'+
+        '<div class="design-caption"></div>'+
+        '<div class="design-actions"><a class="btn" download="metal-ai-thiet-ke-anh.jpg">Tải ảnh đã thiết kế</a><button type="button" class="btn ghost" id="btnCopyCap">Chép caption đi kèm</button></div>'+
+        '<div class="demo-done"><h4>Bạn vừa dùng xong lượt demo thiết kế ảnh (1 lần)</h4><p>Demo ảnh đến đây là đóng lại. Muốn thiết kế ảnh & viết content không giới hạn mỗi ngày theo đúng phong cách shop mình, bạn xem các gói bên dưới — hoặc để lại thông tin đăng ký, đội ngũ Metal.AI demo tiếp trực tiếp trên sản phẩm của bạn.</p><div class="row"><a class="btn" href="#san-pham">Xem sản phẩm & giá →</a><a class="btn ghost" href="#dang-ky">Đăng ký tư vấn miễn phí</a><button type="button" class="btn ghost" data-open-chat>Chat với An</button></div></div>';
+      wrap.querySelector('img.designed').src=dataUrl;
+      wrap.querySelector('.design-caption').textContent=capText;
+      wrap.querySelector('a.btn').href=dataUrl;
+      outBox.appendChild(wrap);
+      lastText=capText;
+      btnCopy.hidden=false; btnVariant.hidden=true;
+      outCount.textContent='1 ảnh thiết kế 1080×1080 + caption hoàn chỉnh · Demo 1 lần đã dùng';
+      outTime.textContent='Tạo lúc '+new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'});
+      publishPanel.className='publish'; linkedPack.className='linked-pack'; linkedPack.innerHTML='';
+      document.getElementById('btnCopyCap').addEventListener('click',function(){ copyLastText('Đã chép caption — dán kèm ảnh vừa tải khi đăng Facebook nhé'); });
+      bindChatOpeners(wrap);
+      lockImageDemo();
+      toast('Thiết kế xong! Cuộn xuống phần sản phẩm để mở bản đầy đủ nhé');
+      setTimeout(function(){
+        document.getElementById('san-pham').scrollIntoView({behavior:reduce?'auto':'smooth'});
+      }, reduce?400:10000);
+    });
+  });
+}
+document.getElementById('btnImage').addEventListener('click',runImage);
 
 /* ================= PRODUCTS RENDER ================= */
 var checkSvg='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0da8c7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
@@ -1029,7 +1320,7 @@ regForm.addEventListener('submit',function(e){
     })
     .catch(function(){
       formStatus.className='form-status err';
-      formStatus.textContent='Chưa gửi được do kết nối gián đoạn. Bạn thử lại sau ít phút, hoặc nhắn trực tiếp cho An ở mục tư vấn phía trên để An ghi nhận thay nhé.';
+      formStatus.textContent='Chưa gửi được do kết nối gián đoạn. Bạn thử lại sau ít phút, hoặc bấm nút chat An phát sáng ở góc màn hình để An ghi nhận thay nhé.';
     })
     .finally(function(){ btn.disabled=false; btn.textContent='Gửi thông tin đăng ký'; });
 });
@@ -1214,13 +1505,31 @@ chatForm.addEventListener('submit',function(e){
   botSay('Dạ An là trợ lý tự động nên An trả lời ngay được các câu về sản phẩm, giá và cách chọn gói. Còn tư vấn sâu 1-1 theo đúng shop của anh/chị thì chuyên viên người thật sẽ phụ trách — anh/chị để lại tên và số điện thoại, An chuyển thông tin qua ngay để chuyên viên gọi lại ạ.');
   setTimeout(function(){ if(cState==='idle') startLead(''); }, reduce?100:1400);
 });
+/* floating chat open/close */
+var chatPanel=document.getElementById('chatPanel'), chatFab=document.getElementById('chatFab');
+function openChat(){
+  chatPanel.classList.add('open'); chatFab.setAttribute('aria-expanded','true');
+  var lbl=document.querySelector('.chat-fab-label'); if(lbl) lbl.style.display='none';
+  setTimeout(function(){ try{chatText.focus({preventScroll:true});}catch(e){} },80);
+}
+function closeChat(){ chatPanel.classList.remove('open'); chatFab.setAttribute('aria-expanded','false'); }
+chatFab.addEventListener('click',function(){ chatPanel.classList.contains('open')?closeChat():openChat(); });
+document.getElementById('chatClose').addEventListener('click',closeChat);
+function bindChatOpeners(scope){
+  (scope||document).querySelectorAll('[data-open-chat]').forEach(function(el){
+    if(el._chatBound) return; el._chatBound=true;
+    el.addEventListener('click',function(e){ e.preventDefault(); openChat(); });
+  });
+}
+bindChatOpeners(document);
+
 /* greeting */
 botSay('Dạ An chào anh/chị ạ! An là tư vấn viên của <b>Metal.AI</b>. Anh/chị cứ thử các công cụ AI ở đầu trang, hoặc nhắn cho An nhu cầu của mình — An gợi ý đúng gói phù hợp, không tư vấn lan man.<br><br>Anh/chị đang ở tình trạng nào dưới đây ạ?', 300);
 setChips(START_CHIPS);
 
 /* bottom nav active state */
 var navLinks=document.querySelectorAll('.bottomnav a');
-var secs=['trai-nghiem','san-pham','tu-van','dang-ky'];
+var secs=['trai-nghiem','san-pham','dang-ky'];
 if('IntersectionObserver' in window){
   var nio=new IntersectionObserver(function(es){ es.forEach(function(e){
     if(e.isIntersecting){ navLinks.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href')==='#'+e.target.id); }); }

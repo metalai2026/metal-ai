@@ -774,6 +774,47 @@ figcaption{font-size:11px;font-weight:700;letter-spacing:1.7px;text-transform:up
 /* Footer: bỏ dải gradient phát sáng trên miệng */
 footer::before{background:var(--line2);box-shadow:none;height:1px}
 .reg-box::before{box-shadow:none}
+
+/* ================= THẺ SẢN PHẨM BỔ SUNG + KHUNG CHỌN GÓI DẠNG DANH SÁCH ================= */
+/* Dòng "Phù hợp với" + danh sách "Gồm có" ngắn gọn trong thẻ sản phẩm */
+.prod .fit{font-size:13.5px;line-height:1.55;color:var(--ink2);background:var(--acc-soft);border-radius:10px;padding:10px 13px;margin:0 0 14px}
+.prod .fit strong{color:var(--acc)}
+.prod .includes{margin:0 0 16px}
+.prod .includes .inc-title{display:block;font-size:11px;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:var(--navy);margin-bottom:8px}
+.prod .includes ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.prod .includes li{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;line-height:1.5;color:var(--ink2)}
+.prod .includes li::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--acc);flex:none;margin-top:8px}
+.prod .detail-link{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:13.5px;font-weight:800;color:var(--acc);text-decoration:none;min-height:36px}
+.prod .detail-link:hover{text-decoration:underline}
+/* Gói nổi bật ("Được chọn nhiều"): viền đậm + bóng rõ hơn hẳn các gói khác */
+.prod.featured{border:2px solid var(--acc);box-shadow:0 26px 54px color-mix(in srgb, var(--acc) 28%, transparent),0 10px 26px rgba(13,71,130,.14),inset 0 1px 0 rgba(255,255,255,.7)}
+@media (hover:hover){
+  .prod.featured:hover{border-color:var(--acc);box-shadow:0 30px 60px color-mix(in srgb, var(--acc) 34%, transparent),0 12px 28px rgba(13,71,130,.16),inset 0 1px 0 rgba(255,255,255,.7)}
+}
+.detail-card{scroll-margin-top:84px}
+
+/* Khung "Vẫn phân vân giữa các gói?": danh sách từng ý một dòng, không còn đoạn văn dài */
+.compare-strip{align-items:flex-start}
+.compare-main{flex:1;min-width:min(520px,100%)}
+.compare-main h3{font-size:17px;margin:0 0 4px;color:var(--navy)}
+.compare-lead{font-size:13px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:var(--blue-d);margin:0 0 6px}
+.compare-list{list-style:none;margin:0;padding:0}
+.compare-list li{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding:10px 0;border-bottom:1px dashed var(--line2);font-size:14px;line-height:1.5;color:var(--ink2)}
+.compare-list li:last-child{border-bottom:0}
+.compare-list .cond{flex:1 1 220px;min-width:0}
+.compare-list .arrow{color:var(--blue);font-weight:900;flex:none}
+.compare-list .pick{flex:none;color:var(--ink2)}
+.compare-list .pick strong{color:var(--navy)}
+.compare-alt{margin:14px 0 0;font-size:14px;color:var(--ink2)}
+.compare-actions{display:flex;flex-direction:column;gap:10px;flex:none}
+.compare-actions .btn{white-space:nowrap}
+.compare-main p{flex:none;min-width:0}
+@media(max-width:640px){
+  .compare-list li{gap:6px 8px;padding:11px 0}
+  .compare-list .cond{flex:1 1 100%}
+  .compare-actions{width:100%}
+  .compare-actions .btn{width:100%}
+}
 </style>
 <script>try{if(window.matchMedia&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){document.documentElement.classList.add('js-fx');}}catch(e){}</script>
 </head>
@@ -1247,7 +1288,7 @@ footer::before{background:var(--line2);box-shadow:none;height:1px}
       <div class="detail-list">
 
         <!-- 01 -->
-        <article class="detail-card reveal acc acc-1">
+        <article class="detail-card reveal acc acc-1" id="goi-1">
           <div class="detail-top">
             <div class="detail-num">01</div>
             <div class="detail-title">
@@ -1288,7 +1329,7 @@ footer::before{background:var(--line2);box-shadow:none;height:1px}
         </article>
 
         <!-- 02 -->
-        <article class="detail-card reveal acc acc-2">
+        <article class="detail-card reveal acc acc-2" id="goi-2">
           <div class="detail-top">
             <div class="detail-num">02</div>
             <div class="detail-title">
@@ -1340,7 +1381,7 @@ footer::before{background:var(--line2);box-shadow:none;height:1px}
         </article>
 
         <!-- 03 -->
-        <article class="detail-card reveal acc acc-3">
+        <article class="detail-card reveal acc acc-3" id="goi-3">
           <div class="detail-top">
             <div class="detail-num">03</div>
             <div class="detail-title">
@@ -1387,7 +1428,7 @@ footer::before{background:var(--line2);box-shadow:none;height:1px}
         </article>
 
         <!-- 04 -->
-        <article class="detail-card reveal acc acc-4">
+        <article class="detail-card reveal acc acc-4" id="goi-4">
           <div class="detail-top">
             <div class="detail-num">04</div>
             <div class="detail-title">
@@ -1435,9 +1476,21 @@ footer::before{background:var(--line2);box-shadow:none;height:1px}
       </div>
 
       <div class="compare-strip reveal">
-        <p><strong>Vẫn phân vân giữa các gói?</strong> Cách chọn nhanh: mới bắt đầu → gói 01. Bí content mỗi ngày → gói 02. Nhiều inbox, sót khách → gói 03. Muốn dựng trọn bộ một lần → gói 04. Hoặc nhắn cho An, An hỏi 1–2 câu là gợi ý đúng gói cho bạn.</p>
-        <button type="button" class="btn" data-open-chat>Nhắn tin với Metal.AI — hỏi An ngay</button>
-        <a class="btn ghost" href="#dang-ky">Hoặc đăng ký tư vấn miễn phí</a>
+        <div class="compare-main">
+          <h3>Vẫn phân vân giữa các gói?</h3>
+          <p class="compare-lead">Cách chọn nhanh:</p>
+          <ul class="compare-list">
+            <li><span class="cond">Mới bắt đầu làm marketing</span><span class="arrow" aria-hidden="true">→</span><span class="pick"><strong>Gói 01 · Kỹ năng Marketing</strong> · 599.000đ</span></li>
+            <li><span class="cond">Cần content đều mỗi ngày, bí ý tưởng viết bài</span><span class="arrow" aria-hidden="true">→</span><span class="pick"><strong>Gói 02 · Trợ lý AI Marketing</strong> · 2.999.000đ</span></li>
+            <li><span class="cond">Nhiều inbox, hay sót khách</span><span class="arrow" aria-hidden="true">→</span><span class="pick"><strong>Gói 03 · Trợ lý AI Bán hàng</strong> · 2.499.000đ</span></li>
+            <li><span class="cond">Muốn hệ thống trọn bộ một lần</span><span class="arrow" aria-hidden="true">→</span><span class="pick"><strong>Gói 04 · Phòng ban Một người</strong> · 4.999.000đ</span></li>
+          </ul>
+          <p class="compare-alt">Hoặc nhắn cho An, An hỏi 1–2 câu là gợi ý đúng gói cho bạn.</p>
+        </div>
+        <div class="compare-actions">
+          <button type="button" class="btn" data-open-chat>Nhắn An</button>
+          <a class="btn ghost" href="#dang-ky">Hoặc đăng ký tư vấn miễn phí</a>
+        </div>
       </div>
     </div>
   </section>
@@ -1660,18 +1713,26 @@ var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: re
 var PRODUCTS = [
   { id:'skills', tag:'Nền tảng', name:'Kỹ năng Marketing', price:599000, old:1000000,
     desc:'Trang bị tư duy, phương pháp và kỹ năng cần thiết để xây dựng, phát triển hoạt động Marketing.',
+    fit:'Người mới bắt đầu làm marketing, muốn có nền tảng bài bản trước khi dùng AI.',
+    includes:['Tư duy & phương pháp Marketing nền tảng','Nghiên cứu thị trường, đối thủ và khách hàng','Xây thương hiệu & nội dung đa nền tảng','Đọc số liệu, tối ưu website & nội dung tìm kiếm'],
     feats:['Xây dựng bộ quy chuẩn thương hiệu và mô hình kinh doanh Canvas.','Nghiên cứu thị trường, đối thủ và khách hàng.','Xây dựng nội dung đa nền tảng và phát triển thương hiệu.','Phân tích dữ liệu, tối ưu website và nội dung tìm kiếm.'],
     tool:null, toolLabel:'' },
   { id:'marketing', tag:'Marketing', name:'Trợ lý AI Marketing', price:2999000, old:5000000, featured:true,
     desc:'Hệ thống trợ lý hỗ trợ lập kế hoạch, sáng tạo nội dung, thiết kế và triển khai Marketing.',
+    fit:'Shop cần content đều mỗi ngày mà không muốn ôm hết việc viết lách, thiết kế.',
+    includes:['Lập kế hoạch & chiến lược content','Viết bài, kịch bản & lịch đăng bài','Thiết kế ảnh, banner quảng cáo','Làm video, giọng đọc & phụ đề tự động'],
     feats:['Trợ lý chiến lược: phân tích thị trường, khách hàng và lập kế hoạch.','Trợ lý nội dung: lên ý tưởng, viết bài, kịch bản và lịch đăng.','Trợ lý thiết kế: tạo hình ảnh, banner và hình ảnh quảng cáo.','Trợ lý video: tạo video, giọng đọc và phụ đề tự động.','Trợ lý tối ưu tìm kiếm: nghiên cứu từ khóa và viết bài cho website.'],
     tool:'post', toolLabel:'Thử AI viết bài' },
   { id:'sales', tag:'Bán hàng', name:'Trợ lý AI Bán hàng', price:2499000, old:5000000,
     desc:'Tự động hỗ trợ tư vấn, quản lý khách hàng tiềm năng, chăm sóc và theo dõi hiệu quả bán hàng.',
+    fit:'Shop nhiều inbox, hay sót khách và trả lời chậm.',
+    includes:['Trả lời & tư vấn khách tự động','Thu thập, phân loại khách tiềm năng','Nhắc lịch & chăm sóc khách chưa mua','Theo dõi tỷ lệ chốt đơn & doanh thu'],
     feats:['Trợ lý tư vấn: trả lời, phân tích nhu cầu và đề xuất sản phẩm.','Trợ lý khách hàng: thu thập, phân loại và đánh giá tiềm năng.','Trợ lý chăm sóc: nhắc lịch, gửi tài liệu và chăm sóc khách chưa mua.','Trợ lý quản lý: theo dõi hiệu quả, tỷ lệ chuyển đổi và dự báo doanh thu.'],
     tool:'inbox', toolLabel:'Thử AI trả lời inbox' },
   { id:'setup', tag:'Trọn gói', name:'Thiết lập Phòng ban Một người', price:4999000, old:10000000,
     desc:'Thiết lập hệ thống công cụ, trợ lý và quy trình tự động hóa theo nhu cầu vận hành thực tế.',
+    fit:'Shop muốn dựng hệ thống trọn bộ một lần, dùng lâu dài.',
+    includes:['Đủ bộ trợ lý Marketing + Bán hàng','Tự động hóa quy trình bằng n8n & Make','Dựng landing page & website mini','Thiết lập theo đúng vận hành của shop'],
     feats:['Thiết lập kỹ năng làm việc trên Claude và ChatGPT.','Thiết lập hệ thống trợ lý Marketing và bán hàng.','Thiết lập tự động hóa quy trình bằng n8n và Make AI.','Xây dựng trang đích và website mini.'],
     tool:'calendar', toolLabel:'Thử AI lên lịch content' }
 ];
@@ -2679,25 +2740,41 @@ function runWebsite(){
 document.getElementById('btnWebsite').addEventListener('click',runWebsite);
 
 /* ================= PRODUCTS RENDER =================
-   Thẻ sản phẩm rút gọn: tên gói, giá, 1 dòng mô tả, nút đăng ký.
-   Mô tả sâu của từng gói chỉ nằm ở mục Chi tiết 4 gói. */
+   Thẻ sản phẩm: tên gói, giá, mô tả ngắn, dòng "Phù hợp với", danh sách "Gồm có"
+   viết lại ngắn gọn, nút đăng ký và link xem chi tiết. Mô tả sâu của từng gói
+   chỉ nằm ở mục Chi tiết 4 gói. */
 var prodGrid=document.getElementById('prodGrid');
 PRODUCTS.forEach(function(p,idx){
   var save=p.old-p.price;
+  var incHtml=(p.includes||[]).map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('');
   var card=document.createElement('article'); card.className='prod reveal acc acc-'+(idx+1)+(p.featured?' featured':'');
   card.innerHTML=
     '<span class="tag">0'+(idx+1)+' · '+esc(p.tag)+'</span>'+(p.featured?'<span class="badge">Được chọn nhiều</span>':'')+
     '<h3>'+esc(p.name)+'</h3><p class="desc">'+esc(p.desc)+'</p>'+
+    (p.fit?'<p class="fit"><strong>Phù hợp với:</strong> '+esc(p.fit)+'</p>':'')+
+    (incHtml?'<div class="includes"><span class="inc-title">Gồm có</span><ul>'+incHtml+'</ul></div>':'')+
     '<div class="price-box"><span class="old">Giá gốc: '+money(p.old)+'</span><div class="price">'+money(p.price).replace('đ','')+'<small>đ</small></div><span class="save">Tiết kiệm '+money(save)+'</span></div>'+
     '<div class="cta-row">'+
       '<button type="button" class="btn" data-reg="'+p.id+'">Đăng ký gói này</button>'+
-    '</div>';
+    '</div>'+
+    '<a class="detail-link" href="#goi-'+(idx+1)+'" data-detail="'+(idx+1)+'">Xem chi tiết ↓</a>';
   prodGrid.appendChild(card);
 });
 prodGrid.addEventListener('click',function(e){
-  var t=e.target.closest('[data-try]'), r=e.target.closest('[data-reg]');
+  var t=e.target.closest('[data-try]'), r=e.target.closest('[data-reg]'), d=e.target.closest('[data-detail]');
   if(t){ switchTool(t.getAttribute('data-try')); document.getElementById('trai-nghiem').scrollIntoView({behavior:reduce?'auto':'smooth'}); }
   if(r){ preselectProduct(r.getAttribute('data-reg')); document.getElementById('dang-ky').scrollIntoView({behavior:reduce?'auto':'smooth'}); }
+  if(d){
+    e.preventDefault();
+    var target=document.getElementById('goi-'+d.getAttribute('data-detail'));
+    if(target){
+      if(!target.classList.contains('open')){
+        var tg=target.querySelector('.detail-toggle');
+        if(tg) tg.click();
+      }
+      setTimeout(function(){ target.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}); },60);
+    }
+  }
 });
 /* observe newly added cards */
 if('IntersectionObserver' in window && !reduce){ prodGrid.querySelectorAll('.reveal').forEach(function(el){io.observe(el);}); }

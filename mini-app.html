@@ -89,9 +89,12 @@ section[id],.hero{scroll-margin-top:72px}
 
 /* ---------- Playground ---------- */
 .playground{background:var(--surface);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow-lg);overflow:hidden}
-.tool-tabs{display:flex;gap:0;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.tool-tab{flex:1 1 168px;min-width:0;border:0;background:transparent;padding:16px 10px;font-weight:800;font-size:14px;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;text-align:center}
-.tab-new{background:var(--grad);color:#fff;font-size:10px;font-weight:900;letter-spacing:.6px;padding:3px 8px;border-radius:999px;text-transform:uppercase;box-shadow:0 4px 10px rgba(8,119,216,.35);animation:tabPulse 1.8s ease-in-out infinite;flex:none}
+.tool-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.tool-tab{min-width:0;border:0;background:transparent;padding:10px 8px;font-weight:800;font-size:13.5px;line-height:1.3;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;display:flex;align-items:center;justify-content:center;gap:7px;height:60px;text-align:center}
+.tool-tab .tab-label{white-space:nowrap}
+.tab-new{background:var(--grad);color:#fff;font-size:10px;font-weight:900;letter-spacing:.6px;line-height:1.2;padding:3px 8px;border-radius:999px;text-transform:uppercase;box-shadow:0 4px 10px rgba(8,119,216,.35);animation:tabPulse 1.8s ease-in-out infinite;flex:none}
+@media(max-width:1180px){.tool-tab{font-size:12.5px;gap:6px;padding:10px 6px}.tab-new{font-size:9.5px;padding:3px 7px}}
+@media(max-width:900px){.tool-tab{height:66px}.tool-tab .tab-label{white-space:normal;text-wrap:balance}}
 @keyframes tabPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
 .web-callout{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:linear-gradient(115deg,rgba(7,86,181,.09),rgba(23,179,212,.12));border:1.5px solid var(--line2);border-radius:16px;padding:14px 18px;cursor:pointer;margin-bottom:18px;color:var(--ink2);font-size:14px;line-height:1.55}
 .web-callout:hover{border-color:var(--blue);box-shadow:var(--shadow)}
@@ -101,7 +104,7 @@ section[id],.hero{scroll-margin-top:72px}
 @media (prefers-color-scheme: dark){.web-callout .wc-text strong{color:var(--ink)}}
 .web-callout .wc-go{flex:none;font-weight:800;color:var(--blue-d);white-space:nowrap}
 @media(max-width:640px){.web-callout{flex-wrap:wrap;gap:10px}.web-callout .wc-go{width:100%}}
-.tool-tab svg{flex:none}
+.tool-tab svg{flex:none;width:17px;height:17px}
 .tool-tab.active{color:var(--blue-d);border-bottom-color:var(--blue);background:var(--surface2)}
 .tool-body{display:grid;grid-template-columns:400px 1fr;min-height:480px}
 @media(max-width:900px){.tool-body{grid-template-columns:1fr}}
@@ -407,27 +410,36 @@ section[id],.hero{scroll-margin-top:72px}
 .form-note{text-align:center;font-size:12px;color:var(--muted2);margin:12px 0 0}
 
 /* ---------- Popup chúc mừng đăng ký thành công ---------- */
-.success-overlay{position:fixed;inset:0;z-index:200;background:rgba(4,28,52,.62);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:18px}
+.success-overlay{position:fixed;inset:0;z-index:200;background:rgba(4,28,52,.62);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:12px}
 .success-overlay.open{display:flex}
-.success-modal{background:var(--surface);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow-lg);width:min(480px,100%);max-height:calc(100dvh - 36px);overflow-y:auto;padding:30px 28px 24px;text-align:center;position:relative;animation:successPop .32s ease}
+.success-modal{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow-lg);width:min(460px,100%);max-height:calc(100dvh - 24px);overflow-y:auto;padding:20px 20px 16px;text-align:center;position:relative;animation:successPop .32s ease}
 @keyframes successPop{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
-.success-close{position:absolute;top:12px;right:12px;width:38px;height:38px;min-height:38px;border-radius:50%;border:1px solid var(--line2);background:var(--surface);color:var(--ink2);font-size:19px;line-height:1;cursor:pointer;display:grid;place-items:center}
-.success-icon{width:74px;height:74px;border-radius:50%;background:linear-gradient(135deg,#0e9f6e,#17b3d4);color:#fff;display:grid;place-items:center;margin:2px auto 16px;box-shadow:0 14px 30px rgba(14,159,110,.32)}
-.success-modal h3{font-size:23px;font-weight:900;letter-spacing:-.4px;margin:0 0 8px;text-transform:none}
-.success-modal .s-sub{font-size:14.5px;color:var(--ink2);margin:0 0 16px;line-height:1.6}
+.success-close{position:absolute;top:8px;right:8px;width:32px;height:32px;min-height:32px;border-radius:50%;border:1px solid var(--line2);background:var(--surface);color:var(--ink2);font-size:17px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.success-icon{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#0e9f6e,#17b3d4);color:#fff;display:grid;place-items:center;margin:0 auto 10px;box-shadow:0 10px 22px rgba(14,159,110,.3)}
+.success-modal h3{font-size:20px;font-weight:900;letter-spacing:-.4px;margin:0 0 5px;text-transform:none;line-height:1.25}
+.success-modal .s-sub{font-size:13.5px;color:var(--ink2);margin:0 0 12px;line-height:1.5}
 .success-modal .s-sub strong{color:var(--navy)}
 @media (prefers-color-scheme: dark){.success-modal .s-sub strong{color:var(--ink)}}
-.success-detail{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:13px 15px;font-size:13.5px;color:var(--ink2);text-align:left;display:none;margin-bottom:16px;line-height:1.65}
+.success-detail{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:13px;color:var(--ink2);text-align:left;display:none;margin-bottom:12px;line-height:1.5}
 .success-detail.show{display:block}
 .success-detail b{color:var(--blue-d)}
-.success-steps{display:grid;gap:10px;text-align:left;margin:0 0 20px}
-.success-step{display:flex;gap:11px;align-items:flex-start;background:var(--cyan-soft);border:1px solid var(--line);border-radius:13px;padding:12px 13px;font-size:13.5px;color:var(--ink2);line-height:1.55}
-.success-step .s-ic{width:34px;height:34px;border-radius:10px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;color:var(--blue);flex:none}
-.success-step strong{color:var(--navy);display:block;font-size:14px}
+.success-steps{display:grid;gap:8px;text-align:left;margin:0 0 14px}
+.success-step{display:flex;gap:9px;align-items:flex-start;background:var(--cyan-soft);border:1px solid var(--line);border-radius:12px;padding:9px 11px;font-size:13px;color:var(--ink2);line-height:1.45}
+.success-step .s-ic{width:28px;height:28px;border-radius:8px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;color:var(--blue);flex:none}
+.success-step strong{color:var(--navy);display:block;font-size:13.5px}
 @media (prefers-color-scheme: dark){.success-step strong{color:var(--ink)}}
-.success-actions{display:flex;gap:10px;flex-wrap:wrap}
-.success-actions .btn{flex:1;min-width:150px}
-.success-note{font-size:12px;color:var(--muted2);margin:14px 0 0;line-height:1.5}
+.success-actions{display:flex;gap:9px;flex-wrap:wrap}
+.success-actions .btn{flex:1;min-width:150px;min-height:44px;padding:11px 14px;font-size:13.5px}
+.success-note{font-size:11.5px;color:var(--muted2);margin:10px 0 0;line-height:1.45}
+@media(max-height:620px){
+  .success-modal{padding:14px 16px 12px}
+  .success-icon{width:40px;height:40px;margin-bottom:7px}
+  .success-modal h3{font-size:18px}
+  .success-modal .s-sub{margin-bottom:9px}
+  .success-detail{margin-bottom:9px}
+  .success-steps{margin-bottom:11px}
+  .success-note{display:none}
+}
 @media(prefers-reduced-motion:reduce){.success-modal{animation:none}}
 
 /* ---------- Feedback người dùng ---------- */
@@ -467,8 +479,10 @@ footer strong{color:var(--navy);font-size:19px}
 .reveal{opacity:1;transform:none}
 .reveal.visible{opacity:1;transform:none}
 @media(max-width:640px){
-  .tool-tabs{flex-wrap:wrap;overflow-x:visible}
-  .tool-tab{flex:1 1 50%;min-width:0;padding:12px 6px;font-size:12.5px;gap:6px}
+  .tool-tabs{grid-template-columns:1fr 1fr}
+  .tool-tab{height:52px;padding:10px 6px;font-size:12.5px;gap:6px}
+  .tool-tab:last-child{grid-column:1/-1}
+  .tool-tab .tab-label{white-space:normal}
   .tool-tab svg{display:none}
 }
 @media(prefers-reduced-motion:reduce){
@@ -539,23 +553,23 @@ footer strong{color:var(--navy);font-size:19px}
         <div class="tool-tabs" role="tablist" aria-label="Công cụ trải nghiệm">
           <button class="tool-tab active" type="button" data-tool="post" role="tab" aria-selected="true">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-            Viết bài quảng cáo
+            <span class="tab-label">Viết bài quảng cáo</span>
           </button>
           <button class="tool-tab" type="button" data-tool="inbox" role="tab" aria-selected="false">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.3 8.6 8.6 0 0 1-3.4-.7L3 20l1-5.7a8.2 8.2 0 0 1-1-3.8A8.4 8.4 0 0 1 11.5 2h.5A8.4 8.4 0 0 1 21 11.5Z"/></svg>
-            Trả lời inbox khách
+            <span class="tab-label">Trả lời inbox khách</span>
           </button>
           <button class="tool-tab" type="button" data-tool="calendar" role="tab" aria-selected="false">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 9h18"/></svg>
-            Lịch content 7 ngày
+            <span class="tab-label">Lịch content 7 ngày</span>
           </button>
           <button class="tool-tab" type="button" data-tool="image" role="tab" aria-selected="false" id="tabImage">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>
-            Thiết kế ảnh sản phẩm
+            <span class="tab-label">Thiết kế ảnh sản phẩm</span>
           </button>
           <button class="tool-tab" type="button" data-tool="website" role="tab" aria-selected="false" id="tabWebsite">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
-            Làm website demo <span class="tab-new">Mới</span>
+            <span class="tab-label">Làm website demo</span> <span class="tab-new">Mới</span>
           </button>
         </div>
 
@@ -607,15 +621,16 @@ footer strong{color:var(--navy);font-size:19px}
             <!-- INBOX FORM -->
             <div class="tool-pane" data-pane="inbox" hidden>
               <h3>AI trả lời inbox khách</h3>
-              <p class="hint">Chọn một câu khách hay hỏi, hoặc tự gõ câu hỏi thật mà shop bạn vừa nhận.</p>
+              <p class="hint">Chọn một câu khách hay hỏi, hoặc tự gõ câu hỏi thật mà shop bạn vừa nhận. AI đọc đúng từng ý trong câu — hỏi giá, chê đắt, hỏi ưu đãi, size, ship hay chốt đơn, kể cả nhiều ý trong cùng một câu — rồi soạn câu trả lời bám sát đúng ý đó, dùng lại luôn các chi tiết khách đã nói (cân nặng, màu, tỉnh giao hàng…).</p>
               <div class="field">
                 <label>Câu khách hay hỏi — bấm để thử nhanh</label>
                 <div class="chips" id="inboxSamples">
                   <button type="button" class="chip">Shop ơi, sản phẩm này còn hàng không?</button>
                   <button type="button" class="chip">Giá bao nhiêu vậy shop?</button>
-                  <button type="button" class="chip">Đắt thế, có giảm thêm không shop?</button>
-                  <button type="button" class="chip">Ship về tỉnh thì bao lâu tới?</button>
-                  <button type="button" class="chip">Mình 60kg thì mặc size nào vừa?</button>
+                  <button type="button" class="chip">Sản phẩm này có vẻ hơi cao, có thêm ưu đãi gì không?</button>
+                  <button type="button" class="chip">Ship về Hà Nội bao lâu tới? Có COD không shop?</button>
+                  <button type="button" class="chip">Mình 60kg, cao 1m65 thì mặc size nào vừa?</button>
+                  <button type="button" class="chip">Lấy mình 1 cái màu đen size L nhé shop</button>
                 </div>
               </div>
               <div class="field">
@@ -1173,14 +1188,14 @@ footer strong{color:var(--navy);font-size:19px}
 <div class="success-overlay" id="successOverlay" role="dialog" aria-modal="true" aria-labelledby="successTitle" aria-hidden="true">
   <div class="success-modal">
     <button class="success-close" type="button" id="successClose" aria-label="Đóng thông báo">×</button>
-    <div class="success-icon" aria-hidden="true"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+    <div class="success-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
     <h3 id="successTitle">Chúc mừng bạn đã đăng ký thành công!</h3>
     <p class="s-sub" id="successGreeting">Cảm ơn bạn đã tin tưởng Metal.AI. Thông tin của bạn đã được ghi nhận vào hệ thống.</p>
     <div class="success-detail" id="successDetail"></div>
     <div class="success-steps">
       <div class="success-step">
         <span class="s-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg></span>
-        <span><strong>Nhân viên Metal.AI sẽ liên hệ tư vấn</strong>Đội ngũ sẽ nhắn tin qua Zalo hoặc gọi điện trực tiếp để tư vấn 1-1 và demo trên đúng sản phẩm của bạn.</span>
+        <span><strong>Nhân viên Metal.AI sẽ liên hệ tư vấn</strong>Đội ngũ sẽ nhắn Zalo hoặc gọi điện trực tiếp để tư vấn 1-1 và demo trên đúng sản phẩm của bạn.</span>
       </div>
       <div class="success-step">
         <span class="s-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.5 2.9.7a2 2 0 0 1 1.6 2Z"/></svg></span>
@@ -1466,29 +1481,157 @@ function runInbox(){
   var prod=document.getElementById('iProduct').value.trim()||document.getElementById('pName').value.trim()||'sản phẩm này';
   var price=document.getElementById('iPrice').value.trim();
   var ship=document.getElementById('iShip').value.trim();
+  var shipLc=ship?(ship.charAt(0).toLowerCase()+ship.slice(1)):'';
+  var priceF=price?fmtPrice(price):'';
   var t=norm(q);
   thinking(function(){
-    var reply='', alt='';
-    if(/gia|bao nhieu|bn\b/.test(t) && !/giam/.test(t)){
-      reply='Dạ chào bạn ạ! '+prod+' hiện đang có giá '+(price?('<b>'+price+'</b>'):'rất tốt trong đợt này')+' bạn nhé. '+(ship?('Bên shop '+ship.toLowerCase()+' ạ. '):'')+'Bạn cho shop xin thêm thông tin nhu cầu của bạn (màu / size / số lượng) để shop tư vấn đúng mẫu và báo tổng chi phí chính xác nhất cho bạn nha.';
-      alt='Dạ '+prod+' giá '+(price||'…')+' ạ. Bạn cần tư vấn thêm màu/size nào, shop gửi ảnh thật cho bạn xem nhé!';
-    } else if(/dat|mac|giam them|bot|fix/.test(t)){
-      reply='Dạ shop hiểu cảm giác của bạn ạ — ai mua hàng cũng muốn được giá tốt nhất. Với '+prod+', mức giá hiện tại đã gồm chất lượng vật liệu và phần hỗ trợ sau bán hàng của shop, nên shop không giảm thêm được trên giá niêm yết. '+(ship?('Bù lại, đợt này shop đang có ưu đãi: '+ship.toLowerCase()+', tính ra bạn vẫn lợi hơn mua lẻ ạ. '):'')+'Bạn cứ cân nhắc thoải mái, cần shop gửi thêm ảnh/video thật để xem kỹ trước khi quyết định thì nhắn shop nhé ạ.';
-      alt='Dạ giá này đã là giá tốt nhất shop áp dụng cho '+prod+' rồi ạ. Đổi lại shop cam kết hỗ trợ đầy đủ sau khi bạn nhận hàng, bạn yên tâm nhé!';
-    } else if(/ship|giao|van chuyen|bao lau|may ngay/.test(t)){
-      reply='Dạ chào bạn ạ! '+(ship?('Bên shop '+ship+' bạn nhé. '):'Shop giao toàn quốc bạn nhé, thời gian thường từ 2–4 ngày tùy khu vực. ')+'Bạn cho shop xin địa chỉ (tỉnh/thành) để shop kiểm tra thời gian giao chính xác và phí ship (nếu có) cho bạn trước khi chốt đơn nha. Bạn nhận hàng được kiểm tra rồi mới thanh toán ạ.';
-      alt='Dạ shop có giao toàn quốc ạ. Bạn ở tỉnh nào, shop kiểm tra giúp bạn thời gian giao và phí ship chính xác nhé!';
-    } else if(/con hang|con khong|het hang|con mau|con size/.test(t)){
-      reply='Dạ chào bạn ạ! '+prod+' hiện vẫn còn hàng bạn nhé. Để shop giữ đúng mẫu bạn cần, bạn cho shop biết màu / size bạn muốn chọn, shop kiểm tra kho và giữ hàng cho bạn ngay ạ. '+(price?('Giá hiện tại là '+price+'. '):'')+(ship?('Đợt này shop đang có: '+ship.toLowerCase()+'.'):'');
-      alt='Dạ còn hàng bạn nhé! Bạn chọn màu/size nào để shop kiểm tra và giữ hàng cho bạn ạ?';
-    } else if(/size|kg|vua khong|mac size|chieu cao|can nang/.test(t)){
-      reply='Dạ để chọn size chuẩn nhất cho bạn, shop hỏi thêm chút ạ: bạn cho shop xin chiều cao và cân nặng hiện tại, shop đối chiếu bảng size của '+prod+' rồi tư vấn size vừa nhất cho bạn. Nếu nhận hàng mà chưa vừa, shop hỗ trợ đổi size cho bạn nên bạn yên tâm nhé ạ.';
-      alt='Dạ bạn cho shop xin chiều cao + cân nặng, shop tư vấn size chuẩn cho bạn ngay ạ. Chưa vừa shop hỗ trợ đổi size nhé!';
-    } else {
-      reply='Dạ chào bạn ạ, cảm ơn bạn đã quan tâm tới '+prod+'! Về điều bạn hỏi, shop xin phép kiểm tra lại thông tin chính xác rồi trả lời bạn ngay trong ít phút để tránh báo sai cho bạn ạ. Trong lúc chờ, bạn cho shop biết thêm nhu cầu của bạn (dùng cho ai / màu / size mong muốn) để shop tư vấn luôn một thể nhé. '+(price?('Giá hiện tại của sản phẩm là '+price+'. '):'')+(ship?('Ưu đãi đợt này: '+ship+'.'):'');
-      alt='Dạ shop đã nhận được câu hỏi của bạn về '+prod+' rồi ạ. Shop kiểm tra lại và trả lời bạn ngay nhé, bạn chờ shop ít phút ạ!';
+    function has(re){ return re.test(t); }
+    /* ---- Chi tiết khách đã tự nói trong câu hỏi: cân nặng, chiều cao, size, màu, tỉnh, số lượng ---- */
+    var kgM=t.match(/(\d{2,3})\s?kg/); var kg=kgM?kgM[1]:'';
+    var hM=t.match(/1m\s?(\d{2})/)||t.match(/(\d{3})\s?cm/);
+    var height=hM?(hM[1].length===2?('1m'+hM[1]):(hM[1]+'cm')):'';
+    var sizeM=t.match(/size\s?(xxl|xl|xs|s|m|l)\b/)||t.match(/\b(xxl|xl|xs)\b/);
+    var size=sizeM?sizeM[1].toUpperCase():'';
+    var bedM=t.match(/\b(1m2|1m4|1m6|1m8|2m2)\b/); var bed=bedM?bedM[1]:'';
+    var qtyM=t.match(/(\d+)\s?(cai|bo|chiec|hop|doi|sp)\b/); var qty=qtyM?qtyM[1]:'';
+    var COLORS={den:'đen',trang:'trắng',do:'đỏ',hong:'hồng',vang:'vàng',nau:'nâu',xam:'xám',tim:'tím',cam:'cam',be:'be',kem:'kem',xanh:'xanh'};
+    var colM=t.match(/mau\s+(den|trang|do|hong|vang|nau|xam|tim|cam|be|kem|xanh)/);
+    var color=colM?COLORS[colM[1]]:'';
+    var PROV=[['ha noi','Hà Nội'],['ho chi minh','TP.HCM'],['sai gon','TP.HCM'],['da nang','Đà Nẵng'],['hai phong','Hải Phòng'],['can tho','Cần Thơ'],['nha trang','Nha Trang'],['da lat','Đà Lạt'],['vung tau','Vũng Tàu'],['bien hoa','Biên Hòa'],['binh duong','Bình Dương'],['dong nai','Đồng Nai'],['quang ninh','Quảng Ninh'],['bac ninh','Bắc Ninh'],['hai duong','Hải Dương'],['thanh hoa','Thanh Hóa'],['nghe an','Nghệ An'],['ha tinh','Hà Tĩnh'],['quang nam','Quảng Nam'],['binh dinh','Bình Định'],['khanh hoa','Khánh Hòa'],['dak lak','Đắk Lắk'],['lam dong','Lâm Đồng'],['long an','Long An'],['tien giang','Tiền Giang'],['an giang','An Giang'],['kien giang','Kiên Giang'],['ca mau','Cà Mau'],['vinh long','Vĩnh Long'],['dong thap','Đồng Tháp'],['ben tre','Bến Tre'],['tay ninh','Tây Ninh'],['nam dinh','Nam Định'],['thai binh','Thái Bình'],['hung yen','Hưng Yên'],['vinh phuc','Vĩnh Phúc'],['phu tho','Phú Thọ'],['bac giang','Bắc Giang'],['hoa binh','Hòa Bình'],['lao cai','Lào Cai'],['son la','Sơn La'],['yen bai','Yên Bái'],['tuyen quang','Tuyên Quang'],['thai nguyen','Thái Nguyên'],['lang son','Lạng Sơn'],['cao bang','Cao Bằng'],['ha giang','Hà Giang'],['dien bien','Điện Biên'],['quang tri','Quảng Trị'],['quang binh','Quảng Bình'],['quang ngai','Quảng Ngãi'],['phu yen','Phú Yên'],['ninh thuan','Ninh Thuận'],['binh thuan','Bình Thuận'],['gia lai','Gia Lai'],['kon tum','Kon Tum'],['binh phuoc','Bình Phước'],['bac lieu','Bạc Liêu'],['soc trang','Sóc Trăng'],['tra vinh','Trà Vinh'],['hau giang','Hậu Giang'],['ninh binh','Ninh Bình'],['hue','Huế']];
+    var prov=''; for(var pi=0;pi<PROV.length;pi++){ if(new RegExp('\\b'+PROV[pi][0]+'\\b').test(t)){ prov=PROV[pi][1]; break; } }
+    var variant=[color?('màu '+color):'',size?('size '+size):'',bed?('size giường '+bed):''].filter(Boolean).join(' ');
+    var isCourse=/sach|khoa hoc|lop hoc|ke toan|chung chi|tai lieu/.test(t+' '+norm(prod));
+    /* ---- Nhận diện ý khách hỏi — một câu có thể chứa nhiều ý cùng lúc ---- */
+    var isComplaint=has(/bi loi|bi hong|rach|giao sai|sai mau|sai size|nham hang|kem chat luong|that vong|hoan tien|lua dao|giao cham|doi tra|hang loi/);
+    var isObjection=has(/dat the|dat qua|dat nhi|mac qua|gia cao|hoi cao|cao qua|chat qua|ben kia re|cho khac re|re hon khong/)||(has(/\bcao\b/)&&!height&&!bed);
+    var isPromo=has(/uu dai|khuyen mai|giam gia|giam them|co giam|duoc giam|sale|voucher|ma giam|bot khong|bot gia|freeship/);
+    var isPrice=(has(/gia bao nhieu|bao nhieu tien|bao nhieu vay|gia sao|gia the nao|bao gia|gia ca|nhieu tien/)||(/\bgia\b/.test(t)&&!isObjection&&!isPromo))&&!has(/phi ship|tien ship|ship bao nhieu/);
+    var isStock=has(/con hang|con khong|het hang|con mau|con size|con san|san hang/);
+    var isSize=has(/size|vua khong|mac vua|form|chieu cao|can nang/)||!!kg||!!bed;
+    var isShip=has(/ship|giao|van chuyen|bao lau toi|may ngay|phi ship|cod|thanh toan khi nhan|thu ho/);
+    var isQuality=has(/chat lieu|vai gi|ben khong|co tot|chinh hang|that khong|bao hanh|xuat xu|dung duoc bao lau|hang that|co xin/);
+    var isPhoto=has(/anh that|video that|gui anh|xem anh that|anh shop chup/);
+    var isOrder=has(/dat hang|chot don|chot luon|dat luon|lay minh|lay cho minh|cho minh lay|mua the nao|dat the nao|cach dat|dat 1|lay 1/)||(!!qty&&has(/lay|mua|dat/));
+    var isThanks=has(/cam on|thank/);
+    var segs=[];
+    if(isComplaint){
+      segs.push({k:'complaint',
+        full:'Trước hết shop thật sự xin lỗi bạn vì trải nghiệm chưa tốt này ạ. Bạn cho shop xin số điện thoại đặt hàng (hoặc mã đơn), shop kiểm tra ngay và xử lý theo hướng có lợi nhất cho bạn — đổi mới hoặc hoàn tiền tùy trường hợp. Shop bán lâu dài nên bạn yên tâm, shop không để bạn chịu thiệt đâu ạ.',
+        short:'Dạ shop xin lỗi bạn nhiều ạ. Bạn cho shop xin SĐT đặt hàng/mã đơn, shop kiểm tra và xử lý đổi mới hoặc hoàn tiền ngay cho bạn nhé ạ.'});
     }
-    var out='— Câu trả lời gợi ý (bản tư vấn đầy đủ) —\n'+reply.replace(/<[^>]+>/g,'')+'\n\n— Bản ngắn gọn (khi khách đang vội) —\n'+alt+'\n\nMẹo của Metal.AI: luôn kết thúc bằng một câu hỏi nhỏ (xin size, màu hoặc địa chỉ) để giữ cuộc trò chuyện đi tiếp thay vì để khách "seen" rồi đi mất.';
+    if(isObjection){
+      var ow=/dat/.test(t)?'đắt':(/mac/.test(t)?'mắc':'hơi cao');
+      var ofull='Shop nghe bạn nói giá '+ow+' là shop hiểu cảm giác đó ạ — mua gì cũng phải thấy xứng đáng thì mới yên tâm xuống tiền. Với '+prod+', mức giá shop đưa ra tính trên đúng chất lượng sản phẩm, kèm phần hỗ trợ sau bán hàng (đổi/trả và tư vấn trong quá trình dùng), chứ không phải bán xong là xong.';
+      if(price) ofull+=' Giá hiện tại của sản phẩm là '+priceF+'.';
+      if(ship) ofull+=' Đợt này shop đang có ưu đãi: '+shipLc+' — tính ra chi phí thực tế bạn bỏ ra sẽ nhẹ hơn giá niêm yết kha khá đó ạ.';
+      else ofull+=' Để bạn dễ cân nhắc, shop sẽ áp dụng mức ưu đãi tốt nhất đang có cho đơn của bạn khi chốt trong đợt này ạ.';
+      segs.push({k:'objection',full:ofull,
+        short:'Dạ shop hiểu cảm giác của bạn ạ. Giá '+prod+(price?(' hiện là '+priceF):'')+' đã gồm chất lượng + hỗ trợ sau bán của shop'+(ship?(', đợt này shop đang có '+shipLc+' nữa ạ.'):', shop áp dụng ưu đãi tốt nhất hiện có cho bạn ạ.')});
+    } else if(isPromo){
+      var pfull;
+      if(ship) pfull='Có bạn nhé! Ưu đãi đợt này của shop: '+shipLc+'.'+(price?(' Áp cho '+prod+' giá '+priceF+' thì tổng chi phí của bạn nhẹ đi đáng kể đó ạ.'):'');
+      else pfull='Đợt này shop vẫn đang có chương trình ưu đãi dành cho '+prod+' bạn nhé. Bạn cho shop biết mẫu bạn đang nhắm'+(variant?(' ('+variant+')'):'')+' để shop tính tổng tiền sau ưu đãi cho bạn xem trước — thấy hợp lý rồi chốt cũng chưa muộn ạ.';
+      segs.push({k:'promo',full:pfull,
+        short:'Dạ có ưu đãi bạn nhé! '+(ship?('Đợt này shop đang có: '+shipLc+'.'):'Shop tính tổng sau ưu đãi cho bạn xem trước, hợp lý rồi chốt cũng được ạ.')});
+    }
+    if(isPrice&&!isObjection){
+      segs.push({k:'price',
+        full:price?('Dạ '+prod+' hiện đang có giá '+priceF+' bạn nhé.'+(ship?(' Đợt này shop đang có: '+shipLc+', bạn tranh thủ nhé ạ.'):''))
+                  :('Dạ shop gửi bạn báo giá '+prod+' kèm ưu đãi đang áp dụng ngay đây ạ — bạn xem rồi cần tư vấn thêm phần nào cứ nhắn shop nhé.'),
+        short:'Dạ '+prod+(price?(' giá '+priceF+' ạ.'):' shop gửi bạn báo giá kèm ưu đãi ngay đây ạ.')});
+    }
+    if(isStock){
+      segs.push({k:'stock',
+        full:'Dạ '+prod+' hiện vẫn còn hàng bạn nhé.'+(variant?(' Mẫu '+variant+' bạn đang hỏi shop cũng còn luôn ạ — bạn chốt sớm để shop giữ đúng mẫu cho bạn.'):''),
+        short:'Dạ còn hàng bạn nhé!'+(variant?(' Mẫu '+variant+' cũng còn ạ, bạn chốt sớm shop giữ hàng cho bạn.'):' Bạn chọn màu/size nào để shop giữ hàng cho bạn ạ?')});
+    }
+    if(isSize&&!(isOrder&&(size||bed))){
+      var sfull='',sshort='',sugg='';
+      var isBedding=/giuong|chan ga|nem|drap|bo chan/.test(t+' '+norm(prod));
+      if(bed){
+        sfull='Dạ '+prod+' có đủ các size giường phổ biến (1m2, 1m4, 1m6, 1m8, 2m) bạn nhé. Giường nhà bạn size '+bed+' thì chọn đúng bản '+bed+' là vừa khít, không lo thừa thiếu vải ạ. Nếu bạn chưa chắc size giường nhà mình, bạn đo giúp shop chiều ngang của nệm là shop chốt đúng size cho bạn ngay.';
+        sshort='Dạ có đủ size giường ạ. Giường '+bed+' chọn bản '+bed+' là vừa khít bạn nhé!';
+      } else if(isBedding){
+        sfull='Dạ '+prod+' có đủ các size giường phổ biến (1m2, 1m4, 1m6, 1m8, 2m) bạn nhé. Bạn cho shop biết size giường nhà mình — nếu chưa chắc, bạn đo giúp shop chiều ngang của nệm — là shop chốt đúng bộ vừa khít cho bạn ngay ạ.';
+        sshort='Dạ có đủ size giường 1m2–2m ạ. Bạn cho shop biết size giường nhà mình, shop chốt đúng bộ cho bạn nhé!';
+      } else if(kg){
+        var n=parseInt(kg,10); sugg='L'; if(n<48)sugg='S'; else if(n<=55)sugg='M'; else if(n<=65)sugg='L'; else if(n<=75)sugg='XL'; else sugg='2XL';
+        sfull='Dạ với cân nặng '+kg+'kg'+(height?(' và chiều cao '+height):'')+', đối chiếu bảng size của shop thì bạn mặc size '+sugg+' là vừa nhất với '+prod+' ạ. Form của shop là form chuẩn, mặc ôm vừa người; nếu bạn thích rộng rãi thoải mái hơn thì lấy lên 1 size cũng được. Nhận hàng mặc chưa vừa, shop hỗ trợ đổi size cho bạn nên bạn cứ yên tâm nhé ạ.';
+        sshort='Dạ bạn '+kg+'kg'+(height?(', cao '+height):'')+' mặc size '+sugg+' là vừa nhất ạ. Chưa vừa shop hỗ trợ đổi size, bạn yên tâm nhé!';
+      } else {
+        sfull='Dạ để tư vấn size chuẩn nhất cho bạn, bạn cho shop xin chiều cao và cân nặng hiện tại nhé — shop đối chiếu bảng size của '+prod+' rồi chốt size vừa nhất cho bạn. Nhận hàng mặc chưa vừa, shop hỗ trợ đổi size nên bạn yên tâm ạ.';
+        sshort='Dạ bạn cho shop xin chiều cao + cân nặng, shop tư vấn size chuẩn cho bạn ngay ạ. Chưa vừa shop hỗ trợ đổi size nhé!';
+      }
+      segs.push({k:'size',full:sfull,short:sshort,sugg:sugg});
+    }
+    if(isShip){
+      var cod=has(/cod|thanh toan khi nhan|thu ho|nhan hang roi tra|nhan hang.*thanh toan/);
+      var gfull;
+      if(ship) gfull='Dạ về giao hàng: bên shop '+shipLc+' bạn nhé.';
+      else gfull='Dạ shop giao toàn quốc bạn nhé, thời gian thường từ 2–4 ngày tùy khu vực.'+(prov?(' Riêng giao về '+prov+', bạn cho shop xin địa chỉ cụ thể, shop kiểm tra thời gian giao chính xác cho bạn trước khi chốt đơn ạ.'):' Bạn cho shop xin tỉnh/thành, shop kiểm tra thời gian giao và phí ship chính xác cho bạn trước khi chốt đơn ạ.');
+      if(prov&&ship) gfull+=' Giao về '+prov+' shop vẫn áp dụng đúng chính sách đó cho bạn ạ.';
+      if(cod) gfull+=' Shop có hỗ trợ thanh toán khi nhận hàng (COD) — bạn nhận hàng, kiểm tra kỹ rồi mới thanh toán nên cứ yên tâm ạ.';
+      segs.push({k:'ship',full:gfull,
+        short:'Dạ '+(ship?('bên shop '+shipLc+' ạ.'):('shop giao toàn quốc'+(prov?(', có giao về '+prov):'')+', thường 2–4 ngày ạ.'))+(cod?' Có COD, nhận hàng kiểm tra rồi mới thanh toán bạn nhé.':'')});
+    }
+    if(isQuality){
+      var bh=has(/bao hanh|doi tra|doi moi/);
+      segs.push({k:'quality',
+        full:'Dạ '+prod+' bên shop cam kết đúng như mô tả và hình ảnh thật của shop, bạn nhận hàng được kiểm tra trước khi thanh toán nên không lo khác xa ảnh đâu ạ.'+(bh?' Về đổi trả/bảo hành: nếu sản phẩm có lỗi từ nhà sản xuất, bạn cứ nhắn lại shop, shop xử lý đổi mới hoặc hỗ trợ ngay cho bạn — chính sách cụ thể shop gửi kèm khi bạn chốt đơn để bạn yên tâm ạ.':' Shop chọn bán '+prod+' lâu dài nên chất lượng là phần shop giữ kỹ nhất ạ.'),
+        short:'Dạ hàng shop cam kết đúng mô tả, nhận hàng được kiểm tra trước ạ.'+(bh?' Có lỗi từ nhà sản xuất shop đổi mới/hỗ trợ ngay bạn nhé.':'')});
+    }
+    if(isPhoto){
+      segs.push({k:'photo',
+        full:'Dạ shop gửi bạn ảnh/video thật của '+prod+' ngay đây ạ — ảnh shop tự chụp tại shop, không chỉnh màu, bạn xem kỹ chất liệu và form rồi quyết định cũng chưa muộn ạ.',
+        short:'Dạ shop gửi bạn ảnh/video thật của '+prod+' ngay đây ạ, bạn xem kỹ nhé!'});
+    }
+    if(isOrder){
+      segs.push({k:'order',
+        full:'Dạ shop chốt cho bạn '+(qty||'1')+' '+prod+(variant?(' — '+variant):'')+(price?(', giá '+priceF):'')+(ship?('. Đợt này shop đang có: '+shipLc):'')+'. Bạn cho shop xin tên người nhận, số điện thoại và địa chỉ giao hàng, shop lên đơn và nhắn xác nhận lại cho bạn ngay ạ.',
+        short:'Dạ shop chốt '+(qty||'1')+' '+prod+(variant?(' '+variant):'')+' cho bạn nhé! Bạn gửi shop tên + SĐT + địa chỉ, shop lên đơn ngay ạ.'});
+    }
+    if(isComplaint) segs=segs.filter(function(s){return s.k==='complaint';});
+    /* ---- Ghép câu trả lời: trả lời đủ các ý, kết bằng 1 câu hỏi bám đúng ngữ cảnh ---- */
+    var reply='', alt='', tip='';
+    if(!segs.length&&isThanks){
+      reply='Dạ shop cảm ơn bạn nhiều ạ! Khi nào cần tư vấn thêm về '+prod+' hay muốn xem thêm mẫu, bạn cứ nhắn shop bất cứ lúc nào nhé ạ.';
+      alt='Dạ shop cảm ơn bạn ạ! Cần gì thêm bạn cứ nhắn shop nhé.';
+      tip='Mẹo của Metal.AI: sau lời cảm ơn, giữ kết nối bằng một câu mở nhẹ (mẫu mới, ưu đãi đợt sau) — khách cũ quay lại mua tiếp là nguồn đơn rẻ nhất của shop.';
+    } else if(!segs.length&&has(/^(chao|alo|hi|hello|shop oi|ad oi|ban oi)\b/)&&t.length<26){
+      reply='Dạ chào bạn ạ, shop nghe đây! Bạn đang quan tâm '+prod+' hay cần shop tư vấn mẫu nào — cứ nhắn thoải mái, shop trả lời ngay ạ.';
+      alt='Dạ chào bạn ạ! Bạn cần shop tư vấn gì về '+prod+' cứ nhắn shop nhé.';
+      tip='Mẹo của Metal.AI: khách mới chào hỏi thì đáp lại thân thiện và gợi mở đúng 1 câu hỏi về nhu cầu — đừng chào xong im lặng chờ khách tự nói tiếp.';
+    } else if(!segs.length){
+      var qShow=q.length>90?(q.slice(0,90)+'…'):q;
+      reply='Dạ chào bạn ạ! Về câu hỏi “'+qShow+'” của bạn về '+prod+', shop trả lời luôn để bạn khỏi chờ lâu ạ. '+(price?('Giá hiện tại của sản phẩm là '+priceF+'. '):'')+(ship?('Đợt này shop đang có: '+shipLc+'. '):'')+'Riêng phần bạn hỏi, shop đối chiếu đúng thông tin của sản phẩm rồi phản hồi bạn chi tiết ngay trong ít phút — bạn cho shop biết thêm bạn định dùng cho ai, hoặc đang nhắm màu/size nào, để shop tư vấn luôn một thể cho chuẩn ạ.';
+      alt='Dạ shop đã nhận câu hỏi của bạn về '+prod+' rồi ạ. Shop đối chiếu thông tin và trả lời chi tiết cho bạn ngay trong ít phút nhé!';
+      tip='Mẹo của Metal.AI: gặp câu hỏi lạ chưa có mẫu sẵn, vẫn phải nhắc lại đúng ý khách vừa hỏi và hẹn trả lời chi tiết — tuyệt đối không trả lời lạc đề, khách sẽ thấy shop không nghe mình.';
+    } else {
+      var main=segs.slice(0,3);
+      var hasOrder=main.some(function(s){return s.k==='order';});
+      var hasComplaint=main.some(function(s){return s.k==='complaint';});
+      var sizeSeg=null; main.forEach(function(s){ if(s.k==='size') sizeSeg=s; });
+      var closing='';
+      if(!hasOrder&&!hasComplaint){
+        if(isCourse) closing='Bạn cần shop gửi thêm thông tin chi tiết về nội dung sản phẩm thì cứ nhắn, shop gửi bạn xem ngay ạ.';
+        else if(sizeSeg&&sizeSeg.sugg) closing='Bạn thấy size '+sizeSeg.sugg+' ổn không ạ? Bạn gật đầu là shop giữ hàng mẫu đó cho bạn ngay.';
+        else if(sizeSeg&&bed) closing='Bạn xác nhận lại giúp shop size giường để shop giữ đúng bộ cho bạn nhé ạ.';
+        else if(sizeSeg) closing='Bạn gửi shop thông tin đó, shop chốt size và giữ hàng cho bạn ngay nhé ạ.';
+        else if(!variant&&(isStock||isPrice||isObjection||isPromo)) closing='Bạn đang nhắm màu/size nào, nhắn shop để shop kiểm tra và giữ đúng mẫu đó cho bạn nhé ạ.';
+        else closing='Bạn cần shop làm rõ thêm phần nào về '+prod+' cứ nhắn tiếp, shop trả lời ngay ạ.';
+      }
+      function capSeg(x){ x=x.replace(/^Dạ /,''); return x.charAt(0).toUpperCase()+x.slice(1); }
+      reply='Dạ chào bạn ạ! '+main.map(function(s){return capSeg(s.full);}).join(' ')+(closing?(' '+closing):'');
+      alt=main.slice(0,2).map(function(s,i){return i?capSeg(s.short):s.short;}).join(' ');
+      var pk=main[0].k;
+      tip = (pk==='objection'||pk==='promo') ? 'Mẹo của Metal.AI: khách nhắc tới giá/ưu đãi thì đừng vội giảm giá thêm — bám đúng ý khách: nhắc lại giá trị sản phẩm + ưu đãi đang có, rồi chuyển cuộc trò chuyện sang bước chốt (xin màu/size hoặc thông tin nhận hàng).'
+        : pk==='size' ? 'Mẹo của Metal.AI: khách hỏi size thì chốt luôn 1 size gợi ý từ chiều cao/cân nặng khách đã cho, đừng bắt khách tự chọn — kèm cam kết hỗ trợ đổi size, tỉ lệ chốt sẽ cao hơn hẳn.'
+        : pk==='ship' ? 'Mẹo của Metal.AI: trả lời ship thì nhắc lại đúng tỉnh/thành khách vừa nói, chốt luôn mốc thời gian và COD nếu có — khách thấy shop nghe kỹ từng chữ sẽ tin hơn hẳn.'
+        : pk==='order' ? 'Mẹo của Metal.AI: khách đã ngỏ ý mua thì xác nhận lại đơn trong đúng 1 tin (số lượng, màu, size, giá, ưu đãi) rồi mới xin thông tin giao hàng — rõ ràng thì khách chốt nhanh, ít bỏ ngang.'
+        : pk==='complaint' ? 'Mẹo của Metal.AI: khách phàn nàn thì xin lỗi trước, nhận trách nhiệm và đưa hướng xử lý cụ thể ngay trong tin đầu tiên — đừng giải thích dài dòng hay đổ lỗi, khách sẽ dịu xuống nhanh hơn.'
+        : 'Mẹo của Metal.AI: luôn kết thúc bằng một câu hỏi nhỏ bám đúng ý khách vừa nói (xin size, màu hoặc địa chỉ) để giữ cuộc trò chuyện đi tiếp thay vì để khách "seen" rồi đi mất.';
+    }
+    var out='— Câu trả lời gợi ý (bản tư vấn đầy đủ) —\n'+reply+'\n\n— Bản ngắn gọn (khi khách đang vội) —\n'+alt+'\n\n'+tip;
     showOut(out, {id:'sales', name:'Trợ lý AI Bán hàng', price:2499000, part:'Trợ lý Tư vấn'});
   });
 }

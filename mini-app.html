@@ -71,6 +71,12 @@ h1,h2,h3{line-height:1.22;color:var(--navy)}
 .mini-demo .who{font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--cyan);margin-bottom:5px}
 .mini-demo + .mini-demo{margin-top:10px}
 .hero-card .go{margin-top:14px;width:100%}
+.ex-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.ex-tab{border:1px solid var(--line2);background:var(--surface2);color:var(--ink2);border-radius:999px;padding:8px 13px;font-size:12.5px;font-weight:800;cursor:pointer;min-height:38px}
+.ex-tab.active{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 8px 18px rgba(8,119,216,.22)}
+.ex-pane{display:none}
+.ex-pane.active{display:block}
+.ex-note{font-size:12px;color:var(--muted);margin:12px 0 0}
 
 /* ---------- Buttons ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:13px 20px;background:var(--grad);color:#fff;font-weight:800;font-size:14px;cursor:pointer;text-decoration:none;box-shadow:0 10px 24px rgba(8,119,216,.22);transition:transform .18s,box-shadow .18s;min-height:48px}
@@ -521,19 +527,63 @@ footer strong{color:var(--navy);font-size:19px}
         </div>
       </div>
       <div class="hero-card" aria-label="Ví dụ kết quả AI tạo ra">
-        <h3>Ví dụ: khách vừa thử với shop chăn ga</h3>
-        <div class="mini-demo">
-          <div class="who">Khách nhập</div>
-          “Bộ chăn ga cotton — giảm 20%, freeship” · ngành Chăn ga gối đệm · giọng Thân thiện
+        <h3>Ví dụ demo — AI viết cho từng ngành</h3>
+        <div class="ex-tabs" role="tablist" aria-label="Ví dụ theo ngành">
+          <button type="button" class="ex-tab active" data-ex="ex-bedding" role="tab" aria-selected="true">Chăn ga</button>
+          <button type="button" class="ex-tab" data-ex="ex-fashion" role="tab" aria-selected="false">Thời trang</button>
+          <button type="button" class="ex-tab" data-ex="ex-spa" role="tab" aria-selected="false">Spa &amp; mỹ phẩm</button>
         </div>
-        <div class="mini-demo">
-          <div class="who">Metal.AI trả ra</div>
-          Một bài đăng Facebook hoàn chỉnh có câu mở đầu bắt trend, 3 lợi ích, ưu đãi và lời kêu gọi comment size giường để chốt đơn qua inbox.
+        <div class="ex-pane active" id="ex-bedding" role="tabpanel">
+          <div class="mini-demo">
+            <div class="who">Khách nhập</div>
+            “Bộ chăn ga cotton — giảm 20%, freeship” · ngành Chăn ga gối đệm · giọng Thân thiện
+          </div>
+          <div class="mini-demo">
+            <div class="who">Metal.AI trả ra</div>
+            Một bài đăng Facebook hoàn chỉnh có câu mở đầu bắt trend, 3 lợi ích, ưu đãi và lời kêu gọi comment size giường để chốt đơn qua inbox.
+          </div>
         </div>
+        <div class="ex-pane" id="ex-fashion" role="tabpanel">
+          <div class="mini-demo">
+            <div class="who">Khách nhập</div>
+            “Áo khoác nỉ nữ — giảm 30%, còn đủ size S–XL” · ngành Thời trang · giọng Trẻ trung
+          </div>
+          <div class="mini-demo">
+            <div class="who">Metal.AI trả ra</div>
+            Bài đăng gợi ý 3 cách phối áo khoác nỉ theo dáng người, bảng size rõ ràng và lời kêu gọi comment chiều cao + cân nặng để tư vấn size qua inbox.
+          </div>
+        </div>
+        <div class="ex-pane" id="ex-spa" role="tabpanel">
+          <div class="mini-demo">
+            <div class="who">Khách nhập</div>
+            “Serum dưỡng da ban đêm — tặng 1 mặt nạ khi đặt lịch trong tuần” · ngành Spa &amp; mỹ phẩm · giọng Nhẹ nhàng, tư vấn
+          </div>
+          <div class="mini-demo">
+            <div class="who">Metal.AI trả ra</div>
+            Bài đăng hướng dẫn ngắn gọn 3 bước dùng serum buổi tối, lịch chăm sóc mẫu 7 ngày và lời kêu gọi inbox đặt lịch tư vấn da miễn phí.
+          </div>
+        </div>
+        <p class="ex-note">Các ví dụ trên là bản demo do AI tạo sẵn, chưa phải bài của khách thật.</p>
         <a class="btn go" href="#trai-nghiem">Thử với sản phẩm của tôi ↓</a>
       </div>
     </div>
   </div>
+
+  <script>
+  /* Hero example tabs: Chăn ga / Thời trang / Spa & mỹ phẩm */
+  (function(){
+    var tabs=document.querySelectorAll('.ex-tab');
+    tabs.forEach(function(tab){
+      tab.addEventListener('click',function(){
+        tabs.forEach(function(t){t.classList.remove('active');t.setAttribute('aria-selected','false');});
+        document.querySelectorAll('.ex-pane').forEach(function(p){p.classList.remove('active');});
+        tab.classList.add('active');tab.setAttribute('aria-selected','true');
+        var pane=document.getElementById(tab.getAttribute('data-ex'));
+        if(pane) pane.classList.add('active');
+      });
+    });
+  })();
+  </script>
 
   <!-- PLAYGROUND -->
   <section id="trai-nghiem">

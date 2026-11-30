@@ -169,6 +169,7 @@ section[id],.hero{scroll-margin-top:72px}
 .upload-preview img{width:100%;height:180px;object-fit:cover;display:block}
 .demo-badge{display:inline-flex;align-items:center;gap:6px;background:#fff3d6;color:#7a5200;border:1px solid #f0d48a;font-size:11.5px;font-weight:800;border-radius:999px;padding:5px 10px}
 @media (prefers-color-scheme: dark){.demo-badge{background:#3a2f10;color:#f5d67a;border-color:#6b5a1f}}
+.tpl-dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;vertical-align:-1px;border:1px solid rgba(11,42,74,.25);flex:none}
 .locked-box{display:none;border:1px solid var(--line2);background:var(--cyan-soft);border-radius:14px;padding:16px}
 .locked-box.show{display:block}
 .locked-box h4{margin:0 0 6px;font-size:15px}
@@ -538,7 +539,7 @@ footer strong{color:var(--navy);font-size:19px}
             <div class="tool-pane" data-pane="image" hidden>
               <div id="imgFormWrap">
                 <h3>Thiết kế ảnh sản phẩm từ ảnh của bạn</h3>
-                <p class="hint">Tải ảnh sản phẩm thật của shop lên — Metal.AI ghép khung thiết kế, tiêu đề, ưu đãi và lời kêu gọi lên ảnh, đồng thời viết sẵn caption đi kèm. <span class="demo-badge">Demo 1 lần duy nhất</span></p>
+                <p class="hint">Tải ảnh sản phẩm thật của shop lên — Metal.AI dựng thành <strong>poster bán hàng</strong> chuẩn đăng Facebook/Zalo: ảnh lớn rõ nét, tên sản phẩm nổi bật, ribbon ưu đãi, giá bán và nút kêu gọi inbox, đồng thời viết sẵn caption đi kèm. Chọn 1 trong 3 mẫu poster ở dưới trước khi bấm thiết kế. <span class="demo-badge">Demo 1 lần duy nhất</span></p>
                 <div class="field">
                   <label for="imgFile">Ảnh sản phẩm của bạn *</label>
                   <label class="upload-zone" for="imgFile">
@@ -564,7 +565,15 @@ footer strong{color:var(--navy);font-size:19px}
                   <label for="imgPrice">Giá bán in trên ảnh <span class="opt">(không bắt buộc)</span></label>
                   <input id="imgPrice" type="text" placeholder="VD: 499.000đ" autocomplete="off">
                 </div>
-                <button class="btn block" type="button" id="btnImage">Thiết kế ảnh + viết caption ngay</button>
+                <div class="field">
+                  <label>Mẫu poster</label>
+                  <div class="pills" id="imgTpl">
+                    <button type="button" class="pill active" data-tpl="navy"><span class="tpl-dot" style="background:linear-gradient(135deg,#0a4d8c,#0da8c7)"></span>Navy chuyên nghiệp</button>
+                    <button type="button" class="pill" data-tpl="light"><span class="tpl-dot" style="background:#eef3f8"></span>Trắng tối giản</button>
+                    <button type="button" class="pill" data-tpl="bold"><span class="tpl-dot" style="background:linear-gradient(135deg,#171b21,#ffb020)"></span>Đậm nổi bật</button>
+                  </div>
+                </div>
+                <button class="btn block" type="button" id="btnImage">Thiết kế poster + viết caption ngay</button>
                 <p class="hint" style="margin-top:10px;margin-bottom:0">Lưu ý: đây là bản demo nên mỗi khách chỉ thiết kế được 1 ảnh. Muốn thiết kế không giới hạn theo đúng bộ nhận diện của shop, xem các gói ở phần sản phẩm bên dưới.</p>
               </div>
               <div class="locked-box" id="imgLocked">
@@ -1332,6 +1341,12 @@ imgFileEl.addEventListener('change',function(){
   if(shop && !document.getElementById('imgShop').value.trim()) document.getElementById('imgShop').value=shop;
   if(nm && !document.getElementById('imgName').value.trim()) document.getElementById('imgName').value=nm;
 });
+document.querySelectorAll('#imgTpl .pill').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('#imgTpl .pill').forEach(function(x){ x.classList.remove('active'); });
+    b.classList.add('active'); imgTpl=b.getAttribute('data-tpl')||'navy';
+  });
+});
 function wrapText(ctx,text,x,y,maxW,lineH,maxLines){
   var words=(''+text).split(/\s+/), line='', lines=[];
   for(var i=0;i<words.length;i++){
@@ -1343,62 +1358,137 @@ function wrapText(ctx,text,x,y,maxW,lineH,maxLines){
   lines.forEach(function(l,i){ ctx.fillText(l,x,y+i*lineH); });
   return lines.length;
 }
+/* ---------- Poster bán hàng: 3 mẫu thiết kế chuẩn UI/UX ---------- */
+var POSTER_TPLS={
+  navy:{bg:['#04182f','#0a4d8c','#0b6fa8'],ink:'#ffffff',sub:'rgba(255,255,255,.82)',faint:'rgba(255,255,255,.55)',line:'rgba(255,255,255,.22)',mark1:'#0da8c7',mark2:'#0877d8',markInk:'#ffffff',price:'#ffd35c',cta1:'#ffb020',cta2:'#ff8a3c',ctaInk:'#3d2700',deco:'rgba(255,255,255,.09)',shadow:'rgba(2,16,36,.45)'},
+  light:{bg:['#ffffff','#f2f6fa','#e4edf5'],ink:'#0b2a4a',sub:'rgba(11,42,74,.78)',faint:'rgba(11,42,74,.5)',line:'rgba(11,42,74,.16)',mark1:'#0da8c7',mark2:'#0877d8',markInk:'#ffffff',price:'#d97706',cta1:'#0a4d8c',cta2:'#0da8c7',ctaInk:'#ffffff',deco:'rgba(8,119,216,.08)',shadow:'rgba(11,42,74,.22)'},
+  bold:{bg:['#0b0d10','#171b21','#242a33'],ink:'#ffffff',sub:'rgba(255,255,255,.8)',faint:'rgba(255,255,255,.5)',line:'rgba(255,255,255,.18)',mark1:'#ffb020',mark2:'#ff8a3c',markInk:'#231600',price:'#ffb020',cta1:'#ffffff',cta2:'#dfe6ee',ctaInk:'#14181d',deco:'rgba(255,176,32,.1)',shadow:'rgba(0,0,0,.5)'}
+};
+var imgTpl='navy';
+function rrPath(ctx,x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+function wrapLines(ctx,text,maxW,maxLines){
+  var words=(''+text).split(/\s+/).filter(Boolean), lines=[], line='';
+  for(var i=0;i<words.length;i++){
+    var test=line?line+' '+words[i]:words[i];
+    if(ctx.measureText(test).width>maxW && line){ lines.push(line); line=words[i]; if(lines.length>=maxLines){ line=''; break; } }
+    else line=test;
+  }
+  if(line && lines.length<maxLines) lines.push(line);
+  if(!lines.length) lines.push('');
+  if(lines.length===maxLines){
+    var last=lines[maxLines-1];
+    if(ctx.measureText(last).width>maxW){ while(last.length>1 && ctx.measureText(last+'…').width>maxW) last=last.slice(0,-1); lines[maxLines-1]=last.replace(/\s+$/,'')+'…'; }
+  }
+  return lines;
+}
+function drawCheck(ctx,x,y,r,bg,fg){
+  ctx.fillStyle=bg; ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.fill();
+  ctx.strokeStyle=fg; ctx.lineWidth=2.6; ctx.lineCap='round'; ctx.lineJoin='round';
+  ctx.beginPath(); ctx.moveTo(x-r*.48,y+r*.02); ctx.lineTo(x-r*.13,y+r*.4); ctx.lineTo(x+r*.52,y-r*.36); ctx.stroke();
+}
 function drawDesigned(cb){
+  if(document.fonts && document.fonts.ready && !drawDesigned._fr){ document.fonts.ready.then(function(){ drawDesigned._fr=true; drawDesigned(cb); }); return; }
   var S=1080, cv=document.createElement('canvas'); cv.width=S; cv.height=S;
   var ctx=cv.getContext('2d');
+  var F='"Be Vietnam Pro", system-ui, sans-serif';
   var shop=document.getElementById('imgShop').value.trim();
   var name=document.getElementById('imgName').value.trim();
   var offer=document.getElementById('imgOffer').value.trim();
   var price=document.getElementById('imgPrice').value.trim();
-  var g=ctx.createLinearGradient(0,0,S,S); g.addColorStop(0,'#062b59'); g.addColorStop(.55,'#0877d8'); g.addColorStop(1,'#0da8c7');
+  var P=POSTER_TPLS[imgTpl]||POSTER_TPLS.navy;
+  var MX=64, CW=S-MX*2;
+  /* nền gradient + họa tiết vòng tròn mảnh */
+  var g=ctx.createLinearGradient(0,0,S,S); g.addColorStop(0,P.bg[0]); g.addColorStop(.55,P.bg[1]); g.addColorStop(1,P.bg[2]);
   ctx.fillStyle=g; ctx.fillRect(0,0,S,S);
-  ctx.fillStyle='rgba(255,255,255,.14)';
-  for(var i=0;i<26;i++){ ctx.beginPath(); ctx.arc((i*173)%S,(i*289)%S,3,0,7); ctx.fill(); }
-  /* header: shop name */
-  ctx.fillStyle='#ffffff'; ctx.textAlign='center';
-  ctx.font='800 40px "Be Vietnam Pro", system-ui, sans-serif';
-  wrapText(ctx,shop.toUpperCase(),S/2,86,S-140,48,1);
-  ctx.font='600 25px "Be Vietnam Pro", system-ui, sans-serif'; ctx.fillStyle='rgba(255,255,255,.85)';
-  ctx.fillText('Sản phẩm nổi bật hôm nay',S/2,132);
-  /* product photo card */
-  var px=70,py=168,pw=S-140,ph=560, r=28;
-  ctx.save();
-  ctx.beginPath();
-  ctx.moveTo(px+r,py); ctx.arcTo(px+pw,py,px+pw,py+ph,r); ctx.arcTo(px+pw,py+ph,px,py+ph,r); ctx.arcTo(px,py+ph,px,py,r); ctx.arcTo(px,py,px+pw,py,r); ctx.closePath();
-  ctx.clip();
-  ctx.fillStyle='#ffffff'; ctx.fillRect(px,py,pw,ph);
+  ctx.strokeStyle=P.deco; ctx.lineWidth=2;
+  [320,228,136].forEach(function(r){ ctx.beginPath(); ctx.arc(S-30,-40,r,0,7); ctx.stroke(); });
+  ctx.beginPath(); ctx.arc(-40,S+40,200,0,7); ctx.stroke();
+  /* header: ô logo chữ cái đầu tên shop + tên shop */
+  var mg=ctx.createLinearGradient(MX,42,MX+56,98); mg.addColorStop(0,P.mark1); mg.addColorStop(1,P.mark2);
+  ctx.fillStyle=mg; rrPath(ctx,MX,42,56,56,16); ctx.fill();
+  ctx.fillStyle=P.markInk; ctx.font='900 30px '+F; ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillText((shop.charAt(0)||'M').toUpperCase(),MX+28,72);
+  ctx.textBaseline='alphabetic'; ctx.textAlign='left'; ctx.fillStyle=P.ink;
+  var ss=34; ctx.font='800 '+ss+'px '+F;
+  while(ss>19 && ctx.measureText(shop.toUpperCase()).width>CW-330){ ss-=2; ctx.font='800 '+ss+'px '+F; }
+  ctx.fillText(shop.toUpperCase(),MX+74,68);
+  ctx.font='600 19px '+F; ctx.fillStyle=P.sub;
+  ctx.fillText('Sản phẩm nổi bật hôm nay',MX+74,94);
+  ctx.textAlign='right'; ctx.fillStyle=P.faint; ctx.font='800 18px '+F;
+  ctx.fillText('POSTER BÁN HÀNG',S-MX,68);
+  ctx.font='600 18px '+F;
+  ctx.fillText('Chuẩn đăng Facebook · Zalo',S-MX,94);
+  ctx.textAlign='left';
+  ctx.fillStyle=P.line; ctx.fillRect(MX,120,CW,2);
+  /* ảnh sản phẩm: khung bo góc + đổ bóng như thẻ thiết kế thật */
+  var px=MX,py=146,pw=CW,ph=496;
+  ctx.save(); ctx.shadowColor=P.shadow; ctx.shadowBlur=34; ctx.shadowOffsetY=12;
+  ctx.fillStyle='#ffffff'; rrPath(ctx,px,py,pw,ph,24); ctx.fill(); ctx.restore();
+  ctx.save(); rrPath(ctx,px,py,pw,ph,24); ctx.clip();
+  ctx.fillStyle='#e8eef4'; ctx.fillRect(px,py,pw,ph);
   if(imgBitmap){
     var iw=imgBitmap.naturalWidth||imgBitmap.width, ih=imgBitmap.naturalHeight||imgBitmap.height;
     var sc=Math.max(pw/iw,ph/ih), dw=iw*sc, dh=ih*sc;
     ctx.drawImage(imgBitmap, px+(pw-dw)/2, py+(ph-dh)/2, dw, dh);
   }
   ctx.restore();
-  ctx.strokeStyle='rgba(255,255,255,.65)'; ctx.lineWidth=3;
-  ctx.beginPath();
-  ctx.moveTo(px+r,py); ctx.arcTo(px+pw,py,px+pw,py+ph,r); ctx.arcTo(px+pw,py+ph,px,py+ph,r); ctx.arcTo(px,py+ph,px,py,r); ctx.arcTo(px,py,px+pw,py,r); ctx.closePath(); ctx.stroke();
-  /* offer badge */
+  ctx.strokeStyle=P.line; ctx.lineWidth=2; rrPath(ctx,px,py,pw,ph,24); ctx.stroke();
+  /* ribbon ưu đãi chồng lên mép dưới ảnh */
   if(offer){
-    ctx.font='800 30px "Be Vietnam Pro", system-ui, sans-serif';
-    var tw=Math.min(ctx.measureText(offer.toUpperCase()).width+52, S-160);
-    var bx=S/2-tw/2, by=py+ph-34;
-    ctx.fillStyle='#ffb020';
-    ctx.beginPath();
-    if(ctx.roundRect) ctx.roundRect(bx,by,tw,58,29); else ctx.rect(bx,by,tw,58);
-    ctx.fill();
-    ctx.fillStyle='#4a2f00';
-    wrapText(ctx,offer.toUpperCase(),S/2,by+40,tw-30,36,1);
-    ctx.fillStyle='#ffffff';
+    ctx.font='800 27px '+F;
+    var ow=Math.min(ctx.measureText(offer.toUpperCase()).width+96,CW);
+    var og=ctx.createLinearGradient(px,0,px+ow,0); og.addColorStop(0,'#ffb020'); og.addColorStop(1,'#ff8a3c');
+    ctx.save(); ctx.shadowColor='rgba(0,0,0,.25)'; ctx.shadowBlur=16; ctx.shadowOffsetY=5;
+    ctx.fillStyle=og; rrPath(ctx,px,py+ph-29,ow,58,29); ctx.fill(); ctx.restore();
+    ctx.fillStyle='#3d2700'; ctx.beginPath(); ctx.arc(px+30,py+ph,6.5,0,7); ctx.fill();
+    wrapText(ctx,offer.toUpperCase(),px+50,py+ph+10,ow-70,32,1);
   }
-  /* bottom: product name + price + CTA */
-  ctx.textAlign='center'; ctx.fillStyle='#ffffff';
-  ctx.font='900 52px "Be Vietnam Pro", system-ui, sans-serif';
-  var used=wrapText(ctx,name,S/2,836,S-120,60,2);
-  var y2=836+used*60+8;
-  if(price){ ctx.font='800 44px "Be Vietnam Pro", system-ui, sans-serif'; ctx.fillStyle='#ffe08a'; ctx.fillText('Giá: '+price,S/2,y2); y2+=58; }
-  ctx.font='700 30px "Be Vietnam Pro", system-ui, sans-serif'; ctx.fillStyle='rgba(255,255,255,.92)';
-  ctx.fillText('Inbox ngay hôm nay để được tư vấn & giữ ưu đãi',S/2,Math.min(y2+6,1018));
-  ctx.font='600 22px "Be Vietnam Pro", system-ui, sans-serif'; ctx.fillStyle='rgba(255,255,255,.7)';
-  ctx.fillText('Thiết kế bởi Metal.AI',S/2,1052);
+  var T=py+ph+(offer?56:30);
+  /* nhãn nhỏ + tên sản phẩm thật to, tự co chữ tối đa 2 dòng */
+  ctx.textAlign='left'; ctx.fillStyle=P.price; ctx.font='800 20px '+F;
+  ctx.fillText('SẢN PHẨM NỔI BẬT',MX,T+20);
+  var ns=56; ctx.font='900 '+ns+'px '+F;
+  var lines=wrapLines(ctx,name.toUpperCase(),CW,2);
+  if(lines.length>1){ ns=47; ctx.font='900 '+ns+'px '+F; lines=wrapLines(ctx,name.toUpperCase(),CW,2); }
+  ctx.fillStyle=P.ink;
+  var nameTop=T+38, lineH=Math.round(ns*1.16);
+  lines.forEach(function(l,i){ ctx.fillText(l,MX,nameTop+ns+i*lineH); });
+  var nameBottom=nameTop+ns+(lines.length-1)*lineH;
+  /* hàng giá bán + nút kêu gọi hành động dạng pill */
+  var rowTop=nameBottom+30;
+  var ctaTxt=offer?'INBOX NGAY — GIỮ ƯU ĐÃI':'INBOX NGAY — TƯ VẤN MIỄN PHÍ';
+  ctx.font='800 25px '+F;
+  var ctaW=Math.min(ctx.measureText(ctaTxt).width+64,CW);
+  if(price){
+    ctx.fillStyle=P.faint; ctx.font='700 18px '+F; ctx.fillText('GIÁ BÁN',MX,rowTop+16);
+    var ps=52; ctx.font='900 '+ps+'px '+F;
+    while(ps>30 && ctx.measureText(price).width>CW-ctaW-40){ ps-=3; ctx.font='900 '+ps+'px '+F; }
+    ctx.fillStyle=P.price; ctx.fillText(price,MX,rowTop+16+ps+6);
+  }
+  var ctaX=price?(S-MX-ctaW):MX, ctaY=rowTop+4, ctaH=68;
+  var cg=ctx.createLinearGradient(ctaX,0,ctaX+ctaW,0); cg.addColorStop(0,P.cta1); cg.addColorStop(1,P.cta2);
+  ctx.save(); ctx.shadowColor=P.shadow; ctx.shadowBlur=18; ctx.shadowOffsetY=6;
+  ctx.fillStyle=cg; rrPath(ctx,ctaX,ctaY,ctaW,ctaH,34); ctx.fill(); ctx.restore();
+  ctx.fillStyle=P.ctaInk; ctx.font='800 25px '+F; ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillText(ctaTxt,ctaX+ctaW/2,ctaY+ctaH/2+1);
+  ctx.textBaseline='alphabetic'; ctx.textAlign='left';
+  /* hàng điểm tin cậy */
+  var trust=['Ảnh thật 100%','Tư vấn tận tâm','Hỗ trợ sau bán hàng'];
+  ctx.font='600 21px '+F;
+  var tws=trust.map(function(s){ return 34+ctx.measureText(s).width; });
+  var tSum=tws.reduce(function(a,b){ return a+b; },0), tGap=(CW-tSum)/2, tx=MX, ty=rowTop+118;
+  trust.forEach(function(s,i){
+    drawCheck(ctx,tx+11,ty-7,11,P.mark2,P.markInk);
+    ctx.fillStyle=P.sub; ctx.fillText(s,tx+32,ty);
+    tx+=tws[i]+tGap;
+  });
+  /* footer */
+  ctx.fillStyle=P.line; ctx.fillRect(MX,S-72,CW,2);
+  ctx.fillStyle=P.faint; ctx.font='700 19px '+F; ctx.textAlign='left';
+  ctx.fillText(shop.toUpperCase(),MX,S-34);
+  ctx.textAlign='right'; ctx.font='600 19px '+F;
+  ctx.fillText('Thiết kế bởi Metal.AI',S-MX,S-34);
+  ctx.textAlign='left';
   cb(cv.toDataURL('image/jpeg',0.92));
 }
 function lockImageDemo(){
@@ -1439,7 +1529,7 @@ function runImage(){
       outTitle.textContent=TOOL_TITLES.image;
       outBox.className='out-box'; outBox.innerHTML='';
       var wrap=document.createElement('div'); wrap.className='design-result';
-      wrap.innerHTML='<img class="designed" alt="Ảnh sản phẩm đã được Metal.AI thiết kế lại với khung, tiêu đề và ưu đãi">'+
+      wrap.innerHTML='<img class="designed" alt="Poster bán hàng Metal.AI dựng từ ảnh sản phẩm của bạn: tên shop, tên sản phẩm, ưu đãi, giá bán và lời kêu gọi inbox">'+
         '<div class="design-caption"></div>'+
         '<div class="design-actions"><a class="btn" download="metal-ai-thiet-ke-anh.jpg">Tải ảnh đã thiết kế</a><button type="button" class="btn ghost" id="btnCopyCap">Chép caption đi kèm</button></div>'+
         '<div class="demo-done"><h4>Bạn vừa dùng xong lượt demo thiết kế ảnh (1 lần)</h4><p>Demo ảnh đến đây là đóng lại. Muốn thiết kế ảnh & viết content không giới hạn mỗi ngày theo đúng phong cách shop mình, bạn xem các gói bên dưới — hoặc để lại thông tin đăng ký, đội ngũ Metal.AI demo tiếp trực tiếp trên sản phẩm của bạn.</p><div class="row"><a class="btn" href="#san-pham">Xem sản phẩm & giá →</a><a class="btn ghost" href="#dang-ky">Đăng ký tư vấn miễn phí</a><button type="button" class="btn ghost" data-open-chat>Chat với An</button></div></div>';
@@ -1449,7 +1539,7 @@ function runImage(){
       outBox.appendChild(wrap);
       lastText=capText;
       btnCopy.hidden=false; btnVariant.hidden=true;
-      outCount.textContent='1 ảnh thiết kế 1080×1080 + caption hoàn chỉnh · Demo 1 lần đã dùng';
+      outCount.textContent='1 poster bán hàng 1080×1080 + caption hoàn chỉnh · Demo 1 lần đã dùng';
       outTime.textContent='Tạo lúc '+new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'});
       publishPanel.className='publish'; linkedPack.className='linked-pack'; linkedPack.innerHTML='';
       document.getElementById('btnCopyCap').addEventListener('click',function(){ copyLastText('Đã chép caption — dán kèm ảnh vừa tải khi đăng Facebook nhé'); });
@@ -1604,8 +1694,8 @@ var NEED_INFO={
     steps:'nhập <b>sản phẩm/dịch vụ chính</b> → chọn <b>mục tiêu tuần này</b> → bấm <b>Lên lịch 7 ngày chi tiết</b> → bấm <b>“Xem thêm”</b> ở từng ngày để đọc bài viết hoàn chỉnh, chép từng bài hoặc chép cả tuần một lần',
     why:'trong gói, lịch content được lên theo đúng đợt bán, ngày lễ và sản phẩm thật của shop anh/chị, tuần nào cũng có sẵn thay vì lên thử một tuần như demo'},
   image:{label:'thiết kế ảnh sản phẩm để đăng bán', productId:'marketing', demo:'image', demoName:'Thiết kế ảnh sản phẩm',
-    solve:'Khách chỉ cần có ảnh sản phẩm chụp thật — AI ghép khung thiết kế, tiêu đề, ưu đãi, giá và tên shop lên ảnh, đồng thời viết sẵn caption đi kèm. Ra một ảnh vuông 1080×1080 tải về đăng được ngay.',
-    steps:'chuẩn bị sẵn <b>1 ảnh sản phẩm rõ nét</b> → bấm chọn ảnh tải lên → điền <b>tên shop, tên sản phẩm, ưu đãi, giá</b> → bấm <b>Thiết kế ảnh + viết caption ngay</b> → tải ảnh về và chép caption để đăng. Lưu ý nhỏ: demo thiết kế ảnh chỉ dùng được <b>1 lần</b> nên anh/chị chọn ảnh ưng ý nhất nhé',
+    solve:'Khách chỉ cần có ảnh sản phẩm chụp thật — AI dựng thành poster bán hàng hoàn chỉnh: ảnh lớn rõ nét, tên sản phẩm thật nổi bật, ribbon ưu đãi, giá bán và nút kêu gọi inbox, đồng thời viết sẵn caption đi kèm. Ra một poster vuông 1080×1080 tải về đăng được ngay.',
+    steps:'chuẩn bị sẵn <b>1 ảnh sản phẩm rõ nét</b> → bấm chọn ảnh tải lên → điền <b>tên shop, tên sản phẩm, ưu đãi, giá</b> → chọn <b>1 trong 3 mẫu poster</b> (Navy chuyên nghiệp / Trắng tối giản / Đậm nổi bật) → bấm <b>Thiết kế poster + viết caption ngay</b> → tải poster về và chép caption để đăng. Lưu ý nhỏ: demo thiết kế ảnh chỉ dùng được <b>1 lần</b> nên anh/chị chọn ảnh ưng ý nhất nhé',
     why:'bản đầy đủ thiết kế không giới hạn, theo đúng màu sắc và phong cách riêng của shop anh/chị'},
   video:{label:'làm video bán hàng (TikTok / Reels)', productId:'marketing', demo:'post', demoName:'Viết bài quảng cáo',
     solve:'Video bán hàng bắt đầu từ kịch bản và câu mở đầu (hook) giữ người xem ở lại. Trong lúc chờ dùng thử phần dựng video, anh/chị có thể dùng ngay công cụ Viết bài quảng cáo để AI soạn hook và nội dung — đó chính là phần khó nhất của một video bán hàng.',
@@ -1696,7 +1786,7 @@ function demoGuide(){
   '<b>1. Viết bài quảng cáo</b> — nhập tên shop + sản phẩm + ưu đãi, AI viết 1 bài Facebook hoàn chỉnh, chép sang Facebook của anh/chị đăng luôn.<br>'+
   '<b>2. Trả lời inbox khách</b> — chọn câu khách hay hỏi hoặc dán câu hỏi thật, AI soạn sẵn câu trả lời khéo (2 bản: đầy đủ & ngắn gọn).<br>'+
   '<b>3. Lịch content 7 ngày</b> — nhập sản phẩm chính, chọn mục tiêu tuần, AI xếp lịch cả tuần kèm bài viết hoàn chỉnh từng ngày (bấm “Xem thêm”).<br>'+
-  '<b>4. Thiết kế ảnh sản phẩm</b> — tải ảnh sản phẩm của anh/chị lên, AI ghép khung thiết kế + viết caption. Riêng demo này chỉ dùng được <b>1 lần</b>.<br><br>'+
+  '<b>4. Thiết kế ảnh sản phẩm</b> — tải ảnh sản phẩm của anh/chị lên, AI dựng poster bán hàng (có 3 mẫu thiết kế để chọn) + viết caption. Riêng demo này chỉ dùng được <b>1 lần</b>.<br><br>'+
   'Anh/chị muốn thử công cụ nào trước? Bấm vào là An đưa tới đúng công cụ và hướng dẫn từng bước ở đó ạ.');
   setChips([
     {label:'Thử viết bài quảng cáo', act:'demo', val:'post'},
@@ -1712,7 +1802,7 @@ function openDemo(tool){
     post:'Điền tên shop (bắt buộc) và tên sản phẩm của anh/chị, thêm ưu đãi nếu có, rồi bấm “Tạo bài viết ngay”. Xong bấm “Chép bài viết” và “Mở Facebook” để đăng luôn ạ.',
     inbox:'Bấm thử một câu khách hay hỏi có sẵn, hoặc dán câu hỏi thật shop mình vừa nhận, điền thêm giá/ship nếu có rồi bấm “Tạo câu trả lời” ạ.',
     calendar:'Nhập sản phẩm chính, chọn mục tiêu tuần này rồi bấm “Lên lịch 7 ngày chi tiết”. Nhớ bấm “Xem thêm” ở từng ngày để đọc bài viết hoàn chỉnh ạ.',
-    image:'Chọn ảnh sản phẩm rõ nét nhất của shop, điền tên shop/sản phẩm/ưu đãi/giá rồi bấm “Thiết kế ảnh + viết caption ngay”. Demo này chỉ dùng được 1 lần nên anh/chị chọn ảnh ưng ý nhất nhé.'
+    image:'Chọn ảnh sản phẩm rõ nét nhất của shop, điền tên shop/sản phẩm/ưu đãi/giá, chọn 1 trong 3 mẫu poster rồi bấm “Thiết kế poster + viết caption ngay”. Demo này chỉ dùng được 1 lần nên anh/chị chọn ảnh ưng ý nhất nhé.'
   };
   botSay('Dạ, An mở công cụ <b>'+esc(names[tool]||'demo')+'</b> cho anh/chị đây ạ. Cách làm: '+tips[tool]);
   setTimeout(function(){
@@ -1744,8 +1834,15 @@ function showProduct(p){
 /* ---------- Nhận lead: chỉ khi khách chủ động chọn, và dùng luôn ngữ cảnh đã nghe được ---------- */
 function startLead(presetId){
   if(presetId) ctx.productId=presetId;
-  lead={name:'', phone:'', product: ctx.productId?byId(ctx.productId).name:'', need: ctx.need?(NEED_FORM[ctx.need]||'') : ''};
-  cState='lead_name'; setChips([]);
+  var knownName=lead.name||'';
+  lead={name:knownName, phone:'', product: ctx.productId?byId(ctx.productId).name:'', need: ctx.need?(NEED_FORM[ctx.need]||'') : ''};
+  setChips([{label:'Để sau — An tư vấn tiếp ở đây', act:'nolead'}]);
+  if(knownName){
+    cState='lead_phone';
+    botSay('Dạ, An nhớ tên anh/chị <b>'+esc(knownName)+'</b> rồi ạ — chỉ cần thêm <b>số điện thoại</b> là chuyên viên gọi lại tư vấn đúng phần anh/chị đang quan tâm, không phải hỏi lại từ đầu đâu ạ.');
+    return;
+  }
+  cState='lead_name';
   var known=[];
   if(lead.product) known.push('gói <b>'+esc(lead.product)+'</b>');
   if(ctx.need) known.push('nhu cầu <b>'+esc(NEED_INFO[ctx.need].label)+'</b>');
@@ -1772,15 +1869,44 @@ function finishLead(){
   setChips([{label:'Hướng dẫn tôi dùng thử demo', act:'demoguide'},{label:'Xem lại bảng giá', act:'prices'}]);
   setTimeout(paint,900);
 }
+/* Tách họ tên thật khỏi câu giới thiệu: "anh tên ngọc" -> "Ngọc", "tên tôi là Ngọc Anh" -> "Ngọc Anh" */
+function parseName(raw){
+  var toks=raw.trim().replace(/\s+/g,' ').split(' '), n=toks.map(norm);
+  function drop(k){ toks=toks.slice(k); n=n.slice(k); }
+  var INTRO=['toi','minh','em','anh','chi'];
+  if(n[0]==='ten'){ drop(1); if(INTRO.indexOf(n[0])>=0) drop(1); if(n[0]==='la') drop(1); }
+  else if(INTRO.indexOf(n[0])>=0 && (n[1]==='ten'||n[1]==='la')){ drop(1); if(n[0]==='ten') drop(1); if(n[0]==='la') drop(1); }
+  var name=toks.join(' ').replace(/[.!,\s]+$/,'').trim();
+  if(!name) name=raw.trim();
+  return name.split(' ').map(function(w){ return w? w.charAt(0).toUpperCase()+w.slice(1) : w; }).join(' ');
+}
+/* Khi đang thu lead mà khách đổi ý / hỏi việc khác: nhận diện để THOÁT funnel, xử lý theo đúng ý khách.
+   Trả về 'decline' (từ chối để lại thông tin) | 'intent' (muốn tư vấn/demo/hỏi việc khác) | '' (đúng là dữ liệu đang chờ) */
+function leadEscape(text,t){
+  var words=t.split(/\s+/).filter(Boolean);
+  if(/khong can|khong muon|de sau|luc khac|bo qua|dung hoi|chua can/.test(t)) return 'decline';
+  if(words[0]==='thoi' && words.length<=3) return 'decline';
+  if(cState==='lead_product') return '';
+  if(cState==='lead_name'){
+    if(/ten (toi|tui|minh|em|anh|chi)|^toi ten|^minh ten|^em ten|^anh ten|^chi ten/.test(t)) return '';
+    if(words.length>4 || /tu van|demo|dung thu|trai nghiem|muon|can /.test(t)) return 'intent';
+    return '';
+  }
+  /* lead_phone: câu có ý rõ ràng (không phải dãy số) thì xử lý theo ý đó, không ép kiểm tra định dạng SĐT */
+  if(/tu van|demo|dung thu|trai nghiem|muon|can |hoi|gia|bao nhieu|san pham|goi|inbox|viet bai|lich|anh|video|facebook|dang ky/.test(t)) return 'intent';
+  if(!/\d/.test(text) && words.length>2) return 'intent';
+  return '';
+}
 function handleLeadInput(text){
   if(cState==='lead_name'){
-    lead.name=text.trim(); cState='lead_phone';
+    lead.name=parseName(text); cState='lead_phone';
     botSay('Rất vui được gặp anh/chị <b>'+esc(lead.name)+'</b> ạ. Anh/chị cho An xin <b>số điện thoại</b> — chuyên viên sẽ gọi lại đúng số này để tư vấn ạ.');
+    setChips([{label:'Để sau — An tư vấn tiếp ở đây', act:'nolead'}]);
     return;
   }
   if(cState==='lead_phone'){
     var d=text.replace(/\D/g,'');
-    if(!validPhone(d)){ botSay('Dạ số điện thoại hình như chưa đúng định dạng (10 số, bắt đầu bằng 0). Anh/chị kiểm tra và nhắn lại giúp An nhé.'); return; }
+    if(!validPhone(d)){ botSay('Dạ số điện thoại hình như chưa đúng định dạng (10 số, bắt đầu bằng 0). Anh/chị kiểm tra và nhắn lại giúp An nhé — hoặc bấm nút bên dưới để An tư vấn tiếp ngay tại đây, để SĐT sau cũng được ạ.'); setChips([{label:'Để sau — An tư vấn tiếp ở đây', act:'nolead'}]); return; }
     lead.phone=d;
     if(lead.product){ finishLead(); return; }
     cState='lead_product';
@@ -1799,7 +1925,7 @@ function handleChip(c){
   if(c.act==='prices'){ showPrices(); return; }
   if(c.act==='lead'){ startLead(''); return; }
   if(c.act==='leadprod'){ startLead(c.val); return; }
-  if(c.act==='nolead'){ ctx.leadDeclined=true; botSay('Dạ không sao ạ, mình cứ thoải mái — An tư vấn tiếp ngay tại đây, anh/chị không cần để lại gì cả. Anh/chị muốn An hỗ trợ tiếp phần nào: thử demo, xem chi tiết gói, hay kể thêm về việc mình đang cần AI đỡ ạ?'); setChips([{label:'Hướng dẫn dùng thử demo', act:'demoguide'},{label:'Xem chi tiết các gói', act:'prices'},{label:'Tôi kể nhu cầu của tôi', act:'askneed'}]); return; }
+  if(c.act==='nolead'){ cState='idle'; ctx.leadDeclined=true; botSay('Dạ không sao ạ, mình cứ thoải mái — An tư vấn tiếp ngay tại đây, anh/chị không cần để lại gì cả. Anh/chị muốn An hỗ trợ tiếp phần nào: thử demo, xem chi tiết gói, hay kể thêm về việc mình đang cần AI đỡ ạ?'); setChips([{label:'Hướng dẫn dùng thử demo', act:'demoguide'},{label:'Xem chi tiết các gói', act:'prices'},{label:'Tôi kể nhu cầu của tôi', act:'askneed'}]); return; }
   if(c.act==='askneed'){ askNeed('Dạ, An nghe đây ạ.'); return; }
   if(c.act==='demoguide'){ demoGuide(); return; }
   if(c.act==='demo'){ openDemo(c.val); return; }
@@ -1821,8 +1947,18 @@ chatForm.addEventListener('submit',function(e){
   e.preventDefault();
   var text=chatText.value.trim(); if(!text) return;
   chatText.value=''; addMsg(esc(text),'user'); setChips([]);
-  if(cState==='lead_name'||cState==='lead_phone'||cState==='lead_product'){ handleLeadInput(text); return; }
   var t=norm(text);
+  if(cState==='lead_name'||cState==='lead_phone'||cState==='lead_product'){
+    var esc2=leadEscape(text,t);
+    if(esc2==='decline'){
+      cState='idle'; ctx.leadDeclined=true;
+      botSay('Dạ không sao ạ, mình <b>để việc để lại thông tin lại sau</b> cũng được — An tư vấn tiếp ngay tại đây, anh/chị không cần để lại gì cả. Anh/chị muốn An hỗ trợ tiếp phần nào: dùng thử demo, xem chi tiết gói, hay kể thêm nhu cầu của mình ạ?');
+      setChips([{label:'Hướng dẫn dùng thử demo', act:'demoguide'},{label:'Xem chi tiết các gói', act:'prices'},{label:'Tôi kể nhu cầu của tôi', act:'askneed'}]);
+      return;
+    }
+    if(!esc2){ handleLeadInput(text); return; }
+    cState='idle'; /* khách đổi ý giữa chừng -> rơi xuống xử lý theo đúng ý mới bên dưới */
+  }
   var biz=detectBiz(text,t); if(biz && !ctx.biz) ctx.biz=biz;
 
   /* Khách tự gõ số điện thoại = muốn được gọi lại */
@@ -1830,7 +1966,8 @@ chatForm.addEventListener('submit',function(e){
   if(validPhone(digits) && digits.length===text.replace(/[\s.]/g,'').length){
     lead.phone=digits; lead.product=ctx.productId?byId(ctx.productId).name:''; lead.need=ctx.need?(NEED_FORM[ctx.need]||''):'';
     cState='lead_name';
-    botSay('Dạ An lưu số <b>'+esc(lead.phone)+'</b> rồi ạ. Anh/chị cho An xin thêm <b>họ tên</b> để chuyên viên gọi lại xưng hô cho đúng nhé.'); return;
+    botSay('Dạ An lưu số <b>'+esc(lead.phone)+'</b> rồi ạ. Anh/chị cho An xin thêm <b>họ tên</b> để chuyên viên gọi lại xưng hô cho đúng nhé.');
+    setChips([{label:'Để sau — An tư vấn tiếp ở đây', act:'nolead'}]); return;
   }
   /* Chào hỏi */
   if(/^(xin chao|chao|hello|hi|alo|em oi|an oi)\b/.test(t) && t.length<30){

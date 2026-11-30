@@ -126,6 +126,20 @@ section[id],.hero{scroll-margin-top:72px}
 .linked-pack.show{display:block}
 .linked-pack b{color:var(--blue-d)}
 .linked-pack .btn{margin-top:10px}
+.publish{margin-top:14px;border:1px solid var(--line2);border-radius:14px;padding:16px;background:var(--surface2);display:none}
+.publish.show{display:block}
+.publish h4{margin:0 0 4px;font-size:14.5px;color:var(--navy)}
+@media (prefers-color-scheme: dark){.publish h4{color:var(--ink)}}
+.publish p{font-size:13px;color:var(--muted);margin:0 0 12px}
+.pub-steps{display:grid;gap:10px}
+.pub-step{display:flex;gap:11px;align-items:flex-start}
+.pub-step b.n{width:26px;height:26px;border-radius:50%;background:var(--surface);border:2px solid var(--line2);color:var(--muted);display:grid;place-items:center;font-size:13px;flex:none;margin-top:2px}
+.pub-step.done b.n{background:var(--green);border-color:var(--green);color:#fff}
+.pub-step .tx{flex:1;font-size:13.5px;color:var(--ink2)}
+.pub-step .tx strong{display:block;font-size:14px;color:var(--ink)}
+.pub-step .tx span{color:var(--muted);font-size:12.5px}
+.pub-step .btn,.pub-step a.btn{flex:none}
+.publish .soon{margin-top:12px;padding-top:11px;border-top:1px dashed var(--line2);font-size:12.5px;color:var(--muted)}
 .typing{display:inline-flex;gap:5px;align-items:center;padding:6px 2px}
 .typing i{width:7px;height:7px;border-radius:50%;background:var(--cyan);animation:blink 1s infinite}
 .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
@@ -273,9 +287,9 @@ footer strong{color:var(--navy);font-size:19px}
         <h1>Đừng chỉ nghe về AI.<br><span class="blue">Hãy thử cho AI làm việc</span> <span class="cyan">trên sản phẩm của bạn.</span></h1>
         <p class="lead">Nhập thử tên sản phẩm của bạn vào khung bên dưới — Metal.AI viết bài quảng cáo, trả lời inbox khách và lên lịch content 7 ngày ngay tại chỗ. Thấy hợp thì chọn gói, chưa hợp thì cứ mang bài mẫu về dùng.</p>
         <div class="hero-steps">
-          <span class="step"><b>1</b> Nhập sản phẩm của bạn</span>
-          <span class="step"><b>2</b> Xem AI làm trong vài giây</span>
-          <span class="step"><b>3</b> Chọn gói phù hợp</span>
+          <span class="step"><b>1</b> Nhập tên shop & sản phẩm của bạn</span>
+          <span class="step"><b>2</b> AI viết bài theo đúng shop bạn</span>
+          <span class="step"><b>3</b> Chép & đăng lên Facebook của bạn</span>
         </div>
       </div>
       <div class="hero-card" aria-label="Ví dụ kết quả AI tạo ra">
@@ -298,7 +312,7 @@ footer strong{color:var(--navy);font-size:19px}
     <div class="wrap">
       <div class="sec-head reveal">
         <h2>Trải nghiệm <span class="blue">Metal.AI trực tiếp</span></h2>
-        <p>Ba việc mà chủ shop phải làm mỗi ngày — để AI làm thử ngay trước mắt bạn. Đây là bản trải nghiệm rút gọn chạy ngay trên trang; bản đầy đủ trong các gói sản phẩm còn nhớ được sản phẩm, giá và giọng văn riêng của shop bạn.</p>
+        <p>Ba việc mà chủ shop phải làm mỗi ngày — để AI làm thử ngay trước mắt bạn, trên chính tên shop và sản phẩm của bạn. Bài viết xong là chép sang Facebook của bạn đăng luôn theo hướng dẫn từng bước. Bản đầy đủ trong các gói sản phẩm còn nhớ được sản phẩm, giá và giọng văn riêng của shop bạn.</p>
       </div>
 
       <div class="playground reveal">
@@ -323,7 +337,11 @@ footer strong{color:var(--navy);font-size:19px}
             <!-- POST FORM -->
             <div class="tool-pane" data-pane="post">
               <h3>AI viết bài quảng cáo</h3>
-              <p class="hint">Điền sản phẩm của bạn, AI viết 1 bài Facebook hoàn chỉnh kèm 3 câu mở đầu để bạn chọn.</p>
+              <p class="hint">Điền tên shop và sản phẩm của bạn, AI viết 1 bài Facebook mang đúng tên shop — viết xong chép sang Facebook của bạn đăng luôn, theo hướng dẫn từng bước ở khung kết quả.</p>
+              <div class="field">
+                <label for="pShop">Tên shop / fanpage của bạn *</label>
+                <input id="pShop" type="text" placeholder="VD: Shop Chăn Ga Mây Trắng" autocomplete="off">
+              </div>
               <div class="field">
                 <label for="pName">Tên sản phẩm / dịch vụ *</label>
                 <input id="pName" type="text" placeholder="VD: Bộ chăn ga cotton 4 món" autocomplete="off">
@@ -438,6 +456,23 @@ footer strong{color:var(--navy);font-size:19px}
               </div>
             </div>
             <div class="out-meta"><span id="outCount"></span><span id="outTime"></span></div>
+            <div class="publish" id="publishPanel">
+              <h4>Đăng bài này lên Facebook của bạn</h4>
+              <p>Bài viết ở trên đã mang tên shop của bạn. Hai bước nữa là bài lên sóng trên trang cá nhân / fanpage của bạn:</p>
+              <div class="pub-steps">
+                <div class="pub-step" id="pubStep1">
+                  <b class="n">1</b>
+                  <div class="tx"><strong>Chép bài viết</strong><span>Bấm nút chép — toàn bộ bài viết, kể cả hashtag, sẽ vào bộ nhớ tạm.</span></div>
+                  <button class="btn small" type="button" id="btnPubCopy">Chép bài viết</button>
+                </div>
+                <div class="pub-step" id="pubStep2">
+                  <b class="n">2</b>
+                  <div class="tx"><strong>Mở Facebook & dán vào ô đăng bài</strong><span>Mở Facebook, bấm vào ô “Bạn đang nghĩ gì?” trên trang cá nhân hoặc fanpage của shop, rồi dán (Ctrl+V / giữ và chọn Dán) và bấm Đăng.</span></div>
+                  <a class="btn small" href="https://www.facebook.com/" target="_blank" rel="noopener" id="btnOpenFb">Mở Facebook →</a>
+                </div>
+              </div>
+              <p class="soon">Sắp có: kết nối tài khoản Facebook để đăng 1 chạm ngay trong app, không cần chép — dán. Tính năng này cần tài khoản Facebook của bạn cấp quyền cho Metal.AI và đang được hoàn thiện; hiện tại hai bước ở trên là cách đăng nhanh và an toàn nhất.</p>
+            </div>
             <div class="linked-pack" id="linkedPack"></div>
           </div>
         </div>
@@ -552,6 +587,8 @@ footer strong{color:var(--navy);font-size:19px}
         <h2>Câu hỏi <span class="blue">thường gặp</span></h2>
       </div>
       <div class="faq reveal">
+        <details><summary>Tôi đăng bài AI viết lên Facebook của mình bằng cách nào?</summary><p>Ngay trong công cụ viết bài ở đầu trang: nhập tên shop và sản phẩm của bạn, AI viết bài mang đúng tên shop. Viết xong, khung kết quả hướng dẫn từng bước — bấm “Chép bài viết”, rồi bấm “Mở Facebook”, dán vào ô đăng bài trên trang cá nhân hoặc fanpage của bạn và bấm Đăng. Toàn bộ chưa tới 1 phút và không cần đăng nhập gì thêm trong app.</p></details>
+        <details><summary>App có đăng bài thẳng lên Facebook của tôi được không?</summary><p>Tính năng kết nối tài khoản Facebook để đăng 1 chạm đang được Metal.AI hoàn thiện — phần này cần Facebook cấp quyền đăng bài cho ứng dụng và một hệ thống máy chủ để giữ kết nối an toàn, nên chưa có trong bản hiện tại. Trong lúc chờ, cách chép — dán ở trên cho ra đúng bài viết đó trên chính Facebook của bạn, chỉ thêm một thao tác dán.</p></details>
         <details><summary>Bản trải nghiệm trên trang này khác gì bản trong gói sản phẩm?</summary><p>Bản trên trang chạy theo mẫu chung cho mọi ngành hàng. Bản trong gói được nạp đúng sản phẩm, bảng giá, chính sách ship và giọng văn riêng của shop bạn, nên câu trả lời nhất quán và dùng được ngay trong vận hành hằng ngày.</p></details>
         <details><summary>Tôi chưa có kinh nghiệm dùng AI thì bắt đầu từ đâu?</summary><p>Bắt đầu từ gói Kỹ năng Marketing (599.000đ) để nắm nền tảng, sau đó mở rộng sang trợ lý AI và hệ thống tự động hóa khi đã rõ nhu cầu.</p></details>
         <details><summary>Tôi có thể đăng ký nhiều sản phẩm cùng lúc không?</summary><p>Có. Cứ tick chọn các sản phẩm bạn quan tâm trong form đăng ký, tổng giá trị sẽ tự cộng lại và đội ngũ tư vấn theo đúng tổ hợp đó.</p></details>
@@ -633,7 +670,8 @@ var currentTool='post', lastText='', lastVariant=0, lastPack=null;
 var outBox=document.getElementById('outBox'), outTitle=document.getElementById('outTitle'),
     btnCopy=document.getElementById('btnCopy'), btnVariant=document.getElementById('btnVariant'),
     outCount=document.getElementById('outCount'), outTime=document.getElementById('outTime'),
-    linkedPack=document.getElementById('linkedPack');
+    linkedPack=document.getElementById('linkedPack'),
+    publishPanel=document.getElementById('publishPanel');
 var TOOL_TITLES={post:'Bài quảng cáo AI vừa viết', inbox:'Câu trả lời inbox AI gợi ý', calendar:'Lịch content 7 ngày của bạn'};
 
 function switchTool(name){
@@ -652,13 +690,16 @@ function resetOut(){
   outBox.innerHTML='<div><div class="big">Kết quả sẽ hiện ở đây</div><p style="margin:8px 0 0;font-size:13px">Điền thông tin ở cột bên trái rồi bấm nút tạo — AI làm xong trong vài giây, bạn chép về dùng ngay cũng được.</p></div>';
   btnCopy.hidden=true; btnVariant.hidden=true; outCount.textContent=''; outTime.textContent='';
   linkedPack.className='linked-pack'; linkedPack.innerHTML='';
+  publishPanel.className='publish';
+  document.getElementById('pubStep1').classList.remove('done');
+  document.getElementById('pubStep2').classList.remove('done');
 }
 document.querySelectorAll('.tool-tab').forEach(function(t){ t.addEventListener('click',function(){ switchTool(t.getAttribute('data-tool')); }); });
 
 function thinking(cb){
   outBox.className='out-box';
   outBox.innerHTML='<span class="typing" aria-label="AI đang tạo"><i></i><i></i><i></i></span> <span style="color:var(--muted);font-size:13.5px">Metal.AI đang làm…</span>';
-  btnCopy.hidden=true; btnVariant.hidden=true;
+  btnCopy.hidden=true; btnVariant.hidden=true; publishPanel.className='publish';
   setTimeout(cb, reduce?60:650);
 }
 function showOut(text, pack){
@@ -668,6 +709,11 @@ function showOut(text, pack){
   btnCopy.hidden=false; btnVariant.hidden = (currentTool==='calendar');
   outCount.textContent=text.length+' ký tự';
   outTime.textContent='Tạo lúc '+new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'});
+  if(currentTool==='post'){
+    publishPanel.className='publish show';
+    document.getElementById('pubStep1').classList.remove('done');
+    document.getElementById('pubStep2').classList.remove('done');
+  } else { publishPanel.className='publish'; }
   if(pack){
     lastPack=pack;
     linkedPack.className='linked-pack show';
@@ -676,12 +722,23 @@ function showOut(text, pack){
     b.addEventListener('click',function(){ preselectProduct(pack.id); document.getElementById('dang-ky').scrollIntoView({behavior:reduce?'auto':'smooth'}); });
   } else { linkedPack.className='linked-pack'; linkedPack.innerHTML=''; }
 }
-btnCopy.addEventListener('click',function(){
+function copyLastText(doneMsg, after){
   if(!lastText) return;
-  function done(){ toast('Đã chép kết quả — dán vào Facebook / inbox của shop là dùng được'); }
+  function done(){ toast(doneMsg); if(after) after(); }
+  function fallbackCopy(){ var ta=document.createElement('textarea'); ta.value=lastText; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} document.body.removeChild(ta); }
   if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(lastText).then(done).catch(function(){ fallbackCopy(); done(); }); }
   else { fallbackCopy(); done(); }
-  function fallbackCopy(){ var ta=document.createElement('textarea'); ta.value=lastText; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} document.body.removeChild(ta); }
+}
+btnCopy.addEventListener('click',function(){
+  copyLastText('Đã chép kết quả — dán vào Facebook / inbox của shop là dùng được');
+});
+document.getElementById('btnPubCopy').addEventListener('click',function(){
+  copyLastText('Đã chép bài viết — giờ mở Facebook và dán vào ô đăng bài nhé', function(){
+    document.getElementById('pubStep1').classList.add('done');
+  });
+});
+document.getElementById('btnOpenFb').addEventListener('click',function(){
+  document.getElementById('pubStep2').classList.add('done');
 });
 btnVariant.addEventListener('click',function(){
   lastVariant++;
@@ -737,6 +794,8 @@ var HASHTAGS={
   'Khác':'#muasamonline #shoptot #dealhot'
 };
 function runPost(){
+  var shop=document.getElementById('pShop').value.trim();
+  if(!shop){ toast('Bạn nhập tên shop / fanpage của mình trước nhé — bài viết sẽ mang tên shop bạn'); document.getElementById('pShop').focus(); return; }
   var name=document.getElementById('pName').value.trim();
   if(!name){ toast('Bạn nhập tên sản phẩm / dịch vụ trước nhé'); document.getElementById('pName').focus(); return; }
   var ind=document.getElementById('pIndustry').value;
@@ -763,12 +822,14 @@ function runPost(){
     if(offer){ lines.push(''); lines.push('ƯU ĐÃI ĐANG ÁP DỤNG: '+offer+'. Số lượng ưu đãi có hạn theo đợt, bạn nhắn sớm để shop giữ suất nhé.'); }
     lines.push('');
     if(ind==='Chăn ga gối đệm'){
-      lines.push('Bạn comment size giường (1m6 / 1m8 / 2m) bên dưới, shop báo giá chi tiết và gửi ảnh mẫu thật qua inbox cho bạn xem trước nhé.');
+      lines.push('Bạn comment size giường (1m6 / 1m8 / 2m) bên dưới, '+shop+' báo giá chi tiết và gửi ảnh mẫu thật qua inbox cho bạn xem trước nhé.');
     } else if(tone==='sales'){
-      lines.push('Comment "TƯ VẤN" hoặc nhắn inbox ngay cho shop để được báo giá chi tiết và giữ ưu đãi hôm nay. Chốt sớm — hết đợt là về giá thường.');
+      lines.push('Comment "TƯ VẤN" hoặc nhắn inbox ngay cho '+shop+' để được báo giá chi tiết và giữ ưu đãi hôm nay. Chốt sớm — hết đợt là về giá thường.');
     } else {
-      lines.push('Bạn cần tư vấn thêm cứ comment hoặc nhắn inbox cho shop, shop trả lời kỹ từng trường hợp, hợp thì mua — không hợp cũng không sao ạ.');
+      lines.push('Bạn cần tư vấn thêm cứ comment hoặc nhắn inbox cho '+shop+', shop trả lời kỹ từng trường hợp, hợp thì mua — không hợp cũng không sao ạ.');
     }
+    lines.push('');
+    lines.push('— '+shop+' —');
     lines.push('');
     lines.push('— 3 câu mở đầu khác để bạn thay phiên đăng lại bài này —');
     hooks.forEach(function(h,i){ lines.push((i+1)+'. '+h); });

@@ -186,18 +186,25 @@ section[id],.hero{scroll-margin-top:72px}
 .demo-done .row .btn{flex:1;min-width:150px}
 
 /* ---------- Floating chat (An) ---------- */
-.chat-fab{position:fixed;right:18px;bottom:18px;z-index:120;width:62px;height:62px;border-radius:50%;border:0;background:var(--grad);color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 12px 32px rgba(8,119,216,.45);animation:fabGlow 1.6s ease-in-out infinite}
-.chat-fab .fab-face{font-weight:900;font-size:22px;line-height:1}
-.chat-fab .fab-dot{position:absolute;top:2px;right:2px;width:14px;height:14px;border-radius:50%;background:#22c55e;border:2px solid #fff}
-.chat-fab-label{position:fixed;right:88px;bottom:32px;z-index:120;background:var(--navy);color:#fff;font-size:12.5px;font-weight:800;padding:8px 12px;border-radius:999px;box-shadow:var(--shadow-lg);animation:fabGlow 1.6s ease-in-out infinite;pointer-events:none}
-@media (prefers-color-scheme: dark){.chat-fab-label{background:#eaf4fc;color:#0e2c47}}
-@keyframes fabGlow{0%,100%{box-shadow:0 12px 32px rgba(8,119,216,.45),0 0 0 0 rgba(13,168,199,.55)}50%{box-shadow:0 12px 36px rgba(8,119,216,.6),0 0 0 12px rgba(13,168,199,0)}}
+.chat-fab{position:fixed;right:18px;bottom:18px;z-index:120;height:64px;border-radius:999px;border:0;background:var(--grad);color:#fff;cursor:pointer;display:flex;align-items:center;gap:11px;padding:7px 18px 7px 7px;box-shadow:0 12px 32px rgba(8,119,216,.45);animation:fabGlow 1.6s ease-in-out infinite;text-align:left}
+.chat-fab:hover{filter:brightness(1.06)}
+.fab-icon{width:50px;height:50px;border-radius:50%;background:#fff;color:var(--blue);display:grid;place-items:center;flex:none;position:relative;box-shadow:inset 0 0 0 1px rgba(8,119,216,.12)}
+.fab-icon svg{display:block}
+.fab-icon .fab-dot{position:absolute;top:-1px;right:-1px;width:14px;height:14px;border-radius:50%;background:#22c55e;border:2.5px solid #fff}
+.fab-copy{display:flex;flex-direction:column;line-height:1.15;white-space:nowrap}
+.fab-copy strong{font-size:14.5px;font-weight:900;letter-spacing:-.2px}
+.fab-copy small{font-size:11.5px;font-weight:700;opacity:.92;display:flex;align-items:center;gap:6px;margin-top:3px}
+.fab-copy small i{width:7px;height:7px;border-radius:50%;background:#4ade80;display:inline-block;flex:none;box-shadow:0 0 0 3px rgba(74,222,128,.25)}
+.fab-badge{position:absolute;top:-6px;right:10px;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#ff4d4f;color:#fff;font-size:11px;font-weight:900;display:grid;place-items:center;border:2px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.2)}
+.chat-fab-label{display:none}
+@keyframes fabGlow{0%,100%{box-shadow:0 12px 32px rgba(8,119,216,.45),0 0 0 0 rgba(13,168,199,.55)}50%{box-shadow:0 12px 36px rgba(8,119,216,.6),0 0 0 14px rgba(13,168,199,0)}}
 .chat-panel{position:fixed;right:16px;bottom:92px;z-index:121;width:min(392px,calc(100vw - 24px));max-height:min(640px,calc(100dvh - 120px));display:none;flex-direction:column}
 .chat-panel.open{display:flex}
 .chat-panel .chat-box{height:auto;max-height:min(640px,calc(100dvh - 120px))}
 .chat-panel .chat-msgs{min-height:220px}
 .chat-close{margin-left:auto;border:1px solid var(--line2);background:var(--surface);color:var(--ink2);width:38px;height:38px;min-height:38px;border-radius:50%;cursor:pointer;font-size:18px;line-height:1;flex:none}
-@media(max-width:720px){.chat-fab{bottom:86px;right:14px}.chat-fab-label{display:none}.chat-panel{bottom:158px;right:12px}}
+@media(max-width:720px){.chat-fab{bottom:86px;right:12px;height:58px;padding:6px 14px 6px 6px;gap:9px}.fab-icon{width:44px;height:44px}.fab-copy strong{font-size:13.5px}.fab-copy small{font-size:11px}.chat-panel{bottom:158px;right:12px}}
+@media(max-width:380px){.fab-copy small{display:none}.fab-copy strong{font-size:13px}}
 
 /* ---------- Products ---------- */
 #san-pham{background:linear-gradient(180deg,transparent,var(--bg2) 18%,var(--bg2) 82%,transparent)}
@@ -226,6 +233,40 @@ section[id],.hero{scroll-margin-top:72px}
 .prod .note{font-size:12.5px;color:var(--muted);background:var(--surface2);border-radius:10px;padding:11px 13px;margin-bottom:16px}
 .prod .cta-row{display:flex;gap:10px;margin-top:auto;flex-wrap:wrap}
 .prod .cta-row .btn{flex:1;min-width:150px}
+
+/* ---------- Product detail section ---------- */
+#chi-tiet-san-pham{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.detail-list{display:grid;gap:22px}
+.detail-card{border:1px solid var(--line);border-radius:22px;background:var(--surface2);overflow:hidden;box-shadow:var(--shadow)}
+.detail-top{display:flex;gap:18px;align-items:flex-start;padding:24px 24px 18px;flex-wrap:wrap}
+.detail-num{width:52px;height:52px;border-radius:14px;background:var(--grad);color:#fff;display:grid;place-items:center;font-weight:900;font-size:20px;flex:none}
+.detail-title{flex:1;min-width:240px}
+.detail-title .kicker{font-size:11px;font-weight:900;letter-spacing:1.1px;text-transform:uppercase;color:var(--blue)}
+.detail-title h3{font-size:22px;text-transform:uppercase;letter-spacing:-.4px;margin:5px 0 7px}
+.detail-title p{font-size:14.5px;color:var(--ink2);margin:0;line-height:1.65}
+.detail-price{text-align:right;flex:none}
+.detail-price .old{font-size:12.5px;color:var(--muted2);text-decoration:line-through;font-weight:700;display:block}
+.detail-price .now{font-size:26px;font-weight:900;color:var(--blue);letter-spacing:-.8px;line-height:1.1}
+.detail-price .save2{font-size:11px;font-weight:800;color:var(--blue-d);background:var(--cyan-soft);padding:4px 9px;border-radius:999px;display:inline-block;margin-top:6px}
+.detail-cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;border-top:1px solid var(--line)}
+@media(max-width:900px){.detail-cols{grid-template-columns:1fr}}
+.detail-col{padding:18px 22px 20px}
+.detail-col + .detail-col{border-left:1px solid var(--line)}
+@media(max-width:900px){.detail-col + .detail-col{border-left:0;border-top:1px solid var(--line)}}
+.detail-col h4{font-size:12px;font-weight:900;letter-spacing:.9px;text-transform:uppercase;color:var(--navy);margin:0 0 11px;display:flex;align-items:center;gap:8px}
+@media (prefers-color-scheme: dark){.detail-col h4{color:var(--ink)}}
+.detail-col h4 span{width:26px;height:26px;border-radius:50%;background:var(--cyan-soft);display:grid;place-items:center;flex:none}
+.detail-col ul{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:13.5px;color:var(--ink2);line-height:1.55}
+.detail-col ul li{display:flex;gap:8px;align-items:flex-start}
+.detail-col ul li::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--cyan);flex:none;margin-top:8px}
+.detail-col p{font-size:13.5px;color:var(--ink2);margin:0;line-height:1.65}
+.detail-foot{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:16px 24px 22px;border-top:1px dashed var(--line2);background:var(--surface)}
+.detail-foot .who{flex:1;min-width:220px;font-size:13px;color:var(--muted);margin:0}
+.detail-foot .who strong{color:var(--ink2)}
+.compare-strip{margin-top:22px;border:1px solid var(--line2);border-radius:16px;padding:18px 20px;background:var(--cyan-soft);display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.compare-strip p{flex:1;min-width:240px;margin:0;font-size:14px;color:var(--ink2)}
+.compare-strip p strong{color:var(--navy)}
+@media (prefers-color-scheme: dark){.compare-strip p strong{color:var(--ink)}}
 
 /* ---------- Chat An ---------- */
 .chat-shell{display:grid;grid-template-columns:.8fr 1.2fr;gap:22px;align-items:start}
@@ -321,6 +362,7 @@ footer strong{color:var(--navy);font-size:19px}
     <nav class="topnav" aria-label="Điều hướng chính">
       <a href="#trai-nghiem">Trải nghiệm AI</a>
       <a href="#san-pham">Sản phẩm</a>
+      <a href="#chi-tiet-san-pham">Chi tiết 4 gói</a>
       <a href="#dang-ky" data-open-chat>Tư vấn viên An</a>
       <a class="cta" href="#dang-ky">Đăng ký tư vấn</a>
     </nav>
@@ -598,6 +640,190 @@ footer strong{color:var(--navy);font-size:19px}
     </div>
   </section>
 
+  <!-- CHI TIẾT 4 SẢN PHẨM -->
+  <section id="chi-tiet-san-pham">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>Mô tả chi tiết <span class="blue">4 sản phẩm Metal.AI</span></h2>
+        <p>Không chỉ là bảng giá — dưới đây là từng gói làm được việc gì, dành cho ai, bạn nhận được những gì cụ thể và dùng vào việc hằng ngày ra sao. Đọc kỹ phần này rồi chọn gói, hoặc nhắn cho An ở góc màn hình để được gợi ý đúng trường hợp của bạn.</p>
+      </div>
+
+      <div class="detail-list">
+
+        <!-- 01 -->
+        <article class="detail-card reveal">
+          <div class="detail-top">
+            <div class="detail-num">01</div>
+            <div class="detail-title">
+              <span class="kicker">Nền tảng · Bắt đầu từ con số 0</span>
+              <h3>Kỹ năng Marketing</h3>
+              <p>Gói nền tảng giúp bạn hiểu đúng Marketing trước khi dùng AI — vì AI chỉ mạnh khi người dùng biết mình cần gì. Bạn học cách dựng chân dung khách hàng, đọc thị trường, xây thương hiệu và biến những việc đó thành nội dung bán hàng được trên nhiều nền tảng, thay vì làm theo cảm tính hoặc chép ý tưởng của người khác.</p>
+            </div>
+            <div class="detail-price"><span class="old">Giá gốc 1.000.000đ</span><span class="now">599.000đ</span><span class="save2">Tiết kiệm 401.000đ</span></div>
+          </div>
+          <div class="detail-cols">
+            <div class="detail-col">
+              <h4><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0877d8" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></span> Dành cho ai</h4>
+              <ul>
+                <li>Chủ shop, người bán online đang tự làm hết mọi việc nhưng chưa có nền tảng Marketing bài bản.</li>
+                <li>Người mới bắt đầu kinh doanh, chưa biết bắt đầu từ sản phẩm, khách hàng hay nội dung.</li>
+                <li>Nhân viên Marketing / content muốn nâng cấp tư duy và biết cách dùng AI đúng việc.</li>
+              </ul>
+            </div>
+            <div class="detail-col">
+              <h4><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0877d8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span> Bạn nhận được gì</h4>
+              <ul>
+                <li><strong>Bộ quy chuẩn thương hiệu &amp; mô hình Canvas:</strong> chốt rõ bạn bán cho ai, khác đối thủ ở điểm nào, thông điệp chính là gì.</li>
+                <li><strong>Nghiên cứu thị trường, đối thủ &amp; khách hàng:</strong> có dữ kiện thật để quyết định, không đoán mò.</li>
+                <li><strong>Nội dung đa nền tảng &amp; xây thương hiệu:</strong> cùng một ý tưởng triển khai được cho Facebook, TikTok, website.</li>
+                <li><strong>Phân tích dữ liệu, tối ưu website &amp; SEO cơ bản:</strong> biết số nào cần nhìn và sửa ở đâu khi nội dung chưa ra đơn.</li>
+              </ul>
+            </div>
+            <div class="detail-col">
+              <h4><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0877d8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span> Dùng vào việc gì</h4>
+              <p>Sau gói này, bạn tự lên được kế hoạch Marketing cho shop của mình, tự viết và đánh giá được một bài quảng cáo, và quan trọng nhất: khi chuyển lên dùng trợ lý AI ở các gói cao hơn, bạn ra lệnh đúng ngay từ đầu nên kết quả dùng được luôn, không phải sửa đi sửa lại.</p>
+            </div>
+          </div>
+          <div class="detail-foot">
+            <p class="who"><strong>Chọn gói này nếu:</strong> bạn đang ở vạch xuất phát và muốn đi chắc — học một lần, dùng lâu dài cho mọi sản phẩm sau này.</p>
+            <button type="button" class="btn ghost" data-open-chat>Hỏi An về gói này</button>
+            <a class="btn" href="#dang-ky">Đăng ký — 599.000đ</a>
+          </div>
+        </article>
+
+        <!-- 02 -->
+        <article class="detail-card reveal">
+          <div class="detail-top">
+            <div class="detail-num">02</div>
+            <div class="detail-title">
+              <span class="kicker">Marketing · Được chọn nhiều nhất</span>
+              <h3>Trợ lý AI Marketing</h3>
+              <p>Đây là gói biến AI thành một đội Marketing làm việc mỗi ngày cho bạn. Thay vì mỗi sáng ngồi bí ý tưởng, tự viết bài, tự làm ảnh, tự nghĩ lịch đăng — bạn có các trợ lý chuyên trách cho từng khâu: chiến lược, nội dung, thiết kế, video và tìm kiếm. Bạn chỉ cần duyệt và đăng, phần sản xuất để AI lo theo đúng sản phẩm và giọng văn của shop bạn.</p>
+            </div>
+            <div class="detail-price"><span class="old">Giá gốc 5.000.000đ</span><span class="now">2.999.000đ</span><span class="save2">Tiết kiệm 2.001.000đ</span></div>
+          </div>
+          <div class="detail-cols">
+            <div class="detail-col">
+              <h4><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0877d8" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></span> Dành cho ai</h4>
+              <ul>
+                <li>Chủ shop bán đều nhưng tốn quá nhiều thời gian cho content, ảnh và video mỗi ngày.</li>
+                <li>Người chạy quảng cáo / bán trên Facebook, TikTok cần nội dung liên tục mà không thuê thêm người.</li>
+                <li>Doanh nghiệp nhỏ muốn có hoạt động Marketing đều đặn như có một phòng Marketing riêng.</li>
+              </ul>
+            </div>
+            <div class="detail-col">
+              <h4><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0877d8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span> Gồm những trợ lý nào</h4>
+              <ul>
+                <li><strong>Trợ lý chiến lược:</strong> phân tích thị trường, khách hàng và lập kế hoạch Marketing theo đợt bán.</li>
+                <li><strong>Trợ lý nội dung:</strong> lên ý tưởng, viết bài, viết kịch bản và xếp lịch đăng — chính là phần bạn vừa thử ở công cụ viết bài &amp; lịch 7 ngày phía trên.</li>
+                <li><strong>Trợ lý thiết kế:</strong> tạo hình ảnh, banner và ảnh quảng cáo từ ảnh sản phẩm của bạn.</li>
+                <li><strong>Trợ lý video:</strong> tạo video, giọng đọc và phụ đề tự động cho video bán hàng.</li>
+                <li><strong>Trợ lý tối ưu tìm kiếm:</strong> nghiên cứu từ khóa và viết bài cho website để khách tìm thấy bạn trên Google.</li>
+              </ul>
+            </div>
+            <div class="detail-col">
+              <h4><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0877d8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span> Khác gì bản demo</h4>
+              <p>Bản demo ở đầu trang viết theo mẫu chung cho mọi ngành. Bản trong gói này được nạp đúng sản phẩm, bảng giá, ưu đãi, chính sách và giọng văn riêng của shop bạn — nên bài viết, ảnh và lịch content ra là dùng ngay cho shop bạn, đều đặn mỗi tuần chứ không chỉ thử một lần.</p>
+            </div>
+          </div>
+          <div class="detail-foot">
+            <p class="who"><strong>Chọn gói này nếu:</strong> việc ngốn thời gian nhất của bạn hiện tại là sản xuất nội dung Marketing mỗi ngày.</p>
+            <button type="button" class="btn ghost" data-open-chat>Hỏi An về gói này</button>
+            <a class="btn" href="#dang-ky">Đăng ký — 2.999.000đ</a>
+          </div>
+        </article>
+
+        <!-- 03 -->
+        <article class="detail-card reveal">
+          <div class="detail-top">
+            <div class="detail-num">03</div>
+            <div class="detail-title">
+              <span class="kicker">Bán hàng · Đỡ inbox, không sót khách</span>
+              <h3>Trợ lý AI Bán hàng</h3>
+              <p>Gói tập trung vào khâu ra tiền trực tiếp: trả lời khách, tư vấn, phân loại khách tiềm năng và chăm sóc lại khách chưa mua. Rất nhiều shop mất đơn không phải vì sản phẩm kém, mà vì trả lời chậm, trả lời thiếu ý hoặc quên mất khách đã hỏi hôm qua. Hệ thống trợ lý này giúp bạn phản hồi nhanh, nhất quán và không bỏ sót một cuộc trò chuyện nào.</p>
+            </div>
+            <div class="detail-price"><span class="old">Giá gốc 5.000.000đ</span><span class="now">2.499.000đ</span><span class="save2">Tiết kiệm 2.501.000đ</span></div>
+          </div>
+          <div class="detail-cols">
+            <div class="detail-col">
+              <h4><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0877d8" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></span> Dành cho ai</h4>
+              <ul>
+                <li>Shop có lượng inbox / comment hỏi giá, hỏi size, hỏi ship mỗi ngày nhiều, trả lời không xuể.</li>
+                <li>Người bán một mình, vừa đóng hàng vừa rep khách nên hay trả lời chậm hoặc sót khách.</li>
+                <li>Đội bán hàng nhỏ cần theo dõi khách tiềm năng và tỉ lệ chốt đơn rõ ràng hơn.</li>
+              </ul>
+            </div>
+            <div class="detail-col">
+              <h4><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0877d8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span> Gồm những trợ lý nào</h4>
+              <ul>
+                <li><strong>Trợ lý tư vấn:</strong> trả lời câu hỏi, phân tích nhu cầu và đề xuất đúng sản phẩm — như phần trả lời inbox bạn vừa thử ở trên, nhưng nạp đúng giá và chính sách của shop bạn.</li>
+                <li><strong>Trợ lý khách hàng:</strong> thu thập, phân loại và đánh giá mức độ tiềm năng của từng khách để ưu tiên người sắp mua.</li>
+                <li><strong>Trợ lý chăm sóc:</strong> nhắc lịch, gửi tài liệu và chăm sóc lại khách chưa mua thay vì để họ quên hẳn.</li>
+                <li><strong>Trợ lý quản lý:</strong> theo dõi hiệu quả bán hàng, tỉ lệ chuyển đổi và dự báo doanh thu.</li>
+              </ul>
+            </div>
+            <div class="detail-col">
+              <h4><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0877d8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span> Kết quả hướng tới</h4>
+              <p>Khách hỏi là có câu trả lời nhanh và đúng ý, khách tiềm năng được phân loại để bạn tập trung chốt người có khả năng mua cao nhất, và khách chưa mua vẫn được chăm sóc lại đúng lúc — thay vì mất họ chỉ vì bạn bận hoặc quên.</p>
+            </div>
+          </div>
+          <div class="detail-foot">
+            <p class="who"><strong>Chọn gói này nếu:</strong> bạn đang có khách hỏi thật nhưng tỉ lệ chốt còn thấp vì trả lời và chăm sóc chưa kịp.</p>
+            <button type="button" class="btn ghost" data-open-chat>Hỏi An về gói này</button>
+            <a class="btn" href="#dang-ky">Đăng ký — 2.499.000đ</a>
+          </div>
+        </article>
+
+        <!-- 04 -->
+        <article class="detail-card reveal">
+          <div class="detail-top">
+            <div class="detail-num">04</div>
+            <div class="detail-title">
+              <span class="kicker">Trọn gói · Dựng cả hệ thống một lần</span>
+              <h3>Thiết lập Phòng ban Một người</h3>
+              <p>Gói cao nhất và trọn vẹn nhất: Metal.AI thiết lập toàn bộ hệ thống để một người vẫn vận hành được như một phòng ban — có kỹ năng, có trợ lý Marketing, có trợ lý Bán hàng, có tự động hóa và có cả trang đích / website mini để đón khách. Thay vì mua lẻ từng phần rồi tự ghép, bạn được dựng đồng bộ theo đúng cách vận hành thực tế của mình.</p>
+            </div>
+            <div class="detail-price"><span class="old">Giá gốc 10.000.000đ</span><span class="now">4.999.000đ</span><span class="save2">Tiết kiệm 5.001.000đ</span></div>
+          </div>
+          <div class="detail-cols">
+            <div class="detail-col">
+              <h4><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0877d8" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></span> Dành cho ai</h4>
+              <ul>
+                <li>Cá nhân / chủ shop muốn vận hành tinh gọn một mình mà vẫn đủ Marketing + bán hàng + tự động hóa.</li>
+                <li>Doanh nghiệp nhỏ không muốn tuyển thêm nhiều vị trí nhưng vẫn cần hệ thống chạy đều.</li>
+                <li>Người đã dùng AI rời rạc (hôm nay ChatGPT, mai công cụ khác) và muốn gom về một hệ thống thống nhất.</li>
+              </ul>
+            </div>
+            <div class="detail-col">
+              <h4><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0877d8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span> Thiết lập những gì</h4>
+              <ul>
+                <li><strong>Kỹ năng làm việc trên Claude &amp; ChatGPT:</strong> cách ra lệnh, cách kiểm tra và cách dùng AI an toàn, hiệu quả trong công việc thật.</li>
+                <li><strong>Hệ thống trợ lý Marketing &amp; Bán hàng:</strong> gồm cả hai hệ thống ở gói 02 và gói 03, thiết lập theo sản phẩm của bạn.</li>
+                <li><strong>Tự động hóa quy trình bằng n8n &amp; Make AI:</strong> nối các khâu lặp lại để giảm thao tác thủ công mỗi ngày.</li>
+                <li><strong>Trang đích &amp; website mini:</strong> có nơi đón khách, giới thiệu sản phẩm và nhận đăng ký tư vấn.</li>
+              </ul>
+            </div>
+            <div class="detail-col">
+              <h4><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0877d8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span> Vì sao nên chọn trọn gói</h4>
+              <p>Giá trị lớn nhất không nằm ở từng công cụ riêng lẻ, mà ở chỗ chúng được nối với nhau: nội dung Marketing dẫn khách về, trợ lý Bán hàng tiếp và chăm sóc, tự động hóa đỡ phần lặp lại, còn bạn tập trung vào quyết định và chốt đơn. Dựng một lần, vận hành lâu dài.</p>
+            </div>
+          </div>
+          <div class="detail-foot">
+            <p class="who"><strong>Chọn gói này nếu:</strong> bạn muốn làm dứt điểm một lần cho cả hệ thống, không muốn mua lẻ rồi tự mày mò ghép nối.</p>
+            <button type="button" class="btn ghost" data-open-chat>Hỏi An về gói này</button>
+            <a class="btn" href="#dang-ky">Đăng ký — 4.999.000đ</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="compare-strip reveal">
+        <p><strong>Vẫn phân vân giữa các gói?</strong> Cách chọn nhanh: mới bắt đầu → gói 01. Bí content mỗi ngày → gói 02. Nhiều inbox, sót khách → gói 03. Muốn dựng trọn bộ một lần → gói 04. Hoặc nhắn cho An, An hỏi 1–2 câu là gợi ý đúng gói cho bạn.</p>
+        <button type="button" class="btn" data-open-chat>Nhắn tin với Metal.AI — hỏi An ngay</button>
+        <a class="btn ghost" href="#dang-ky">Hoặc đăng ký tư vấn miễn phí</a>
+      </div>
+    </div>
+  </section>
+
   <!-- Tư vấn với An nay là nút nổi phát sáng ở góc màn hình (xem cuối trang) -->
 
 
@@ -656,7 +882,7 @@ footer strong{color:var(--navy);font-size:19px}
         <details><summary>Tôi đăng bài AI viết lên Facebook của mình bằng cách nào?</summary><p>Ngay trong công cụ viết bài ở đầu trang: nhập tên shop và sản phẩm của bạn, AI viết bài mang đúng tên shop. Viết xong, khung kết quả hướng dẫn từng bước — bấm “Chép bài viết”, rồi bấm “Mở Facebook”, dán vào ô đăng bài trên trang cá nhân hoặc fanpage của bạn và bấm Đăng. Toàn bộ chưa tới 1 phút và không cần đăng nhập gì thêm trong app.</p></details>
         <details><summary>Lịch content 7 ngày có nội dung đầy đủ không?</summary><p>Có. Mỗi ngày trong lịch đều có chủ đề, định dạng, giờ đăng gợi ý, hook, CTA và một bài viết hoàn chỉnh — bấm “Xem thêm” ngay dưới từng ngày để đọc toàn bộ nội dung và chép về đăng. Bấm “Chép kết quả” ở đầu khung kết quả để chép cả 7 bài một lần.</p></details>
         <details><summary>Demo thiết kế ảnh sản phẩm dùng được mấy lần?</summary><p>Mỗi khách được demo 1 lần: tải ảnh sản phẩm của bạn lên, app trả ra ảnh đã ghép khung thiết kế (tiêu đề, ưu đãi, giá, tên shop) kèm caption viết sẵn để tải về đăng luôn. Dùng xong, demo ảnh sẽ đóng lại và app dẫn bạn sang phần sản phẩm — bản đầy đủ trong gói Trợ lý AI Marketing thiết kế không giới hạn theo đúng phong cách shop bạn.</p></details>
-        <details><summary>Chat với An ở đâu?</summary><p>Bấm nút tròn phát sáng có chữ A ở góc dưới bên phải màn hình — cửa sổ chat với An sẽ mở ra ngay tại chỗ, không cần rời trang.</p></details>
+        <details><summary>Chat với An ở đâu?</summary><p>Bấm nút “Nhắn tin Metal.AI” phát sáng có icon bong bóng chat ở góc dưới bên phải màn hình — cửa sổ chat với An sẽ mở ra ngay tại chỗ, không cần rời trang.</p></details>
         <details><summary>App có đăng bài thẳng lên Facebook của tôi được không?</summary><p>Tính năng kết nối tài khoản Facebook để đăng 1 chạm đang được Metal.AI hoàn thiện — phần này cần Facebook cấp quyền đăng bài cho ứng dụng và một hệ thống máy chủ để giữ kết nối an toàn, nên chưa có trong bản hiện tại. Trong lúc chờ, cách chép — dán ở trên cho ra đúng bài viết đó trên chính Facebook của bạn, chỉ thêm một thao tác dán.</p></details>
         <details><summary>Bản trải nghiệm trên trang này khác gì bản trong gói sản phẩm?</summary><p>Bản trên trang chạy theo mẫu chung cho mọi ngành hàng. Bản trong gói được nạp đúng sản phẩm, bảng giá, chính sách ship và giọng văn riêng của shop bạn, nên câu trả lời nhất quán và dùng được ngay trong vận hành hằng ngày.</p></details>
         <details><summary>Tôi chưa có kinh nghiệm dùng AI thì bắt đầu từ đâu?</summary><p>Bắt đầu từ gói Kỹ năng Marketing (599.000đ) để nắm nền tảng, sau đó mở rộng sang trợ lý AI và hệ thống tự động hóa khi đã rõ nhu cầu.</p></details>
@@ -680,9 +906,14 @@ footer strong{color:var(--navy);font-size:19px}
   <a href="#dang-ky">Đăng ký</a>
 </nav>
 
-<span class="chat-fab-label" aria-hidden="true">Chat với An — tư vấn ngay</span>
-<button class="chat-fab" type="button" id="chatFab" aria-label="Mở chat tư vấn với An" aria-expanded="false" aria-controls="chatPanel">
-  <span class="fab-face">A</span><span class="fab-dot" aria-hidden="true"></span>
+<span class="chat-fab-label" aria-hidden="true">Nhắn tin với Metal.AI</span>
+<button class="chat-fab" type="button" id="chatFab" aria-label="Nhắn tin với Metal.AI — mở chat tư vấn với An" aria-expanded="false" aria-controls="chatPanel">
+  <span class="fab-icon" aria-hidden="true">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01" stroke-width="2.8"/></svg>
+    <span class="fab-dot" aria-hidden="true"></span>
+  </span>
+  <span class="fab-copy"><strong>Nhắn tin Metal.AI</strong><small><i aria-hidden="true"></i>An đang trực tuyến · trả lời ngay</small></span>
+  <span class="fab-badge" aria-hidden="true">1</span>
 </button>
 <div class="chat-panel" id="chatPanel" role="dialog" aria-label="Chat với An — tư vấn viên Metal.AI">
   <div class="chat-box">

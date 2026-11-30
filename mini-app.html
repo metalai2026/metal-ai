@@ -128,6 +128,21 @@ section[id],.hero{scroll-margin-top:72px}
 @media(max-width:640px){.web-callout{flex-wrap:wrap;gap:10px}.web-callout .wc-go{width:100%}}
 .tool-tab svg{flex:none;width:17px;height:17px}
 .tool-tab.active{color:var(--blue-d);border-bottom-color:var(--blue);background:var(--surface2)}
+/* Demo 1 lần duy nhất */
+.demo-once-note{display:flex;align-items:center;gap:8px;padding:11px 18px;font-size:13px;color:var(--muted);background:var(--surface2);border-bottom:1px solid var(--line)}
+.demo-once-note svg{flex:none;color:var(--blue-d)}
+.tab-used{background:#e3eaf2;color:#54687c;font-size:10px;font-weight:900;letter-spacing:.5px;line-height:1.2;padding:3px 8px;border-radius:999px;text-transform:uppercase;flex:none}
+@media (prefers-color-scheme: dark){.tab-used{background:#22344a;color:#9fb4c8}}
+@media(max-width:640px){.tab-used{font-size:9px;padding:2px 6px}}
+.demo-used-box{border:1px solid var(--line2);background:var(--cyan-soft);border-radius:14px;padding:16px}
+.demo-used-box p{font-size:13.5px;line-height:1.6;color:var(--ink2);margin:0 0 12px}
+.demo-used-actions{display:flex;gap:10px;flex-wrap:wrap}
+.demo-used-actions .btn{flex:1;min-width:130px}
+.tool-pane.demo-locked input,.tool-pane.demo-locked select,.tool-pane.demo-locked textarea{opacity:.55}
+.btn:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
+.btn[hidden]{display:none!important}
+.demo-used-box[hidden]{display:none!important}
+.pill:disabled,.chip:disabled{opacity:.5;cursor:not-allowed}
 .tool-body{display:grid;grid-template-columns:400px 1fr;min-height:480px}
 @media(max-width:900px){.tool-body{grid-template-columns:1fr}}
 .tool-form{padding:22px;border-right:1px solid var(--line);background:var(--surface2)}
@@ -777,6 +792,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[role="tab"]:focus-vi
       </button>
 
       <div class="playground reveal">
+        <div class="demo-once-note">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          <span>Mỗi công cụ được trải nghiệm miễn phí 1 lần duy nhất trên trình duyệt này.</span>
+        </div>
         <div class="tool-tabs" role="tablist" aria-label="Công cụ trải nghiệm">
           <button class="tool-tab active" type="button" data-tool="post" role="tab" aria-selected="true">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
@@ -846,6 +865,13 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[role="tab"]:focus-vi
                 </div>
               </div>
               <button class="btn block" type="button" id="btnPost">Tạo bài viết ngay</button>
+              <div class="demo-used-box" hidden>
+                <p>Bạn đã dùng hết lượt demo miễn phí của công cụ này (1 lần duy nhất). Để dùng tiếp không giới hạn, đăng ký gói Metal.AI hoặc nhắn An để được mở thêm lượt.</p>
+                <div class="demo-used-actions">
+                  <a class="btn small" href="#dang-ky">Đăng ký ngay</a>
+                  <button class="btn ghost small" type="button" data-open-chat>Nhắn An</button>
+                </div>
+              </div>
             </div>
 
             <!-- INBOX FORM -->
@@ -880,6 +906,13 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[role="tab"]:focus-vi
                 <input id="iShip" type="text" placeholder="VD: Freeship toàn quốc, giao 2–4 ngày" autocomplete="off">
               </div>
               <button class="btn block" type="button" id="btnInbox">Tạo câu trả lời</button>
+              <div class="demo-used-box" hidden>
+                <p>Bạn đã dùng hết lượt demo miễn phí của công cụ này (1 lần duy nhất). Để dùng tiếp không giới hạn, đăng ký gói Metal.AI hoặc nhắn An để được mở thêm lượt.</p>
+                <div class="demo-used-actions">
+                  <a class="btn small" href="#dang-ky">Đăng ký ngay</a>
+                  <button class="btn ghost small" type="button" data-open-chat>Nhắn An</button>
+                </div>
+              </div>
             </div>
 
             <!-- CALENDAR FORM -->
@@ -913,6 +946,13 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[role="tab"]:focus-vi
                 </div>
               </div>
               <button class="btn block" type="button" id="btnCal">Lên lịch 7 ngày chi tiết</button>
+              <div class="demo-used-box" hidden>
+                <p>Bạn đã dùng hết lượt demo miễn phí của công cụ này (1 lần duy nhất). Để dùng tiếp không giới hạn, đăng ký gói Metal.AI hoặc nhắn An để được mở thêm lượt.</p>
+                <div class="demo-used-actions">
+                  <a class="btn small" href="#dang-ky">Đăng ký ngay</a>
+                  <button class="btn ghost small" type="button" data-open-chat>Nhắn An</button>
+                </div>
+              </div>
               <p class="hint" style="margin-top:10px;margin-bottom:0">Mỗi ngày đều có sẵn: chủ đề, định dạng, giờ đăng gợi ý, hook, CTA và <strong>nội dung bài viết hoàn chỉnh</strong> — bấm “Xem thêm” ở từng ngày trong khung kết quả để đọc và chép về đăng.</p>
             </div>
 
@@ -959,14 +999,16 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[role="tab"]:focus-vi
                   </div>
                 </div>
                 <button class="btn block" type="button" id="btnImage">Thiết kế poster + viết caption ngay</button>
+                <div class="demo-used-box" hidden>
+                  <p>Bạn đã dùng hết lượt demo miễn phí của công cụ này (1 lần duy nhất). Để dùng tiếp không giới hạn, đăng ký gói Metal.AI hoặc nhắn An để được mở thêm lượt.</p>
+                  <div class="demo-used-actions">
+                    <a class="btn small" href="#dang-ky">Đăng ký ngay</a>
+                    <button class="btn ghost small" type="button" data-open-chat>Nhắn An</button>
+                  </div>
+                </div>
                 <p class="hint" style="margin-top:10px;margin-bottom:0">Lưu ý: đây là bản demo nên mỗi khách chỉ thiết kế được 1 ảnh. Muốn thiết kế không giới hạn theo đúng bộ nhận diện của shop, xem các gói ở phần sản phẩm bên dưới.</p>
               </div>
-              <div class="locked-box" id="imgLocked">
-                <h4>Demo thiết kế ảnh đã dùng xong</h4>
-                <p>Bạn đã dùng lượt demo thiết kế ảnh miễn phí của mình. Bản đầy đủ trong gói Trợ lý AI Marketing thiết kế không giới hạn, đúng màu & phong cách riêng của shop bạn.</p>
-                <a class="btn block" href="#san-pham" style="margin-bottom:10px">Xem sản phẩm & giá →</a>
-                <a class="btn ghost block" href="#dang-ky">Đăng ký tư vấn miễn phí</a>
-              </div>
+
             </div>
 
             <!-- WEBSITE DEMO FORM -->
@@ -1032,6 +1074,13 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[role="tab"]:focus-vi
                 </div>
               </div>
               <button class="btn block" type="button" id="btnWebsite">Dựng website demo ngay</button>
+              <div class="demo-used-box" hidden>
+                <p>Bạn đã dùng hết lượt demo miễn phí của công cụ này (1 lần duy nhất). Để dùng tiếp không giới hạn, đăng ký gói Metal.AI hoặc nhắn An để được mở thêm lượt.</p>
+                <div class="demo-used-actions">
+                  <a class="btn small" href="#dang-ky">Đăng ký ngay</a>
+                  <button class="btn ghost small" type="button" data-open-chat>Nhắn An</button>
+                </div>
+              </div>
               <p class="hint" style="margin-top:10px;margin-bottom:0">Lưu ý: website demo chỉ hiển thị để xem trước ngay trên trang này — không có nút tải xuống và không chép được nội dung, để bạn hình dung trước website của shop mình sẽ trông thế nào. Website thật (tên miền riêng, đăng sản phẩm thật, nhận đăng ký & đơn hàng) nằm trong gói <strong>Thiết lập Phòng ban Một người</strong> ở phần sản phẩm bên dưới.</p>
             </div>
           </div>
@@ -1578,6 +1627,41 @@ var outBox=document.getElementById('outBox'), outTitle=document.getElementById('
     publishPanel=document.getElementById('publishPanel');
 var TOOL_TITLES={post:'Bài quảng cáo AI vừa viết', inbox:'Câu trả lời inbox AI gợi ý', calendar:'Lịch content 7 ngày chi tiết của bạn', image:'Ảnh đã thiết kế + caption đi kèm', website:'Website demo của bạn — bản xem trước'};
 
+/* ============ DEMO 1 LẦN DUY NHẤT — khóa bền theo trình duyệt ============ */
+var DEMO_KEY='metalai_demo_used_v1';
+var DEMO_BTN={post:'btnPost', inbox:'btnInbox', calendar:'btnCal', image:'btnImage', website:'btnWebsite'};
+var demoUsed={};
+try{ var _ds=localStorage.getItem(DEMO_KEY); if(_ds) demoUsed=JSON.parse(_ds)||{}; }catch(e){ demoUsed={}; }
+function isDemoUsed(tool){ return !!demoUsed[tool]; }
+function saveDemoUsed(){ try{ localStorage.setItem(DEMO_KEY, JSON.stringify(demoUsed)); }catch(e){} }
+function markDemoUsed(tool){
+  if(demoUsed[tool]) return;
+  demoUsed[tool]=true; saveDemoUsed();
+  if(tool==='image') imgDemoUsed=true;
+  applyDemoLock(tool);
+}
+function applyDemoLock(tool){
+  var pane=document.querySelector('.tool-pane[data-pane="'+tool+'"]');
+  if(pane){
+    pane.classList.add('demo-locked');
+    pane.querySelectorAll('input, select, textarea, button').forEach(function(el){
+      if(el.closest && el.closest('.demo-used-box')) return;
+      el.disabled=true;
+    });
+    var btn=document.getElementById(DEMO_BTN[tool]);
+    if(btn) btn.hidden=true;
+    var box=pane.querySelector('.demo-used-box');
+    if(box) box.hidden=false;
+  }
+  var tab=document.querySelector('.tool-tab[data-tool="'+tool+'"]');
+  if(tab && !tab.querySelector('.tab-used')){
+    var b=document.createElement('span'); b.className='tab-used'; b.textContent='Đã dùng'; tab.appendChild(b);
+  }
+  if(currentTool===tool) btnVariant.hidden=true;
+}
+Object.keys(DEMO_BTN).forEach(function(tool){ if(isDemoUsed(tool)) applyDemoLock(tool); });
+function demoUsedToast(){ toast('Bạn đã dùng hết lượt demo miễn phí của công cụ này — đăng ký gói Metal.AI hoặc nhắn An để dùng tiếp nhé'); }
+
 function switchTool(name){
   currentTool=name; lastVariant=0;
   document.querySelectorAll('.tool-tab').forEach(function(t){
@@ -1674,6 +1758,7 @@ document.getElementById('btnOpenFb').addEventListener('click',function(){
   document.getElementById('pubStep2').classList.add('done');
 });
 btnVariant.addEventListener('click',function(){
+  if(isDemoUsed(currentTool)){ btnVariant.hidden=true; demoUsedToast(); return; }
   lastVariant++;
   if(currentTool==='post') runPost();
   else if(currentTool==='inbox') runInbox();
@@ -1733,6 +1818,7 @@ var HASHTAGS={
   'Khác':'#muasamonline #shoptot #dealhot'
 };
 function runPost(){
+  if(isDemoUsed('post')){ demoUsedToast(); return; }
   var shop=document.getElementById('pShop').value.trim();
   if(!shop){ toast('Bạn nhập tên shop / fanpage của mình trước nhé — bài viết sẽ mang tên shop bạn'); document.getElementById('pShop').focus(); return; }
   var name=document.getElementById('pName').value.trim();
@@ -1775,6 +1861,7 @@ function runPost(){
     lines.push('');
     lines.push(HASHTAGS[ind]||HASHTAGS['Khác']);
     showOut(lines.join('\n'), {id:'marketing', name:'Trợ lý AI Marketing', price:2999000, part:'Trợ lý Nội dung'});
+    markDemoUsed('post');
   });
 }
 document.getElementById('btnPost').addEventListener('click',runPost);
@@ -1789,6 +1876,7 @@ document.querySelectorAll('#inboxSamples .chip').forEach(function(c){
   });
 });
 function runInbox(){
+  if(isDemoUsed('inbox')){ demoUsedToast(); return; }
   var q=document.getElementById('iQuestion').value.trim();
   if(!q){ toast('Bạn chọn một câu mẫu hoặc gõ câu hỏi của khách trước nhé'); document.getElementById('iQuestion').focus(); return; }
   var prod=document.getElementById('iProduct').value.trim()||document.getElementById('pName').value.trim()||'sản phẩm này';
@@ -1946,6 +2034,7 @@ function runInbox(){
     }
     var out='— Câu trả lời gợi ý (bản tư vấn đầy đủ) —\n'+reply+'\n\n— Bản ngắn gọn (khi khách đang vội) —\n'+alt+'\n\n'+tip;
     showOut(out, {id:'sales', name:'Trợ lý AI Bán hàng', price:2499000, part:'Trợ lý Tư vấn'});
+    markDemoUsed('inbox');
   });
 }
 document.getElementById('btnInbox').addEventListener('click',runInbox);
@@ -2011,6 +2100,7 @@ var CAL_FULL={
   ]
 };
 function runCal(){
+  if(isDemoUsed('calendar')){ demoUsedToast(); return; }
   var prod=document.getElementById('cProduct').value.trim();
   if(!prod){ toast('Bạn nhập sản phẩm / dịch vụ chính trước nhé'); document.getElementById('cProduct').focus(); return; }
   var ind=document.getElementById('cIndustry').value;
@@ -2052,12 +2142,13 @@ function runCal(){
     linkedPack.className='linked-pack show';
     linkedPack.innerHTML='Lịch chi tiết này do <b>Trợ lý Nội dung</b> trong gói <b>Trợ lý AI Marketing (2.999.000đ)</b> đảm nhiệm mỗi tuần — bản đầy đủ lên lịch tự động theo đúng sản phẩm, giá và giọng văn riêng của shop bạn, bạn chỉ cần duyệt.<br><button type="button" class="btn small" id="calReg">Đăng ký gói này →</button>';
     document.getElementById('calReg').addEventListener('click',function(){ preselectProduct('marketing'); document.getElementById('dang-ky').scrollIntoView({behavior:reduce?'auto':'smooth'}); });
+    markDemoUsed('calendar');
   });
 }
 document.getElementById('btnCal').addEventListener('click',runCal);
 
 /* ================= TOOL 4: IMAGE DESIGN (DEMO 1 LẦN) ================= */
-var imgDemoUsed=false, imgBitmap=null, imgFileName='';
+var imgDemoUsed=isDemoUsed('image'), imgBitmap=null, imgFileName='';
 var imgFileEl=document.getElementById('imgFile');
 imgFileEl.addEventListener('change',function(){
   var f=imgFileEl.files && imgFileEl.files[0];
@@ -2303,10 +2394,7 @@ function drawDesigned(cb){
 
 function lockImageDemo(){
   imgDemoUsed=true;
-  document.getElementById('imgFormWrap').style.display='none';
-  document.getElementById('imgLocked').className='locked-box show';
-  var tab=document.getElementById('tabImage');
-  if(tab) tab.innerHTML=tab.innerHTML.replace('Thiết kế ảnh sản phẩm','Thiết kế ảnh sản phẩm ✓');
+  markDemoUsed('image');
 }
 function runImage(){
   if(imgDemoUsed){ toast('Demo thiết kế ảnh đã dùng xong — xem gói đầy đủ ở phần sản phẩm nhé'); document.getElementById('san-pham').scrollIntoView({behavior:reduce?'auto':'smooth'}); return; }
@@ -2413,6 +2501,7 @@ function webPal(ind){
   return WEB_IND_PAL[ind]||WEB_PALS.blue;
 }
 function runWebsite(){
+  if(isDemoUsed('website')){ demoUsedToast(); return; }
   var shop=document.getElementById('wShop').value.trim();
   if(!shop){ toast('Bạn nhập tên shop / thương hiệu trước nhé — website demo sẽ mang tên shop bạn'); document.getElementById('wShop').focus(); return; }
   var name=document.getElementById('wName').value.trim();
@@ -2488,6 +2577,7 @@ function runWebsite(){
     var b=linkedPack.querySelector('[data-goto-reg]');
     b.addEventListener('click',function(){ preselectProduct('setup'); document.getElementById('dang-ky').scrollIntoView({behavior:reduce?'auto':'smooth'}); });
     toast('Dựng xong website demo — cuộn trong khung kết quả để xem hết 6 section nhé');
+    markDemoUsed('website');
   });
 }
 document.getElementById('btnWebsite').addEventListener('click',runWebsite);

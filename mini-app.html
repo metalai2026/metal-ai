@@ -1556,11 +1556,17 @@ regForm.addEventListener('submit',function(e){
     .finally(function(){ btn.disabled=false; btn.textContent='Gửi thông tin đăng ký'; });
 });
 
-/* ================= CHAT AN ================= */
+/* ================= CHAT AN =================
+   Cách An tư vấn (theo yêu cầu mới):
+   1) Nghe & trả lời đúng điều khách vừa nhắn — phản chiếu lại nhu cầu/việc khách muốn làm.
+   2) Hiểu khách đang cần gì & muốn làm gì TRƯỚC (ngành/shop, việc đang tốn thời gian, mục tiêu).
+   3) Chỉ cách dùng thử demo ngay trên trang cho đúng nhu cầu đó.
+   4) Sau đó mới gợi ý sản phẩm + giá phù hợp với nhu cầu đã nghe được.
+   5) Xin thông tin liên hệ là bước CUỐI và không bắt buộc — khách từ chối là tôn trọng, không hỏi lại. */
 var chatMsgs=document.getElementById('chatMsgs'), chatChips=document.getElementById('chatChips'),
     chatForm=document.getElementById('chatForm'), chatText=document.getElementById('chatText');
-var cState='idle'; /* idle | ask_pain | lead_name | lead_phone | lead_need | done */
-var ctx={topic:''};
+var cState='idle'; /* idle | lead_name | lead_phone | lead_product | done */
+var ctx={biz:'', need:'', productId:'', leadDeclined:false, consulted:false};
 var lead={name:'',phone:'',product:'',need:''};
 
 function addMsg(html, who){
@@ -1582,37 +1588,168 @@ function setChips(list){
     chatChips.appendChild(b);
   });
 }
+
+/* ---------- Hiểu nhu cầu của khách ---------- */
+var NEED_INFO={
+  content:{label:'viết bài quảng cáo / content mỗi ngày', productId:'marketing', demo:'post', demoName:'Viết bài quảng cáo',
+    solve:'Việc này Metal.AI đỡ được gần như toàn bộ khâu sản xuất: anh/chị chỉ cần đưa tên sản phẩm và ưu đãi, AI viết bài hoàn chỉnh đúng giọng shop — câu mở đầu, lợi ích, ưu đãi, lời kêu gọi chốt đơn đều có sẵn. Việc của anh/chị chỉ còn là duyệt và đăng.',
+    steps:'nhập <b>tên shop</b> (bắt buộc, bài sẽ mang tên shop mình) → nhập <b>tên sản phẩm + ưu đãi</b> → chọn giọng văn → bấm <b>Tạo bài viết ngay</b>. Viết xong có sẵn 2 nút chép bài và mở Facebook để đăng luôn',
+    why:'gói này có Trợ lý Nội dung viết theo đúng sản phẩm, giá và giọng văn riêng của shop anh/chị, đều đặn mỗi ngày chứ không phải mẫu chung như bản demo'},
+  inbox:{label:'trả lời inbox & chăm sóc khách', productId:'sales', demo:'inbox', demoName:'Trả lời inbox khách',
+    solve:'Khách hỏi giá, chê đắt, hỏi ship, hỏi size… — đây là những câu lặp lại mỗi ngày và trả lời chậm là mất đơn. AI soạn sẵn câu trả lời khéo cho từng tình huống, luôn kết thúc bằng một câu hỏi nhỏ để giữ khách ở lại trò chuyện thay vì “seen” rồi đi mất.',
+    steps:'bấm thử một <b>câu khách hay hỏi</b> có sẵn, hoặc <b>dán câu hỏi thật</b> shop mình vừa nhận → điền tên sản phẩm, giá, chính sách ship nếu có → bấm <b>Tạo câu trả lời</b>, AI trả ra 2 bản: bản tư vấn đầy đủ và bản ngắn gọn',
+    why:'bản đầy đủ được nạp đúng bảng giá, chính sách ship/đổi trả của shop anh/chị nên trả lời nhất quán cả nghìn khách như một, lại có thêm trợ lý phân loại khách tiềm năng và chăm sóc lại khách chưa mua'},
+  calendar:{label:'lên lịch content đều đặn, hết cảnh mỗi sáng bí “hôm nay đăng gì”', productId:'marketing', demo:'calendar', demoName:'Lịch content 7 ngày',
+    solve:'Thay vì mỗi sáng ngồi nghĩ chủ đề, AI xếp sẵn cả tuần theo đúng mục tiêu của shop (bán hàng / tăng tương tác / ra mắt sản phẩm) — mỗi ngày có chủ đề, định dạng, giờ đăng gợi ý và cả bài viết hoàn chỉnh để đăng luôn.',
+    steps:'nhập <b>sản phẩm/dịch vụ chính</b> → chọn <b>mục tiêu tuần này</b> → bấm <b>Lên lịch 7 ngày chi tiết</b> → bấm <b>“Xem thêm”</b> ở từng ngày để đọc bài viết hoàn chỉnh, chép từng bài hoặc chép cả tuần một lần',
+    why:'trong gói, lịch content được lên theo đúng đợt bán, ngày lễ và sản phẩm thật của shop anh/chị, tuần nào cũng có sẵn thay vì lên thử một tuần như demo'},
+  image:{label:'thiết kế ảnh sản phẩm để đăng bán', productId:'marketing', demo:'image', demoName:'Thiết kế ảnh sản phẩm',
+    solve:'Khách chỉ cần có ảnh sản phẩm chụp thật — AI ghép khung thiết kế, tiêu đề, ưu đãi, giá và tên shop lên ảnh, đồng thời viết sẵn caption đi kèm. Ra một ảnh vuông 1080×1080 tải về đăng được ngay.',
+    steps:'chuẩn bị sẵn <b>1 ảnh sản phẩm rõ nét</b> → bấm chọn ảnh tải lên → điền <b>tên shop, tên sản phẩm, ưu đãi, giá</b> → bấm <b>Thiết kế ảnh + viết caption ngay</b> → tải ảnh về và chép caption để đăng. Lưu ý nhỏ: demo thiết kế ảnh chỉ dùng được <b>1 lần</b> nên anh/chị chọn ảnh ưng ý nhất nhé',
+    why:'bản đầy đủ thiết kế không giới hạn, theo đúng màu sắc và phong cách riêng của shop anh/chị'},
+  video:{label:'làm video bán hàng (TikTok / Reels)', productId:'marketing', demo:'post', demoName:'Viết bài quảng cáo',
+    solve:'Video bán hàng bắt đầu từ kịch bản và câu mở đầu (hook) giữ người xem ở lại. Trong lúc chờ dùng thử phần dựng video, anh/chị có thể dùng ngay công cụ Viết bài quảng cáo để AI soạn hook và nội dung — đó chính là phần khó nhất của một video bán hàng.',
+    steps:'nhập <b>tên shop + tên sản phẩm</b> → chọn giọng <b>Bán hàng mạnh</b> → bấm <b>Tạo bài viết ngay</b>, phần câu mở đầu và 3 hook thay thế ở cuối bài dùng làm kịch bản mở đầu video rất hợp',
+    why:'gói này có Trợ lý Video riêng: tạo video, giọng đọc và phụ đề tự động cho video bán hàng của shop anh/chị'},
+  learn:{label:'bắt đầu dùng AI & Marketing từ con số 0', productId:'skills', demo:'post', demoName:'Viết bài quảng cáo',
+    solve:'Mới bắt đầu thì đừng vội mua công cụ đắt — đi từ nền tảng là chắc nhất: hiểu khách hàng của mình là ai, sản phẩm khác đối thủ ở đâu, rồi mới dùng AI. Khi đã rõ mình cần gì, anh/chị ra lệnh cho AI là ra kết quả dùng được ngay. Trong lúc đó, anh/chị cứ thử các công cụ demo ở đầu trang để hình dung AI làm được những việc gì.',
+    steps:'nhập <b>tên shop + một sản phẩm bất kỳ</b> của mình → bấm <b>Tạo bài viết ngay</b> để xem AI viết một bài hoàn chỉnh trong vài giây — đó là cảm giác “có trợ lý” mà gói nền tảng sẽ dạy anh/chị khai thác mỗi ngày',
+    why:'đây là gói nền tảng rẻ nhất để đi chắc từ đầu: học một lần, dùng lâu dài cho mọi sản phẩm sau này, sau này nâng cấp lên trợ lý AI cũng nhanh hơn hẳn'},
+  system:{label:'dựng trọn hệ thống AI cho cả shop (Marketing + bán hàng + tự động hóa)', productId:'setup', demo:'calendar', demoName:'Lịch content 7 ngày',
+    solve:'Nếu anh/chị đang dùng AI rời rạc — hôm nay công cụ này, mai công cụ khác — thì vấn đề không nằm ở từng công cụ mà ở chỗ chúng chưa nối với nhau. Gói trọn gói dựng đồng bộ một lần: nội dung Marketing dẫn khách về, trợ lý Bán hàng tiếp và chăm sóc, tự động hóa đỡ phần việc lặp lại, còn anh/chị tập trung chốt đơn.',
+    steps:'nhập <b>sản phẩm chính</b> của shop → chọn mục tiêu <b>Bán hàng</b> → bấm <b>Lên lịch 7 ngày chi tiết</b> để xem cách một hệ thống content vận hành đều đặn cả tuần — đó mới chỉ là 1 trong các hệ thống được thiết lập trong gói',
+    why:'đây là gói duy nhất gồm cả hai hệ thống trợ lý Marketing + Bán hàng, tự động hóa n8n/Make và cả trang đích/website mini, thiết lập theo đúng cách vận hành của anh/chị'}
+};
+var NEED_FORM={
+  content:'Ứng dụng AI vào Marketing', calendar:'Ứng dụng AI vào Marketing', image:'Ứng dụng AI vào Marketing', video:'Ứng dụng AI vào Marketing',
+  inbox:'Tự động hóa hoạt động bán hàng', system:'Thiết lập phòng ban một người', learn:'Tìm hiểu thêm về các sản phẩm'
+};
+function detectNeeds(t){
+  var res=[];
+  if(/inbox|tra loi khach|tin nhan khach|khach hoi|cham soc khach|chot don|sot khach|rep khach|tu van khach/.test(t)) res.push('inbox');
+  if(/lich (content|dang)|ke hoach (content|dang)|bi y tuong|hom nay dang gi|dang bai deu|7 ngay/.test(t)) res.push('calendar');
+  if(/thiet ke anh|lam anh|anh san pham|banner|hinh anh|anh dep/.test(t)) res.push('image');
+  if(/video|tiktok|reels|quay dung/.test(t)) res.push('video');
+  if(/viet bai|bai quang cao|content|noi dung|viet cap|caption|bai dang/.test(t)) res.push('content');
+  if(/moi bat dau|chua biet|khong biet dung ai|khong ranh|hoc marketing|hoc ai|nen tang|bat dau tu dau/.test(t)) res.push('learn');
+  if(/tu dong hoa|he thong|phong ban|tron goi|n8n|make ai|tich hop|van hanh mot minh/.test(t)) res.push('system');
+  return res;
+}
+function detectBiz(raw, t){
+  var m=(' '+raw+' ').match(/(?:bán|kinh doanh|mở shop|mở cửa hàng|shop em|shop mình)\s+([^.,!?;]{3,42})/i);
+  if(m){ var b=m[1].replace(/\s+(ạ|nhé|nha|thì|là|và|voi).*$/i,'').trim(); if(b.length>=3) return b; }
+  var MAP=[
+    [/chan ga|goi dem|ban dem/,'chăn ga gối đệm'],[/thoi trang|quan ao|vay dam|giay dep|tui xach|ban ao|ban vay/,'thời trang'],
+    [/my pham|spa|lam dep|nail|phun xam|cham soc da/,'mỹ phẩm / làm đẹp'],[/do an|thuc pham|cafe|ca phe|tra sua|nha hang|quan an|do uong/,'đồ ăn / đồ uống'],
+    [/khoa hoc|dao tao|tieng anh|gia su|day hoc/,'dịch vụ / khóa học'],[/noi that|gia dung|dien may|do dung/,'đồ gia dụng / nội thất'],
+    [/me va be|do so sinh|bim sua/,'mẹ và bé'],[/thu cung|pet/,'thú cưng'],[/hoa |cay canh|qua tang/,'quà tặng / hoa']
+  ];
+  for(var i=0;i<MAP.length;i++) if(MAP[i][0].test(t)) return MAP[i][1];
+  return '';
+}
+function detectProduct(text){
+  var t=norm(text);
+  if(/ky nang|hoc marketing|nen tang|599/.test(t)) return byId('skills');
+  if(/marketing|2\.999|2999/.test(t)) return byId('marketing');
+  if(/ban hang|sales|2\.499|2499/.test(t)) return byId('sales');
+  if(/phong ban|tron goi|thiet lap|4\.999|4999/.test(t)) return byId('setup');
+  return null;
+}
+
+/* ---------- Các đoạn tư vấn ---------- */
 var START_CHIPS=[
-  {label:'Tôi mới bắt đầu, chưa biết dùng AI', act:'topic', val:'newbie'},
-  {label:'Tôi cần AI viết content mỗi ngày', act:'topic', val:'content'},
-  {label:'Khách inbox nhiều, trả lời không xuể', act:'topic', val:'inbox'},
-  {label:'Xem bảng giá 4 sản phẩm', act:'prices'},
-  {label:'Đăng ký tư vấn miễn phí', act:'lead'}
+  {label:'Tôi muốn AI viết bài quảng cáo mỗi ngày', act:'need', val:'content'},
+  {label:'Khách inbox nhiều, tôi trả lời không xuể', act:'need', val:'inbox'},
+  {label:'Tôi bí lịch content, không biết đăng gì', act:'need', val:'calendar'},
+  {label:'Tôi muốn thiết kế ảnh sản phẩm', act:'need', val:'image'},
+  {label:'Tôi mới bắt đầu, chưa biết dùng AI', act:'need', val:'learn'},
+  {label:'Hướng dẫn tôi dùng thử demo', act:'demoguide'},
+  {label:'Xem bảng giá 4 sản phẩm', act:'prices'}
 ];
-function recommendFor(topic){
-  if(topic==='content') return byId('marketing');
-  if(topic==='inbox') return byId('sales');
-  if(topic==='system') return byId('setup');
-  return byId('skills');
+function leadChips(){
+  if(ctx.leadDeclined) return [];
+  return [{label:'Để lại SĐT — chuyên viên tư vấn 1-1 miễn phí', act:'lead'},{label:'Chưa cần, An tư vấn tiếp ở đây', act:'nolead'}];
+}
+function askNeed(intro){
+  botSay((intro?intro+'<br><br>':'')+'Anh/chị cứ nhắn tự do cho An: <b>mình đang bán gì, và đang muốn AI đỡ việc gì nhất</b> — viết bài, trả lời inbox, làm ảnh, lên lịch đăng… An nghe xong sẽ tư vấn đúng việc đó và chỉ cách dùng thử demo ngay, chưa cần để lại thông tin gì đâu ạ.');
+  setChips(START_CHIPS);
+}
+function consult(needKey, alsoKeys){
+  var info=NEED_INFO[needKey]; if(!info) return;
+  ctx.need=needKey; ctx.productId=info.productId; ctx.consulted=true;
+  var p=byId(info.productId);
+  var h='Dạ, An nghe rõ rồi ạ'+(ctx.biz?(' — shop mình làm về <b>'+esc(ctx.biz)+'</b>'):'')+': việc anh/chị đang cần là <b>'+esc(info.label)+'</b>.';
+  if(alsoKeys && alsoKeys.length){
+    h+='<br>An cũng nghe thấy anh/chị quan tâm thêm phần <b>'+esc(NEED_INFO[alsoKeys[0]].label)+'</b> nữa — mình xử lý phần này trước, phần kia An tư vấn tiếp ngay sau ạ.';
+  }
+  h+='<br><br>'+info.solve;
+  h+='<br><br><b>Dùng thử ngay để thấy tận mắt:</b> mở công cụ <b>'+esc(info.demoName)+'</b> ở mục Trải nghiệm đầu trang — '+info.steps+'.';
+  h+='<br><button type="button" class="mini-btn" data-demo="'+info.demo+'">Mở demo '+esc(info.demoName)+' →</button>';
+  h+='<br><br>Còn khi muốn AI làm việc này <b>đều mỗi ngày</b> cho shop mình, gói đúng nhất là <b>'+esc(p.name)+' — '+money(p.price)+'</b> (giá gốc '+money(p.old)+'): '+info.why+'.';
+  botSay(h);
+  var chips=[{label:'Xem chi tiết gói '+p.name, act:'prodinfo', val:p.id},{label:'Tôi cần việc khác', act:'askneed'}].concat(leadChips());
+  setChips(chips);
+}
+function demoGuide(){
+  ctx.demoGuideShown=true;
+  botSay('Dạ, trên trang này có <b>4 công cụ demo</b> để anh/chị thử AI làm việc thật trên sản phẩm của mình, không cần đăng ký gì cả ạ:<br><br>'+
+  '<b>1. Viết bài quảng cáo</b> — nhập tên shop + sản phẩm + ưu đãi, AI viết 1 bài Facebook hoàn chỉnh, chép sang Facebook của anh/chị đăng luôn.<br>'+
+  '<b>2. Trả lời inbox khách</b> — chọn câu khách hay hỏi hoặc dán câu hỏi thật, AI soạn sẵn câu trả lời khéo (2 bản: đầy đủ & ngắn gọn).<br>'+
+  '<b>3. Lịch content 7 ngày</b> — nhập sản phẩm chính, chọn mục tiêu tuần, AI xếp lịch cả tuần kèm bài viết hoàn chỉnh từng ngày (bấm “Xem thêm”).<br>'+
+  '<b>4. Thiết kế ảnh sản phẩm</b> — tải ảnh sản phẩm của anh/chị lên, AI ghép khung thiết kế + viết caption. Riêng demo này chỉ dùng được <b>1 lần</b>.<br><br>'+
+  'Anh/chị muốn thử công cụ nào trước? Bấm vào là An đưa tới đúng công cụ và hướng dẫn từng bước ở đó ạ.');
+  setChips([
+    {label:'Thử viết bài quảng cáo', act:'demo', val:'post'},
+    {label:'Thử trả lời inbox', act:'demo', val:'inbox'},
+    {label:'Thử lịch content 7 ngày', act:'demo', val:'calendar'},
+    {label:'Thử thiết kế ảnh sản phẩm', act:'demo', val:'image'},
+    {label:'An gợi ý giúp tôi nên thử gì', act:'askneed'}
+  ]);
+}
+function openDemo(tool){
+  var names={post:'Viết bài quảng cáo', inbox:'Trả lời inbox khách', calendar:'Lịch content 7 ngày', image:'Thiết kế ảnh sản phẩm'};
+  var tips={
+    post:'Điền tên shop (bắt buộc) và tên sản phẩm của anh/chị, thêm ưu đãi nếu có, rồi bấm “Tạo bài viết ngay”. Xong bấm “Chép bài viết” và “Mở Facebook” để đăng luôn ạ.',
+    inbox:'Bấm thử một câu khách hay hỏi có sẵn, hoặc dán câu hỏi thật shop mình vừa nhận, điền thêm giá/ship nếu có rồi bấm “Tạo câu trả lời” ạ.',
+    calendar:'Nhập sản phẩm chính, chọn mục tiêu tuần này rồi bấm “Lên lịch 7 ngày chi tiết”. Nhớ bấm “Xem thêm” ở từng ngày để đọc bài viết hoàn chỉnh ạ.',
+    image:'Chọn ảnh sản phẩm rõ nét nhất của shop, điền tên shop/sản phẩm/ưu đãi/giá rồi bấm “Thiết kế ảnh + viết caption ngay”. Demo này chỉ dùng được 1 lần nên anh/chị chọn ảnh ưng ý nhất nhé.'
+  };
+  botSay('Dạ, An mở công cụ <b>'+esc(names[tool]||'demo')+'</b> cho anh/chị đây ạ. Cách làm: '+tips[tool]);
+  setTimeout(function(){
+    switchTool(tool);
+    document.getElementById('trai-nghiem').scrollIntoView({behavior:reduce?'auto':'smooth'});
+    closeChat();
+  }, reduce?150:1100);
 }
 function showPrices(){
-  var h='<b>Bảng giá 4 sản phẩm Metal.AI:</b><ul>';
+  var h='Dạ, đây là <b>bảng giá 4 sản phẩm Metal.AI</b> để anh/chị xem trước cho rõ ạ:<ul>';
   PRODUCTS.forEach(function(p){ h+='<li><b>'+esc(p.name)+'</b> — '+money(p.price)+' <span style="color:var(--muted2);text-decoration:line-through">'+money(p.old)+'</span></li>'; });
-  h+='</ul>Anh/chị quan tâm gói nào, bấm vào gói đó hoặc nhắn tên gói cho An nhé.';
+  h+='</ul>Nhưng An khuyên thật: <b>đừng chọn gói chỉ nhìn vào giá</b>. Anh/chị cho An biết mình đang cần AI đỡ việc gì nhất, An chỉ đúng gói đáng tiền nhất cho trường hợp của mình — tránh mua thừa phần không dùng tới ạ.';
   botSay(h);
-  setChips(PRODUCTS.map(function(p){ return {label:p.name, act:'prodinfo', val:p.id}; }).concat([{label:'Đăng ký tư vấn miễn phí', act:'lead'}]));
+  setChips(PRODUCTS.map(function(p){ return {label:p.name, act:'prodinfo', val:p.id}; }).concat([{label:'An gợi ý gói cho tôi', act:'askneed'}]));
 }
-function showProduct(p, withBtn){
-  var h='<b>'+esc(p.name)+' — '+money(p.price)+'</b> (giá gốc '+money(p.old)+')<br>'+esc(p.desc)+'<ul>'+
-    p.feats.slice(0,4).map(function(f){return '<li>'+esc(f)+'</li>';}).join('')+'</ul>';
-  if(withBtn!==false) h+='<button type="button" class="mini-btn" data-leadprod="'+p.id+'">Để lại thông tin — tư vấn gói này →</button>';
+function showProduct(p){
+  ctx.productId=p.id;
+  var info=null; for(var k in NEED_INFO){ if(NEED_INFO[k].productId===p.id && (!info || k===ctx.need)) info=NEED_INFO[k]; }
+  var h='<b>'+esc(p.name)+' — '+money(p.price)+'</b> (giá gốc '+money(p.old)+', tiết kiệm '+money(p.old-p.price)+')<br>'+esc(p.desc)+'<ul>'+
+    p.feats.map(function(f){return '<li>'+esc(f)+'</li>';}).join('')+'</ul>';
+  if(ctx.need && NEED_INFO[ctx.need] && NEED_INFO[ctx.need].productId===p.id){
+    h+='Với nhu cầu <b>'+esc(NEED_INFO[ctx.need].label)+'</b> mà anh/chị vừa chia sẻ, đây là gói khớp nhất ạ. ';
+  }
+  if(p.tool) h+='Anh/chị có thể dùng thử ngay phần việc của gói này ở demo <b>'+esc(p.toolLabel)+'</b> phía trên trước khi quyết định.<br><button type="button" class="mini-btn" data-demo="'+p.tool+'">'+esc(p.toolLabel)+' →</button>';
   botSay(h);
+  setChips([{label:'Xem mô tả chi tiết gói này', act:'detail', val:p.id},{label:'Xem gói khác', act:'prices'}].concat(ctx.leadDeclined?[]:[{label:'Để lại SĐT — tư vấn gói này 1-1', act:'leadprod', val:p.id}]));
 }
+
+/* ---------- Nhận lead: chỉ khi khách chủ động chọn, và dùng luôn ngữ cảnh đã nghe được ---------- */
 function startLead(presetId){
-  lead={name:'',phone:'',product:presetId?byId(presetId).name:'',need:ctx.topic==='content'?'Ứng dụng AI vào Marketing':ctx.topic==='inbox'?'Tự động hóa hoạt động bán hàng':ctx.topic==='system'?'Thiết lập phòng ban một người':''};
+  if(presetId) ctx.productId=presetId;
+  lead={name:'', phone:'', product: ctx.productId?byId(ctx.productId).name:'', need: ctx.need?(NEED_FORM[ctx.need]||'') : ''};
   cState='lead_name'; setChips([]);
-  if(presetId) botSay('Dạ, An giữ suất tư vấn gói <b>'+esc(lead.product)+'</b> cho anh/chị nhé. An chỉ cần 2 thông tin để chuyên viên liên hệ đúng người.<br><br>Anh/chị cho An xin <b>họ tên</b> ạ?');
-  else botSay('Dạ được ạ, An ghi nhận để chuyên viên Metal.AI gọi lại tư vấn 1-1 miễn phí cho anh/chị.<br><br>Trước tiên, anh/chị cho An xin <b>họ tên</b> ạ?');
+  var known=[];
+  if(lead.product) known.push('gói <b>'+esc(lead.product)+'</b>');
+  if(ctx.need) known.push('nhu cầu <b>'+esc(NEED_INFO[ctx.need].label)+'</b>');
+  botSay('Dạ được ạ'+(known.length?(' — An đã nhớ '+known.join(' và ')+' của anh/chị rồi, chuyên viên sẽ tư vấn đúng phần đó, không hỏi lại từ đầu'):'')+'. An chỉ xin <b>2 thông tin</b> để chuyên viên gọi lại đúng người: đầu tiên là <b>họ tên</b> của anh/chị ạ?');
 }
 function finishLead(){
   cState='done';
@@ -1630,111 +1767,122 @@ function finishLead(){
     '<li><b>Họ tên:</b> '+esc(lead.name)+'</li>'+
     '<li><b>Số điện thoại:</b> '+esc(lead.phone)+'</li>'+
     (lead.product?'<li><b>Gói quan tâm:</b> '+esc(lead.product)+'</li>':'')+
-    (lead.need?'<li><b>Nhu cầu:</b> '+esc(lead.need)+'</li>':'')+'</ul>'+
-    '<span id="leadSendStatus">Đang gửi thông tin về hệ thống Metal.AI…</span>', 500);
-  setChips([{label:'Xem lại bảng giá', act:'prices'},{label:'Thử công cụ AI ở đầu trang', act:'gotoplay'}]);
+    (ctx.need?'<li><b>Nhu cầu:</b> '+esc(NEED_INFO[ctx.need].label)+'</li>':(lead.need?'<li><b>Nhu cầu:</b> '+esc(lead.need)+'</li>':''))+'</ul>'+
+    'Trong lúc chờ chuyên viên gọi lại, anh/chị cứ <b>dùng thử các demo ở đầu trang</b> trên sản phẩm của mình nhé — tới lúc tư vấn sẽ dễ hình dung hơn nhiều ạ.<br><span id="leadSendStatus">Đang gửi thông tin về hệ thống Metal.AI…</span>', 500);
+  setChips([{label:'Hướng dẫn tôi dùng thử demo', act:'demoguide'},{label:'Xem lại bảng giá', act:'prices'}]);
   setTimeout(paint,900);
 }
 function handleLeadInput(text){
   if(cState==='lead_name'){
     lead.name=text.trim(); cState='lead_phone';
-    botSay('Rất vui được gặp anh/chị <b>'+esc(lead.name)+'</b> ạ. Anh/chị cho An xin <b>số điện thoại</b> — chuyên viên sẽ gọi lại số này để tư vấn ạ.');
+    botSay('Rất vui được gặp anh/chị <b>'+esc(lead.name)+'</b> ạ. Anh/chị cho An xin <b>số điện thoại</b> — chuyên viên sẽ gọi lại đúng số này để tư vấn ạ.');
     return;
   }
   if(cState==='lead_phone'){
     var d=text.replace(/\D/g,'');
     if(!validPhone(d)){ botSay('Dạ số điện thoại hình như chưa đúng định dạng (10 số, bắt đầu bằng 0). Anh/chị kiểm tra và nhắn lại giúp An nhé.'); return; }
     lead.phone=d;
-    if(lead.product){ cState='lead_need';
-      botSay('Dạ An lưu số <b>'+esc(lead.phone)+'</b> rồi ạ. Thêm một ý cuối: anh/chị cần hỗ trợ nhất ở phần nào để An note lại cho chuyên viên chuẩn bị trước ạ?');
-      setChips([
-        {label:'Ứng dụng AI vào Marketing', act:'needpick', val:'Ứng dụng AI vào Marketing'},
-        {label:'Tự động hóa bán hàng', act:'needpick', val:'Tự động hóa hoạt động bán hàng'},
-        {label:'Xây hệ thống trợ lý AI', act:'needpick', val:'Xây dựng hệ thống trợ lý AI'},
-        {label:'Cứ tư vấn tổng quan trước', act:'needpick', val:'Tìm hiểu thêm về các sản phẩm'}
-      ]);
-    } else { cState='lead_product';
-      botSay('Dạ An lưu số <b>'+esc(lead.phone)+'</b> rồi ạ. Anh/chị đang quan tâm gói nào nhất — chọn nhanh bên dưới, hoặc nhắn tên gói giúp An nhé:');
-      setChips(PRODUCTS.map(function(p){ return {label:p.name+' — '+money(p.price), act:'leadpick', val:p.id}; }).concat([{label:'Chưa chắc, cần tư vấn thêm', act:'leadpick', val:''}]));
-    }
+    if(lead.product){ finishLead(); return; }
+    cState='lead_product';
+    botSay('Dạ An lưu số <b>'+esc(lead.phone)+'</b> rồi ạ. Một ý cuối để chuyên viên chuẩn bị đúng: anh/chị đang quan tâm gói nào nhất — chọn nhanh bên dưới, hoặc bấm “Cứ tư vấn tổng quan” cũng được ạ:');
+    setChips(PRODUCTS.map(function(p){ return {label:p.name+' — '+money(p.price), act:'leadpick', val:p.id}; }).concat([{label:'Cứ tư vấn tổng quan trước', act:'leadpick', val:''}]));
     return;
   }
-  if(cState==='lead_need'){ lead.need=text.trim(); setChips([]); finishLead(); return; }
   if(cState==='lead_product'){
-    var pp=detectProduct(text); lead.product=pp?pp.name:text.trim(); cState='lead_need';
-    botSay('Dạ An note gói <b>'+esc(lead.product)+'</b> rồi ạ. Anh/chị chọn nhu cầu chính bên dưới để chuyên viên chuẩn bị đúng trọng tâm nhé:');
-    setChips([
-      {label:'Ứng dụng AI vào Marketing', act:'needpick', val:'Ứng dụng AI vào Marketing'},
-      {label:'Tự động hóa bán hàng', act:'needpick', val:'Tự động hóa hoạt động bán hàng'},
-      {label:'Xây hệ thống trợ lý AI', act:'needpick', val:'Xây dựng hệ thống trợ lý AI'},
-      {label:'Cứ tư vấn tổng quan trước', act:'needpick', val:'Tìm hiểu thêm về các sản phẩm'}
-    ]);
-    return;
+    var pp=detectProduct(text); lead.product=pp?pp.name:''; finishLead(); return;
   }
 }
-function detectProduct(text){
-  var t=norm(text);
-  if(/ky nang|hoc|nen tang|599/.test(t)) return byId('skills');
-  if(/marketing|noi dung|content|2\.999|2999/.test(t)) return byId('marketing');
-  if(/ban hang|sales|inbox|2\.499|2499/.test(t)) return byId('sales');
-  if(/phong ban|tron goi|thiet lap|he thong|4\.999|4999/.test(t)) return byId('setup');
-  return null;
-}
+
+/* ---------- Xử lý chip ---------- */
 function handleChip(c){
   addMsg(esc(c.label),'user'); setChips([]);
   if(c.act==='prices'){ showPrices(); return; }
   if(c.act==='lead'){ startLead(''); return; }
-  if(c.act==='gotoplay'){ document.getElementById('trai-nghiem').scrollIntoView({behavior:reduce?'auto':'smooth'}); botSay('Dạ, anh/chị kéo lên phần <b>Trải nghiệm Metal.AI trực tiếp</b> ở đầu trang nhé — nhập sản phẩm của mình vào là AI làm thử ngay ạ.'); setChips(START_CHIPS); return; }
-  if(c.act==='prodinfo'){ var p=byId(c.val); showProduct(p); setChips([{label:'Đăng ký gói này', act:'leadprod', val:p.id},{label:'Xem gói khác', act:'prices'}]); return; }
   if(c.act==='leadprod'){ startLead(c.val); return; }
-  if(c.act==='leadpick'){ lead.product=c.val?byId(c.val).name:''; cState='lead_need';
-    botSay('Dạ An note '+(lead.product?('gói <b>'+esc(lead.product)+'</b>'):'là cần tư vấn thêm')+' rồi ạ. Anh/chị chọn nhu cầu chính bên dưới nhé:');
-    setChips([
-      {label:'Ứng dụng AI vào Marketing', act:'needpick', val:'Ứng dụng AI vào Marketing'},
-      {label:'Tự động hóa bán hàng', act:'needpick', val:'Tự động hóa hoạt động bán hàng'},
-      {label:'Xây hệ thống trợ lý AI', act:'needpick', val:'Xây dựng hệ thống trợ lý AI'},
-      {label:'Cứ tư vấn tổng quan trước', act:'needpick', val:'Tìm hiểu thêm về các sản phẩm'}
-    ]); return; }
-  if(c.act==='needpick'){ lead.need=c.val; finishLead(); return; }
-  if(c.act==='topic'){
-    ctx.topic=c.val;
-    var p=recommendFor(c.val);
-    if(c.val==='newbie'){
-      botSay('Dạ, mới bắt đầu thì mình đi từ nền tảng là chắc nhất ạ. Gói An gợi ý cho anh/chị:');
-      setTimeout(function(){ showProduct(p); setChips([{label:'Đăng ký gói này', act:'leadprod', val:p.id},{label:'Tôi muốn xem thêm các gói khác', act:'prices'}]); }, reduce?80:900);
-    } else if(c.val==='content'){
-      botSay('Dạ, phần content mỗi ngày đúng là phần ngốn thời gian nhất của chủ shop ạ. Anh/chị thử ngay công cụ <b>Viết bài quảng cáo</b> ở đầu trang này là thấy tốc độ của nó. Còn gói An gợi ý để AI làm đều mỗi ngày:');
-      setTimeout(function(){ showProduct(p); setChips([{label:'Đăng ký gói này', act:'leadprod', val:p.id},{label:'Thử công cụ viết bài trước', act:'gotoplay'}]); }, reduce?80:900);
-    } else if(c.val==='inbox'){
-      botSay('Dạ, inbox nhiều mà trả lời chậm là mất khách ngay, phần này để AI đỡ là hợp lý nhất ạ. Anh/chị có thể thử công cụ <b>Trả lời inbox</b> ở đầu trang, còn gói An gợi ý:');
-      setTimeout(function(){ showProduct(p); setChips([{label:'Đăng ký gói này', act:'leadprod', val:p.id},{label:'Thử công cụ trả lời inbox trước', act:'gotoplay'}]); }, reduce?80:900);
-    }
-    return;
-  }
+  if(c.act==='nolead'){ ctx.leadDeclined=true; botSay('Dạ không sao ạ, mình cứ thoải mái — An tư vấn tiếp ngay tại đây, anh/chị không cần để lại gì cả. Anh/chị muốn An hỗ trợ tiếp phần nào: thử demo, xem chi tiết gói, hay kể thêm về việc mình đang cần AI đỡ ạ?'); setChips([{label:'Hướng dẫn dùng thử demo', act:'demoguide'},{label:'Xem chi tiết các gói', act:'prices'},{label:'Tôi kể nhu cầu của tôi', act:'askneed'}]); return; }
+  if(c.act==='askneed'){ askNeed('Dạ, An nghe đây ạ.'); return; }
+  if(c.act==='demoguide'){ demoGuide(); return; }
+  if(c.act==='demo'){ openDemo(c.val); return; }
+  if(c.act==='need'){ consult(c.val); return; }
+  if(c.act==='prodinfo'){ showProduct(byId(c.val)); return; }
+  if(c.act==='detail'){ closeChat(); document.getElementById('chi-tiet-san-pham').scrollIntoView({behavior:reduce?'auto':'smooth'}); return; }
+  if(c.act==='leadpick'){ lead.product=c.val?byId(c.val).name:''; if(!lead.need && ctx.need) lead.need=NEED_FORM[ctx.need]||''; finishLead(); return; }
+  if(c.act==='gotoplay'){ document.getElementById('trai-nghiem').scrollIntoView({behavior:reduce?'auto':'smooth'}); closeChat(); return; }
 }
 chatMsgs.addEventListener('click',function(e){
   var b=e.target.closest ? e.target.closest('[data-leadprod]') : null;
-  if(b){ addMsg('Để lại thông tin — tư vấn gói này','user'); startLead(b.getAttribute('data-leadprod')); }
+  if(b){ addMsg('Để lại thông tin — tư vấn gói này','user'); startLead(b.getAttribute('data-leadprod')); return; }
+  var d=e.target.closest ? e.target.closest('[data-demo]') : null;
+  if(d){ openDemo(d.getAttribute('data-demo')); }
 });
+
+/* ---------- Xử lý tin nhắn tự do: trả lời theo đúng điều khách nhắn ---------- */
 chatForm.addEventListener('submit',function(e){
   e.preventDefault();
   var text=chatText.value.trim(); if(!text) return;
   chatText.value=''; addMsg(esc(text),'user'); setChips([]);
-  if(cState==='lead_name'||cState==='lead_phone'||cState==='lead_need'||cState==='lead_product'){ handleLeadInput(text); return; }
+  if(cState==='lead_name'||cState==='lead_phone'||cState==='lead_product'){ handleLeadInput(text); return; }
   var t=norm(text);
-  var p=detectProduct(text);
-  if(/gia|bang gia|bao nhieu tien|chi phi/.test(t) && !p){ showPrices(); return; }
-  if(p && (/gia|la gi|gom|chi tiet|thong tin|mua|dang ky/.test(t) || t.length<42)){
-    if(/dang ky|mua/.test(t)){ startLead(p.id); return; }
-    showProduct(p); setChips([{label:'Đăng ký gói này', act:'leadprod', val:p.id},{label:'Xem bảng giá', act:'prices'}]); return;
+  var biz=detectBiz(text,t); if(biz && !ctx.biz) ctx.biz=biz;
+
+  /* Khách tự gõ số điện thoại = muốn được gọi lại */
+  var digits=text.replace(/\D/g,'');
+  if(validPhone(digits) && digits.length===text.replace(/[\s.]/g,'').length){
+    lead.phone=digits; lead.product=ctx.productId?byId(ctx.productId).name:''; lead.need=ctx.need?(NEED_FORM[ctx.need]||''):'';
+    cState='lead_name';
+    botSay('Dạ An lưu số <b>'+esc(lead.phone)+'</b> rồi ạ. Anh/chị cho An xin thêm <b>họ tên</b> để chuyên viên gọi lại xưng hô cho đúng nhé.'); return;
   }
-  if(/dang ky|de lai|goi lai|lien he|tu van mien phi/.test(t)){ startLead(p?p.id:''); return; }
-  if(/content|viet bai|noi dung|marketing/.test(t)){ ctx.topic='content'; var rp=byId('marketing'); botSay('Dạ, nếu nhu cầu chính là content và Marketing thì gói này hợp nhất với anh/chị ạ:'); setTimeout(function(){ showProduct(rp); setChips([{label:'Đăng ký gói này', act:'leadprod', val:rp.id},{label:'Thử công cụ viết bài trước', act:'gotoplay'}]); }, reduce?80:900); return; }
-  if(/inbox|ban hang|khach hang|cham soc|lead/.test(t)){ ctx.topic='inbox'; var sp=byId('sales'); botSay('Dạ, nếu vấn đề chính là inbox và chăm sóc khách thì gói này đúng trọng tâm ạ:'); setTimeout(function(){ showProduct(sp); setChips([{label:'Đăng ký gói này', act:'leadprod', val:sp.id},{label:'Thử công cụ trả lời inbox trước', act:'gotoplay'}]); }, reduce?80:900); return; }
-  if(/he thong|tron goi|tu dong hoa|phong ban/.test(t)){ ctx.topic='system'; var up=byId('setup'); botSay('Dạ, nếu anh/chị muốn dựng cả hệ thống một lần cho gọn thì gói trọn gói này là phù hợp nhất ạ:'); setTimeout(function(){ showProduct(up); setChips([{label:'Đăng ký gói này', act:'leadprod', val:up.id},{label:'Xem bảng giá', act:'prices'}]); }, reduce?80:900); return; }
-  if(/xin chao|chao|hello|hi\b/.test(t)){ botSay('Dạ An chào anh/chị ạ! Anh/chị đang cần Metal.AI hỗ trợ phần nào nhất — chọn nhanh bên dưới hoặc nhắn tự do cho An nhé.'); setChips(START_CHIPS); return; }
-  botSay('Dạ An là trợ lý tự động nên An trả lời ngay được các câu về sản phẩm, giá và cách chọn gói. Còn tư vấn sâu 1-1 theo đúng shop của anh/chị thì chuyên viên người thật sẽ phụ trách — anh/chị để lại tên và số điện thoại, An chuyển thông tin qua ngay để chuyên viên gọi lại ạ.');
-  setTimeout(function(){ if(cState==='idle') startLead(''); }, reduce?100:1400);
+  /* Chào hỏi */
+  if(/^(xin chao|chao|hello|hi|alo|em oi|an oi)\b/.test(t) && t.length<30){
+    botSay('Dạ An chào anh/chị ạ! Anh/chị cứ nhắn tự do cho An nhé: mình đang bán gì, đang muốn AI đỡ việc gì nhất — An nghe rồi tư vấn đúng việc đó, chỉ luôn cách dùng thử demo trên trang. Anh/chị đang cần phần nào nhất ạ?');
+    setChips(START_CHIPS); return;
+  }
+  /* Cảm ơn / tạm biệt */
+  if(/cam on|thank|ok cam on|duoc roi cam on/.test(t)){ botSay('Dạ An cảm ơn anh/chị ạ! Khi nào cần viết bài, trả lời inbox hay lên lịch content, anh/chị cứ mở lại chat này hoặc dùng thử các demo ở đầu trang nhé. An luôn ở đây ạ.'); setChips([{label:'Hướng dẫn dùng thử demo', act:'demoguide'},{label:'Xem bảng giá', act:'prices'}]); return; }
+  if(/tam biet|bye|hen gap lai/.test(t)){ botSay('Dạ An chào anh/chị ạ, chúc shop mình buôn may bán đắt! Cần gì anh/chị cứ quay lại nhắn An nhé.'); return; }
+  /* Muốn gặp người thật / gọi lại */
+  if(/nguoi that|gap nguoi|nhan vien|goi (lai|dien) cho (toi|minh)|tu van vien that/.test(t)){
+    botSay('Dạ, phần tư vấn sâu 1-1 theo đúng shop của anh/chị là do <b>chuyên viên người thật</b> của Metal.AI phụ trách ạ. Nếu anh/chị muốn, cứ để lại họ tên và số điện thoại ngay trong chat này — An chuyển qua hệ thống để chuyên viên gọi lại. Còn chưa tiện thì mình cứ trao đổi tiếp với An ở đây, không sao cả ạ.');
+    setChips([{label:'Để lại thông tin để chuyên viên gọi lại', act:'lead'},{label:'Chưa cần, An tư vấn tiếp ở đây', act:'nolead'}]); return;
+  }
+  /* Hỏi cách dùng demo / muốn trải nghiệm */
+  if(/demo|dung thu|trai nghiem|thu (cong cu|lam|viet|o dau)|cach dung|huong dan|bat dau thu/.test(t) && !/dang ky/.test(t)){ demoGuide(); return; }
+  /* Hỏi kết nối / đăng Facebook */
+  if(/facebook|fanpage|dang (bai )?(len|thang)|ket noi/.test(t) && /dang|ket noi|duoc khong|the nao|lam sao/.test(t)){
+    botSay('Dạ được ạ — hiện tại cách đăng là <b>chép & dán 2 bước</b>: anh/chị dùng công cụ <b>Viết bài quảng cáo</b> ở đầu trang (nhập tên shop + sản phẩm), AI viết xong thì bấm “Chép bài viết” rồi “Mở Facebook”, dán vào ô đăng bài trên fanpage của mình và bấm Đăng — chưa tới 1 phút. Tính năng kết nối tài khoản để đăng 1 chạm ngay trong app đang được Metal.AI hoàn thiện ạ.');
+    setChips([{label:'Thử viết bài quảng cáo ngay', act:'demo', val:'post'},{label:'Hướng dẫn các demo khác', act:'demoguide'}]); return;
+  }
+  /* Chê đắt / còn cân nhắc */
+  if(/dat qua|hoi dat|mac qua|suy nghi|can nhac|de (xem|tinh)|chua co tien|het tien|ngan sach it/.test(t)){
+    botSay('Dạ An hiểu ạ — bỏ tiền ra thì ai cũng phải cân nhắc kỹ. Anh/chị cứ nhìn theo cách này: các gói của Metal.AI là <b>trả một lần để có trợ lý làm việc mỗi ngày</b>, nhẹ hơn rất nhiều so với thuê thêm một người làm content/bán hàng. Nếu muốn đi chắc, mình bắt đầu từ gói <b>Kỹ năng Marketing — 599.000đ</b> để nắm nền tảng, hoặc <b>dùng thử demo miễn phí</b> trên trang này cho thật đã rồi quyết định cũng chưa muộn ạ.');
+    setChips([{label:'Dùng thử demo miễn phí trước', act:'demoguide'},{label:'Xem gói Kỹ năng Marketing 599.000đ', act:'prodinfo', val:'skills'},{label:'Xem lại bảng giá', act:'prices'}]); return;
+  }
+  /* Hỏi khác gì giữa demo và bản đầy đủ */
+  if(/khac gi|khac nhau|ban day du|ban trong goi|demo thi/.test(t)){
+    botSay('Dạ khác nhau ở “độ riêng” ạ: bản demo trên trang chạy theo <b>mẫu chung cho mọi ngành</b> — ai thử cũng ra cùng một khung. Bản trong gói được <b>nạp đúng sản phẩm, bảng giá, ưu đãi, chính sách ship và giọng văn riêng của shop anh/chị</b>, nên kết quả dùng được ngay trong vận hành hằng ngày, đều đặn mỗi tuần chứ không chỉ thử một lần ạ.');
+    setChips([{label:'Dùng thử demo trước', act:'demoguide'},{label:'Xem bảng giá các gói đầy đủ', act:'prices'}]); return;
+  }
+  /* Hỏi giá */
+  var p=detectProduct(text);
+  if(/gia|bao nhieu tien|chi phi|mat bao nhieu/.test(t)){
+    if(p){ showProduct(p); return; }
+    showPrices(); return;
+  }
+  /* Nhắc tên gói cụ thể để hỏi thông tin */
+  if(p && (/la gi|gom|chi tiet|thong tin|co gi|bao gom|hoc gi|lam gi/.test(t) || t.length<42)){ showProduct(p); return; }
+  /* Đăng ký / mua — khách chủ động */
+  if(/dang ky|muon mua|chot goi|lay goi|mua goi/.test(t)){ startLead(p?p.id:''); return; }
+  /* Khách nói rõ nhu cầu / việc muốn làm -> tư vấn theo nhu cầu */
+  var needs=detectNeeds(t);
+  if(needs.length){ consult(needs[0], needs.slice(1)); return; }
+  /* Khách mới chỉ nói mình bán gì -> ghi nhận, hỏi việc muốn AI đỡ */
+  if(biz){
+    botSay('Dạ, shop mình làm về <b>'+esc(biz)+'</b> ạ — ngành này dùng AI đỡ việc rất rõ luôn. Để An tư vấn đúng trọng tâm: anh/chị đang muốn AI đỡ <b>việc gì nhất</b> cho shop — viết bài quảng cáo mỗi ngày, trả lời inbox khách, lên lịch content, hay thiết kế ảnh sản phẩm ạ?');
+    setChips(START_CHIPS); return;
+  }
+  /* Chưa rõ ý -> phản chiếu lại và hỏi đúng 1 câu về nhu cầu, tuyệt đối không xin thông tin */
+  botSay('Dạ An nghe rồi ạ. Để An tư vấn đúng ý anh/chị nhất, An hỏi thêm đúng một ý: <b>anh/chị đang muốn AI đỡ việc gì nhất</b> cho mình lúc này — và nếu tiện, anh/chị đang bán sản phẩm/dịch vụ gì ạ? Biết hai ý đó là An gợi ý được đúng demo để thử và đúng gói phù hợp, không tư vấn lan man đâu ạ.');
+  setChips(START_CHIPS);
 });
 /* floating chat open/close */
 var chatPanel=document.getElementById('chatPanel'), chatFab=document.getElementById('chatFab');
@@ -1749,13 +1897,26 @@ document.getElementById('chatClose').addEventListener('click',closeChat);
 function bindChatOpeners(scope){
   (scope||document).querySelectorAll('[data-open-chat]').forEach(function(el){
     if(el._chatBound) return; el._chatBound=true;
-    el.addEventListener('click',function(e){ e.preventDefault(); openChat(); });
+    el.addEventListener('click',function(e){
+      e.preventDefault(); openChat();
+      var card=el.closest ? el.closest('.detail-card') : null;
+      if(card && cState==='idle'){
+        var h=card.querySelector('h3'); var p=h?byName(h.textContent.trim()):null;
+        if(p && ctx.productId!==p.id){
+          ctx.productId=p.id;
+          setTimeout(function(){
+            botSay('Dạ anh/chị đang xem gói <b>'+esc(p.name)+' — '+money(p.price)+'</b> ạ. An giải thích gói này giúp được việc gì cho shop mình nhé — nhưng để An tư vấn không thừa, anh/chị cho An biết thêm: <b>mình đang muốn AI đỡ việc gì nhất</b> lúc này ạ? Đúng nhu cầu thì gói này mới đáng tiền.');
+            setChips([{label:'Giải thích chi tiết gói này', act:'prodinfo', val:p.id},{label:'Tôi kể nhu cầu của tôi', act:'askneed'},{label:'Hướng dẫn dùng thử demo', act:'demoguide'}]);
+          }, 400);
+        }
+      }
+    });
   });
 }
 bindChatOpeners(document);
 
 /* greeting */
-botSay('Dạ An chào anh/chị ạ! An là tư vấn viên của <b>Metal.AI</b>. Anh/chị cứ thử các công cụ AI ở đầu trang, hoặc nhắn cho An nhu cầu của mình — An gợi ý đúng gói phù hợp, không tư vấn lan man.<br><br>Anh/chị đang ở tình trạng nào dưới đây ạ?', 300);
+botSay('Dạ An chào anh/chị ạ! An là tư vấn viên của <b>Metal.AI</b>.<br><br>Anh/chị cứ nhắn tự do cho An: <b>mình đang bán gì, đang muốn AI đỡ việc gì nhất</b> (viết bài, trả lời inbox, làm ảnh, lên lịch đăng…) — An nghe xong sẽ tư vấn đúng việc đó, chỉ cách dùng thử demo ngay trên trang, thấy hợp mới nói tới gói và giá. Không cần để lại thông tin gì để được tư vấn đâu ạ.<br><br>Anh/chị đang cần AI đỡ việc gì nhất ạ?', 300);
 setChips(START_CHIPS);
 
 /* bottom nav active state */

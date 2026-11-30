@@ -648,7 +648,57 @@ section{padding:58px 0}
 .topnav a{transition:background .18s ease,color .18s ease}
 a:focus-visible,button:focus-visible,summary:focus-visible,[role="tab"]:focus-visible,.prod-opt:focus-visible{outline:3px solid rgba(8,119,216,.55);outline-offset:2px}
 @media (prefers-color-scheme: dark){a:focus-visible,button:focus-visible,summary:focus-visible,[role="tab"]:focus-visible,.prod-opt:focus-visible{outline-color:rgba(62,201,232,.7)}}
+
+/* ================= HIỆU ỨNG 3D · GÕ CHỮ · CHỮ CHẠY (chỉ dùng transform/opacity) ================= */
+/* --- Dòng gõ chữ (typewriter) trong hero --- */
+.type-line{display:flex;align-items:center;gap:10px;min-height:30px;margin:0 0 18px;font-size:clamp(15px,2vw,18px);font-weight:800;color:var(--blue-d)}
+@media (prefers-color-scheme: dark){.type-line{color:#7cc7f2}}
+.type-line .tw-dot{width:9px;height:9px;border-radius:3px;background:var(--grad);flex:none;box-shadow:0 4px 10px rgba(8,119,216,.35)}
+.type-caret{display:inline-block;width:3px;height:1.12em;background:var(--cyan);border-radius:2px;vertical-align:-0.16em;margin-left:3px;animation:caretBlink 1s steps(1) infinite}
+@keyframes caretBlink{0%,55%{opacity:1}56%,100%{opacity:0}}
+@media(max-width:720px){.type-line{margin-bottom:12px;min-height:26px}}
+
+/* --- Dải chữ chạy (marquee) ngay dưới hero --- */
+.marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:color-mix(in srgb, var(--surface) 60%, transparent);padding:11px 0;margin-top:26px;position:relative}
+.marquee-track{display:flex;width:max-content;animation:marqueeMove 30s linear infinite;will-change:transform}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-track span{flex:none;white-space:nowrap;font-size:13.5px;font-weight:900;letter-spacing:2.2px;color:var(--blue)}
+@media(max-width:720px){.marquee{margin-top:18px;padding:9px 0}.marquee-track span{font-size:12px;letter-spacing:1.6px}}
+@keyframes marqueeMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* --- Khối hình học 3D trôi nổi trong hero + parallax nhẹ theo chuột --- */
+.hero-3d{position:absolute;inset:0;pointer-events:none;z-index:0}
+.hero-grid{z-index:1}
+.h3d{position:absolute;display:block;will-change:transform}
+.h3d.cube{width:64px;height:64px;right:6%;top:8%;border-radius:16px;background:linear-gradient(135deg,rgba(23,179,212,.30),rgba(8,119,216,.10));border:1px solid rgba(13,168,199,.45);box-shadow:0 18px 34px rgba(8,119,216,.18),inset 0 0 0 6px rgba(255,255,255,.12);animation:floatCube 9s ease-in-out infinite}
+.h3d.ring{width:110px;height:110px;left:-30px;bottom:6%;border-radius:50%;border:14px solid rgba(13,168,199,.16);animation:floatRing 12s ease-in-out infinite}
+.h3d.ball{width:26px;height:26px;right:26%;bottom:14%;border-radius:50%;background:radial-gradient(circle at 32% 30%,rgba(87,230,207,.85),rgba(8,119,216,.35) 70%);box-shadow:0 12px 22px rgba(8,119,216,.25);animation:floatBall 7s ease-in-out infinite}
+.h3d.chip{width:40px;height:40px;left:44%;top:2%;border-radius:11px;background:linear-gradient(135deg,rgba(8,119,216,.22),rgba(23,179,212,.06));border:1px solid rgba(8,119,216,.3);animation:floatCube 11s ease-in-out infinite reverse}
+@keyframes floatCube{0%,100%{transform:translateY(0) rotate(14deg)}50%{transform:translateY(-16px) rotate(26deg)}}
+@keyframes floatRing{0%,100%{transform:translateY(0) rotate(0deg) scale(1)}50%{transform:translateY(-12px) rotate(24deg) scale(1.05)}}
+@keyframes floatBall{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
+@media(max-width:860px){.hero-3d{display:none}}
+.hero-copy{will-change:transform}
+
+/* --- Xuất hiện 3D khi cuộn tới: trượt lên + xoay X nhẹ + rõ dần. Nội dung luôn hiển thị mặc định; JS chỉ chạy animation khi phần tử cuộn vào tầm nhìn, nên kể cả khi JS/IntersectionObserver lỗi thì nội dung vẫn hiện đầy đủ --- */
+.js-fx .reveal.visible{animation:fxReveal3d .75s cubic-bezier(.22,.8,.3,1) backwards}
+@keyframes fxReveal3d{from{opacity:0;transform:perspective(950px) rotateX(11deg) translateY(38px)}to{opacity:1;transform:perspective(950px) rotateX(0deg) translateY(0)}}
+
+/* --- Thẻ nghiêng 3D theo chuột (JS gắn transform) + nảy 1 nhịp khi chạm trên màn cảm ứng --- */
+.tilt{transform-style:preserve-3d;transition:transform .3s cubic-bezier(.22,.8,.3,1),box-shadow .3s ease,border-color .25s ease}
+.tilt.tap-pop{animation:tapPop .5s cubic-bezier(.22,.8,.3,1)}
+@keyframes tapPop{0%{transform:perspective(900px) rotateX(0deg) rotateY(0deg) scale(1)}35%{transform:perspective(900px) rotateX(-5deg) rotateY(4deg) scale(1.015)}100%{transform:perspective(900px) rotateX(0deg) rotateY(0deg) scale(1)}}
+
+/* --- Nút bấm: cảm giác nhấn 3D (ấn xuống + bóng thu lại) --- */
+.btn:active{transform:translateY(2px) scale(.99);box-shadow:0 3px 9px rgba(8,119,216,.20)}
+.show-tab:active,.tool-tab:active{transform:translateY(1px)}
+@media(prefers-reduced-motion:reduce){
+  .marquee-track{animation:none}
+  .type-caret{animation:none}
+  .hero-3d{display:none}
+}
 </style>
+<script>try{if(window.matchMedia&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){document.documentElement.classList.add('js-fx');}}catch(e){}</script>
 </head>
 <body>
 
@@ -673,10 +723,12 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[role="tab"]:focus-vi
 <main id="top">
   <!-- HERO -->
   <div class="hero">
+    <div class="hero-3d" aria-hidden="true"><span class="h3d cube"></span><span class="h3d ring"></span><span class="h3d ball"></span><span class="h3d chip"></span></div>
     <div class="wrap hero-grid">
-      <div>
+      <div class="hero-copy">
         <span class="sec-kicker">Metal.AI · Trải nghiệm trực tiếp</span>
         <h1>Đừng chỉ nghe về AI.<br><span class="kw">Hãy thử cho AI làm việc</span> <span class="cyan">trên sản phẩm của bạn.</span></h1>
+        <p class="type-line" aria-label="AI viết bài quảng cáo trong 5 giây. AI trả lời inbox như nhân viên thật. AI lên lịch content 7 ngày. AI thiết kế ảnh từ ảnh sản phẩm."><span class="tw-dot" aria-hidden="true"></span><span aria-hidden="true"><span id="typeText"></span><span class="type-caret"></span></span></p>
         <p class="lead">Nhập tên shop &amp; sản phẩm của bạn — Metal.AI làm thử ngay 5 việc mỗi ngày: viết bài quảng cáo, trả lời inbox, lên lịch content 7 ngày có sẵn bài hoàn chỉnh, thiết kế poster từ ảnh bạn tải lên <em>(demo 1 lần)</em> và dựng website demo 6 section khớp màu &amp; hình sản phẩm. Xem ngay tại đây — hợp thì chọn gói, chưa hợp cứ mang mẫu về dùng. Website demo chỉ để xem trước, website thật nằm trong gói Phòng ban Một người.</p>
         <div class="hero-steps">
           <span class="step"><b>1</b> Nhập tên shop & sản phẩm của bạn</span>
@@ -773,6 +825,14 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[role="tab"]:focus-vi
         </div>
         <a class="btn go" href="#trai-nghiem">Thử với sản phẩm của tôi ↓</a>
       </div>
+    </div>
+  </div>
+
+  <!-- DẢI CHỮ CHẠY -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>VIẾT BÀI QUẢNG CÁO &#160;•&#160; TRẢ LỜI INBOX &#160;•&#160; LỊCH CONTENT 7 NGÀY &#160;•&#160; THIẾT KẾ ẢNH SẢN PHẨM &#160;•&#160; WEBSITE DEMO &#160;•&#160; TƯ VẤN 1-1 &#160;•&#160; </span>
+      <span>VIẾT BÀI QUẢNG CÁO &#160;•&#160; TRẢ LỜI INBOX &#160;•&#160; LỊCH CONTENT 7 NGÀY &#160;•&#160; THIẾT KẾ ẢNH SẢN PHẨM &#160;•&#160; WEBSITE DEMO &#160;•&#160; TƯ VẤN 1-1 &#160;•&#160; </span>
     </div>
   </div>
 
@@ -3214,6 +3274,97 @@ if(finePointer && !reduce){
     rto=setTimeout(function(){ if(window.innerWidth<860){ stop(); } else if(!document.hidden){ stop(); start(); } },220);
   },{passive:true});
   start();
+})();
+
+/* ================= HIỆU ỨNG 3D: GÕ CHỮ · NGHIÊNG THẺ · PARALLAX HERO ================= */
+(function(){
+  var fineP = window.matchMedia && window.matchMedia('(pointer:fine)').matches;
+  var coarseP = window.matchMedia && window.matchMedia('(pointer:coarse)').matches;
+
+  /* --- Gõ chữ tự động ở hero (gõ → dừng → xóa → câu tiếp) --- */
+  var typeEl=document.getElementById('typeText');
+  if(typeEl){
+    var phrases=['AI viết bài quảng cáo trong 5 giây','AI trả lời inbox như nhân viên thật','AI lên lịch content 7 ngày','AI thiết kế ảnh từ ảnh sản phẩm'];
+    if(reduce){ typeEl.textContent=phrases[0]; }
+    else{
+      var pi=0, ci=0, del=false;
+      (function tick(){
+        var full=phrases[pi];
+        if(!del){
+          ci++;
+          if(ci>=full.length){ del=true; typeEl.textContent=full; setTimeout(tick,1750); return; }
+        }else{
+          ci--;
+          if(ci<=0){ del=false; pi=(pi+1)%phrases.length; ci=0; }
+        }
+        typeEl.textContent=full.slice(0,ci);
+        setTimeout(tick, del?26:58);
+      })();
+    }
+  }
+
+  /* --- Nghiêng 3D theo chuột cho các thẻ (tối đa ~7-8 độ, ánh sáng theo hướng nghiêng qua --mx/--my) --- */
+  var tiltSel='.prod,.detail-card,.hero-card,.quiz,.feedback-slot,.web-callout,.out-box,.playground';
+  function bindTilt(el){
+    if(el._tiltBound) return; el._tiltBound=true;
+    var cap=el.classList.contains('playground')?0.35:1; /* khung công cụ lớn: nghiêng rất nhẹ */
+    var raf=null, ev=null;
+    el.addEventListener('pointermove',function(e){
+      if(e.pointerType && e.pointerType!=='mouse' && e.pointerType!=='pen') return;
+      ev=e;
+      if(raf) return;
+      raf=requestAnimationFrame(function(){
+        raf=null; if(!ev) return;
+        var r=el.getBoundingClientRect(); if(r.width<40) return;
+        var px=(ev.clientX-r.left)/r.width-.5, py=(ev.clientY-r.top)/r.height-.5;
+        el.style.transform='perspective(950px) rotateX('+(-py*7*cap).toFixed(2)+'deg) rotateY('+(px*8*cap).toFixed(2)+'deg)';
+        el.style.boxShadow=(-px*16*cap).toFixed(1)+'px '+(16-py*10*cap).toFixed(1)+'px 36px rgba(5,75,130,.20)';
+        el.style.setProperty('--mx',((px+.5)*100)+'%');
+        el.style.setProperty('--my',((py+.5)*100)+'%');
+      });
+    },{passive:true});
+    el.addEventListener('pointerleave',function(){ el.style.transform=''; el.style.boxShadow=''; });
+  }
+  function prepTilt(root){
+    (root||document).querySelectorAll(tiltSel).forEach(function(el){
+      el.classList.add('tilt');
+      if(fineP && !reduce) bindTilt(el);
+    });
+  }
+  prepTilt(document);
+  var pg=document.getElementById('prodGrid');
+  if(pg && 'MutationObserver' in window){ new MutationObserver(function(){ prepTilt(pg); }).observe(pg,{childList:true}); }
+
+  /* --- Màn cảm ứng: chạm vào thẻ thì nảy/nghiêng 1 nhịp rồi trở về --- */
+  if(coarseP && !reduce){
+    document.addEventListener('pointerdown',function(e){
+      if(e.pointerType!=='touch') return;
+      var el=(e.target && e.target.closest) ? e.target.closest(tiltSel) : null;
+      if(!el || el.classList.contains('playground')) return;
+      el.classList.remove('tap-pop'); void el.offsetWidth; el.classList.add('tap-pop');
+    },{passive:true});
+    document.addEventListener('animationend',function(e){
+      if(e.target && e.target.classList && e.target.classList.contains('tap-pop')) e.target.classList.remove('tap-pop');
+    });
+  }
+
+  /* --- Parallax nhẹ theo chuột trong hero: chữ trôi nhẹ, khối 3D trôi sâu hơn --- */
+  var hero=document.querySelector('.hero'), heroCopy=document.querySelector('.hero-copy'), hShapes=document.querySelectorAll('.h3d');
+  if(hero && heroCopy && fineP && !reduce && window.innerWidth>860){
+    var hx=0, hy=0, cx=0, cy=0, pRaf=null;
+    function parStep(){
+      cx+=(hx-cx)*.08; cy+=(hy-cy)*.08;
+      heroCopy.style.transform='translate3d('+(cx*-7).toFixed(2)+'px,'+(cy*-5).toFixed(2)+'px,0)';
+      hShapes.forEach(function(s,i){ var d=(i+1)*6; s.style.translate=(cx*d).toFixed(1)+'px '+(cy*d).toFixed(1)+'px'; });
+      if(Math.abs(hx-cx)>.001 || Math.abs(hy-cy)>.001){ pRaf=requestAnimationFrame(parStep); } else { pRaf=null; }
+    }
+    hero.addEventListener('pointermove',function(e){
+      var r=hero.getBoundingClientRect(); if(r.width<40) return;
+      hx=(e.clientX-r.left)/r.width-.5; hy=(e.clientY-r.top)/r.height-.5;
+      if(!pRaf) pRaf=requestAnimationFrame(parStep);
+    },{passive:true});
+    hero.addEventListener('pointerleave',function(){ hx=0; hy=0; if(!pRaf) pRaf=requestAnimationFrame(parStep); });
+  }
 })();
 
 /* bottom nav active state */

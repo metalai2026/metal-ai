@@ -462,6 +462,11 @@ section[id],.hero{scroll-margin-top:72px}
 .success-step strong{color:var(--navy);display:block;font-size:13.5px}
 .success-actions{display:flex;gap:9px;flex-wrap:wrap}
 .success-actions .btn{flex:1;min-width:150px;min-height:44px;padding:11px 14px;font-size:13.5px}
+.success-zalo{background:#EAF2FF;border:1.5px solid #A9C8FF;border-radius:14px;padding:13px 14px 14px;margin:0 0 12px;text-align:center}
+.success-zalo strong{display:block;font-size:15px;font-weight:900;color:var(--navy);margin:0 0 3px;line-height:1.3}
+.success-zalo p{font-size:12.5px;color:var(--ink2);margin:0 0 11px;line-height:1.5}
+.btn-zalo{background:#0068FF;color:#fff;box-shadow:0 10px 24px rgba(0,104,255,.32);width:100%}
+.btn-zalo:hover{box-shadow:0 14px 28px rgba(0,104,255,.4)}
 .success-note{font-size:11.5px;color:var(--muted2);margin:10px 0 0;line-height:1.45}
 @media(max-height:620px){
   .success-modal{padding:14px 16px 12px}
@@ -470,6 +475,8 @@ section[id],.hero{scroll-margin-top:72px}
   .success-modal .s-sub{margin-bottom:9px}
   .success-detail{margin-bottom:9px}
   .success-steps{margin-bottom:11px}
+  .success-zalo{padding:10px 12px 11px;margin-bottom:10px}
+  .success-zalo p{display:none}
   .success-note{display:none}
 }
 @media(prefers-reduced-motion:reduce){.success-modal{animation:none}}
@@ -1739,8 +1746,13 @@ footer::before{background:var(--line2);box-shadow:none;height:1px}
         <span><strong>Bạn vui lòng để ý Zalo &amp; điện thoại nhé</strong><span id="successPhoneHint">Hãy giữ điện thoại bên mình và kiểm tra tin nhắn Zalo để không bỏ lỡ cuộc hẹn tư vấn.</span></span>
       </div>
     </div>
+    <div class="success-zalo">
+      <strong>Vào nhóm Zalo Metal.AI ngay</strong>
+      <p>Tham gia cộng đồng Zalo để nhận tư vấn 1-1, tài liệu và ưu đãi dành riêng cho thành viên mới đăng ký.</p>
+      <a class="btn btn-zalo" id="successZalo" href="https://zalo.me/g/yz8jfn5jfa3u6vtrqw6y" target="_blank" rel="noopener">Vào nhóm Zalo ngay</a>
+    </div>
     <div class="success-actions">
-      <button class="btn" type="button" id="successOk">Đã hiểu, cảm ơn Metal.AI</button>
+      <button class="btn ghost" type="button" id="successOk">Đã hiểu, cảm ơn Metal.AI</button>
       <button class="btn ghost" type="button" id="successChat">Nhắn tiếp với An</button>
     </div>
     <p class="success-note">Trong lúc chờ liên hệ, bạn có thể tiếp tục trải nghiệm các công cụ demo ở đầu trang trên sản phẩm của mình.</p>
@@ -2891,7 +2903,7 @@ function openSuccessPopup(info){
   successOverlay.classList.add('open');
   successOverlay.setAttribute('aria-hidden','false');
   document.body.style.overflow='hidden';
-  var okBtn=document.getElementById('successOk');
+  var okBtn=document.getElementById('successZalo')||document.getElementById('successOk');
   if(okBtn) setTimeout(function(){ okBtn.focus(); }, reduce?10:80);
 }
 function closeSuccessPopup(){

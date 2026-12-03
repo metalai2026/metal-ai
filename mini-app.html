@@ -1322,7 +1322,7 @@ footer::before{background:var(--line2);box-shadow:none;height:1px}
             <!-- CALENDAR FORM -->
             <div class="tool-pane" data-pane="calendar" hidden>
               <h3>AI lên lịch content 7 ngày</h3>
-              <p class="hint">Hết cảnh mỗi sáng ngồi nghĩ “hôm nay đăng gì”. AI xếp sẵn 7 ngày theo đúng mục tiêu của shop.</p>
+              <p class="hint">Hết cảnh mỗi sáng ngồi nghĩ “hôm nay đăng gì”. AI xếp sẵn 7 ngày theo đúng mục tiêu và đúng ngành hàng của shop — mỗi sản phẩm một tuyến nội dung riêng, không sản phẩm nào trùng sản phẩm nào.</p>
               <div class="field">
                 <label for="cProduct">Sản phẩm / dịch vụ chính *</label>
                 <input id="cProduct" type="text" placeholder="VD: Serum dưỡng da ban đêm" autocomplete="off">
@@ -2756,65 +2756,272 @@ function runInbox(){
 document.getElementById('btnInbox').addEventListener('click',runInbox);
 
 /* ================= TOOL 3: CALENDAR ================= */
-var CAL={
-  sales:[
-    ['Thứ 2','Bài nỗi đau của khách','Bài viết + ảnh sản phẩm','Khách của bạn đang mất bao lâu mỗi ngày vì chưa có {P}?','Comment TƯ VẤN để được tư vấn miễn phí'],
-    ['Thứ 3','Giới thiệu {P} chi tiết','Video ngắn 30–45 giây','3 điều về {P} mà chỉ người đã dùng mới biết','Inbox để nhận báo giá hôm nay'],
-    ['Thứ 4','Feedback / khách thật','Ảnh + trích dẫn khách hàng','Khách nói gì sau khi dùng {P}? (dùng feedback thật của shop)','Đặt hàng qua inbox, số lượng đợt này có hạn'],
-    ['Thứ 5','So sánh & giải đáp thắc mắc','Bài hỏi — đáp','Hỏi đáp thật: 5 câu khách hỏi nhiều nhất về {P}','Comment câu hỏi của bạn, shop trả lời ngay dưới bài'],
-    ['Thứ 6','Ưu đãi cuối tuần','Bài bán hàng + ảnh ưu đãi','Cuối tuần này {P} có gì khác? (điền ưu đãi thật của shop)','Chốt đơn trước Chủ nhật để giữ ưu đãi'],
-    ['Thứ 7','Livestream / video trải nghiệm thật','Live hoặc video dài','Dùng thử {P} trực tiếp — xem tận mắt trước khi mua','Comment trong live để được tư vấn trực tiếp'],
-    ['Chủ nhật','Tổng kết tuần + nhắc deal','Bài viết nhẹ + ảnh','Tuần này khách chọn {P} vì lý do nào nhất?','Nhắn inbox giữ suất ưu đãi tuần mới']
-  ],
-  engage:[
-    ['Thứ 2','Câu hỏi mở đầu tuần','Bài tương tác','Đầu tuần của bạn thế nào — chọn 1 đáp án về thói quen liên quan tới {P}','Comment đáp án của bạn'],
-    ['Thứ 3','Mẹo / kiến thức hữu ích','Video ngắn hoặc carousel','1 mẹo nhỏ giúp bạn dùng sản phẩm ngành này tốt hơn hẳn','Lưu bài lại để dùng khi cần'],
-    ['Thứ 4','Hậu trường shop','Ảnh / video hậu trường','Một ngày chuẩn bị {P} ở shop diễn ra như thế nào?','Thả tim nếu bạn thích xem hậu trường'],
-    ['Thứ 5','Khách chọn bên nào?','Bài bình chọn 2 lựa chọn','Nếu phải chọn 1 trong 2 phiên bản của {P}, bạn chọn bên nào?','Comment A hoặc B'],
-    ['Thứ 6','Chia sẻ trải nghiệm khách','Bài kể chuyện','Câu chuyện thật: khách đã thay đổi thế nào sau khi dùng {P}','Chia sẻ bài nếu bạn thấy giống trường hợp của mình'],
-    ['Thứ 7','Mini game nhẹ','Bài tương tác','Đoán đúng chi tiết này về {P}, shop tặng quà nhỏ cho 3 bạn nhanh nhất','Comment đáp án + tag 1 người bạn'],
-    ['Chủ nhật','Hỏi đáp cộng đồng','Bài Q&A','Bạn thắc mắc gì về {P}, cứ hỏi — shop trả lời hết dưới comment','Để lại câu hỏi của bạn']
-  ],
-  launch:[
-    ['Thứ 2','Teaser ra mắt','Ảnh úp mở / video 15 giây','Một thứ mới sắp có mặt tại shop — bạn đoán được là gì không?','Comment dự đoán của bạn'],
-    ['Thứ 3','Hé lộ vấn đề sản phẩm giải quyết','Bài viết','Vấn đề này bao lâu nay chưa ai giải quyết tử tế — cho tới tuần này','Theo dõi page để xem ngày ra mắt'],
-    ['Thứ 4','Hé lộ chi tiết đầu tiên của {P}','Ảnh cận cảnh','Chi tiết đầu tiên của {P}: đây là phần shop tâm đắc nhất','Comment cảm nhận đầu tiên của bạn'],
-    ['Thứ 5','Mở đăng ký sớm','Bài đăng ký','Danh sách chờ {P} chính thức mở — suất sớm có ưu đãi riêng','Comment ĐĂNG KÝ để vào danh sách chờ'],
-    ['Thứ 6','Ngày ra mắt {P}','Bài bán hàng + video','{P} chính thức ra mắt hôm nay — đầy đủ thông tin trong bài này','Inbox chốt đơn trong ngày ra mắt để giữ ưu đãi'],
-    ['Thứ 7','Feedback những khách đầu tiên','Ảnh + trích dẫn','Những khách đầu tiên nói gì về {P}? (cập nhật feedback thật)','Đặt hàng qua inbox'],
-    ['Chủ nhật','Tổng kết tuần ra mắt + FAQ','Bài hỏi — đáp','Giải đáp toàn bộ thắc mắc về {P} sau tuần ra mắt','Comment câu hỏi còn lại của bạn']
-  ]
+/* Tuyến nội dung 7 ngày RIÊNG cho từng ngành hàng và từng sản phẩm.
+   Mỗi ngành có bộ dữ liệu riêng (nỗi đau khách, lợi ích, bối cảnh dùng, mẹo,
+   FAQ, hậu trường...) viết theo đúng ngôn ngữ của ngành đó. Tên sản phẩm được
+   băm thành hạt giống chọn biến thể + xoay vòng dữ liệu theo từng ngày, nên
+   2 sản phẩm khác nhau — kể cả cùng ngành — không còn ra cùng một lịch nữa. */
+function calHash(s){ var h=2166136261; for(var i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619); } return h>>>0; }
+function calFill(tpl,ctx){ return tpl.replace(/\{(\w+)\}/g,function(m,k){ return ctx[k]!=null?ctx[k]:m; }); }
+function calCap(s){ return s?s.charAt(0).toUpperCase()+s.slice(1):s; }
+var CAL_TIME_DEFAULT=['19:30','11:30','20:00','12:00','19:00','20:30','09:00'];
+var CAL_IND={
+'Thời trang':{
+  pains:['mua về mặc không hợp dáng, để trong tủ cả năm không đụng tới','ảnh shop đăng một đằng, chất vải nhận về một nẻo','không biết phối với đồ sẵn có trong tủ thế nào cho đẹp','size mỗi shop một kiểu, đặt online toàn phải đoán mò'],
+  wins:['form lên dáng chuẩn, che khuyết điểm tốt mà vẫn thoải mái','chất vải mát, ít nhăn, mặc cả ngày không khó chịu','dễ phối — mặc đi làm, đi chơi hay đi tiệc đều hợp','được hỗ trợ đổi size nếu chưa vừa, không lo mua hớ'],
+  scenes:['buổi sáng vội đi làm mà vẫn muốn trông chỉn chu','buổi hẹn cà phê cuối tuần cùng bạn bè','ngày có sự kiện cần nổi bật hơn thường ngày'],
+  tips:['giặt lần đầu bằng nước lạnh và lộn trái để giữ màu bền hơn','treo lên móc ngay sau khi giặt thay vì để vò trong chậu','phối cùng một món phụ kiện cùng tông để tổng thể liền mạch'],
+  mistake:'chọn size theo cảm tính thay vì đo số đo thật của mình',
+  persona:'các bạn nữ đi làm và sinh viên thích mặc đẹp mà không tốn nhiều thời gian nghĩ phối đồ',
+  cmpA:'bản basic dễ mặc, phối đồ gì cũng hợp, dành cho mặc hằng ngày', cmpB:'bản có điểm nhấn nổi bật, dành cho đi tiệc, sự kiện và chụp ảnh',
+  behind:'Buổi sáng, shop kiểm tra từng đường may và ủi phẳng từng chiếc trước khi treo lên kệ. Chiếc nào lỗi chỉ nhỏ cũng được để riêng ra, không bán cho khách.',
+  detail:'đường may ở phần dễ bục nhất được may gia cố hai lớp',
+  tags:'#thoitrang #phoidodep #macdepmoingay',
+  times:['20:00','11:30','20:30','12:00','19:30','20:00','10:00'],
+  faqs:[['{P} mặc có bị nóng không?','Không ạ — chất vải được chọn theo tiêu chí thoáng và nhẹ, mặc cả ngày vẫn dễ chịu. Bạn nhận hàng được kiểm tra chất vải trước khi thanh toán.'],['Em cao 1m55, nặng 52kg thì mặc size nào?','Với số đo này bạn lấy size M là vừa đẹp ạ. Bạn cứ gửi shop chiều cao + cân nặng, shop chốt size chuẩn cho bạn; sai size shop hỗ trợ đổi.'],['{P} có dễ nhăn khi ngồi lâu không?','Vải đã được xử lý hạn chế nhăn, ngồi làm việc cả ngày đứng dậy vẫn giữ form. Treo lên móc ngay sau khi giặt là mặc tiếp được.'],['Mua online lỡ không hợp thì sao?','Bạn liên hệ shop trong 3 ngày đầu, shop hỗ trợ đổi mẫu hoặc đổi size theo đúng chính sách đã tư vấn lúc mua ạ.']]},
+'Mỹ phẩm & Spa':{
+  pains:['da kích ứng, nổi mụn sau mỗi lần đổi sản phẩm mới','mua theo review trên mạng nhưng không hợp cơ địa của mình','dùng mãi không thấy cải thiện mà không biết mình sai ở bước nào','sợ mua phải hàng giả, hàng trộn khi đặt online'],
+  wins:['thành phần lành tính, hợp cả với làn da nhạy cảm','có hướng dẫn routine theo đúng tình trạng da của từng khách','hiệu quả thấy rõ sau 2–3 tuần dùng đều đặn','nguồn gốc rõ ràng, kiểm tra được ngay khi nhận hàng'],
+  scenes:['buổi tối sau một ngày dài, làn da cần được phục hồi','buổi sáng trước khi ra ngoài, cần một lớp nền mịn và bền','những ngày da “xuống cấp” vì thức khuya và stress'],
+  tips:['test thử lên vùng da nhỏ sau tai 24 giờ trước khi dùng toàn mặt','dùng đều đặn sáng – tối, đừng ngắt quãng giữa chừng rồi vội kết luận','bôi kem chống nắng ban ngày để bảo vệ thành quả dưỡng da ban đêm'],
+  mistake:'đổi sản phẩm liên tục khi chưa dùng đủ thời gian tối thiểu để da kịp đáp ứng',
+  persona:'chị em 22–40 tuổi đang chăm da nghiêm túc nhưng bận rộn',
+  cmpA:'routine tối giản 2 bước cho người bận rộn', cmpB:'routine đầy đủ nhiều bước cho người chăm da kỹ',
+  behind:'Mỗi sáng, shop kiểm tra hạn dùng và niêm phong của từng hộp trước khi xếp lên kệ. Hàng cận date được tách riêng xử lý, không bao giờ giao tới tay khách.',
+  detail:'tem niêm phong có mã kiểm tra riêng trên từng hộp',
+  tags:'#skincare #chamsocda #dadep',
+  times:['21:00','11:30','20:30','12:00','20:00','21:30','09:30'],
+  faqs:[['Da em nhạy cảm dùng {P} được không?','Được ạ — {P} thiên về thành phần lành tính. Lần đầu bạn test thử lên vùng da nhỏ sau tai 24 giờ, da êm rồi hãy dùng toàn mặt nhé.'],['Dùng bao lâu thì thấy hiệu quả?','Thông thường 2–3 tuần dùng đều sáng – tối là thấy da thay đổi rõ. Shop gửi kèm routine theo đúng tình trạng da của bạn.'],['{P} dùng chung với sản phẩm khác được không?','Được ạ — bạn gửi shop ảnh các sản phẩm đang dùng, shop xếp thứ tự dùng cho bạn để không bị chồng chéo hoạt chất.'],['Hàng có chính hãng không?','Có ạ — nguồn gốc rõ ràng, bạn kiểm tra tem và mã trên sản phẩm ngay khi nhận hàng.']]},
+'Chăn ga gối đệm':{
+  pains:['nằm nóng lưng, giữa đêm tỉnh giấc vì hầm bí','vải xù lông, phai màu chỉ sau vài lần giặt','kích thước không khớp đệm, góc ga cứ tuột ra suốt đêm','mùi vải mới khó chịu, giặt mãi vẫn không hết'],
+  wins:['vải thoáng mát, nằm mát lưng suốt cả đêm','đường may chắc chắn, giặt nhiều lần vẫn giữ form','đủ size chuẩn cho đệm 1m6 / 1m8 / 2m, bo chun ôm sát không tuột góc','màu nhuộm bền, càng giặt vải càng mềm'],
+  scenes:['giấc ngủ trưa cuối tuần cần thật sự được nghỉ ngơi','phòng ngủ của vợ chồng mới cưới đang setup từ con số 0','phòng của bé cần vải mềm, thoáng và an toàn cho da'],
+  tips:['giặt riêng lần đầu bằng nước lạnh để giữ màu bền nhất','phơi nơi thoáng gió, tránh nắng gắt trực tiếp làm bạc màu','thay ga 1–2 tuần một lần để da luôn dễ chịu khi ngủ'],
+  mistake:'chọn ga theo màu đẹp mà quên kiểm tra chiều cao của đệm',
+  persona:'các gia đình trẻ và chị em thích chăm chút phòng ngủ',
+  cmpA:'tông màu trơn tối giản, dễ phối với mọi phòng ngủ', cmpB:'họa tiết nổi bật, làm điểm nhấn cho cả căn phòng',
+  behind:'Trước khi đóng gói, shop trải phẳng từng bộ ra và kiểm tra đường may cùng độ đều màu dưới ánh sáng trắng. Bộ nào lệch tông là để lại, không gửi đi.',
+  detail:'bo chun 4 góc được may thêm dây cố định chống tuột',
+  tags:'#changagoi #phongngudep #ngungon',
+  times:['20:30','11:30','21:00','12:00','19:30','20:00','09:00'],
+  faqs:[['{P} nằm có mát không, em hay nóng lưng?','Mát ạ — đây là điểm khách khen nhiều nhất. Vải thoáng khí, nằm lâu không hầm lưng, hợp cả phòng không có điều hòa.'],['Đệm nhà em cao 25cm thì dùng size nào?','Bạn chọn size theo kích thước đệm (1m6 / 1m8 / 2m), phần bo chun ôm được đệm cao tới 30cm, không lo tuột góc ạ.'],['Giặt máy có bị xù lông, phai màu không?','Không ạ nếu giặt đúng cách: lộn trái, giặt nhẹ, phơi thoáng gió. Vải càng giặt càng mềm, màu giữ bền.'],['Một bộ gồm những gì?','Một bộ gồm ga, 2 vỏ gối nằm và vỏ chăn tùy mẫu — bạn inbox mẫu đang thích, shop báo đúng cấu hình của mẫu đó ạ.']]},
+'Đồ ăn & Đồ uống':{
+  pains:['đặt về ăn không giống quảng cáo, đồ nguội và ỉu','lo nguồn nguyên liệu không sạch mà không cách nào kiểm chứng','giờ cao điểm chờ quá lâu, đói bụng mà chưa có đồ ăn','ăn hoài một món vì không biết đổi vị gì cho đỡ ngán'],
+  wins:['làm mới trong ngày, không bán đồ để qua đêm','nguyên liệu có nguồn gốc rõ ràng, chọn tươi mỗi sáng','đóng gói giữ nhiệt, giao tới nơi vẫn còn nóng hổi','vị nêm theo khẩu vị số đông, dặn nhạt hay đậm đều làm được'],
+  scenes:['bữa trưa văn phòng cần nhanh mà vẫn phải ngon','buổi tối cả nhà lười nấu nhưng vẫn muốn ăn tử tế','dịp tụ tập bạn bè cuối tuần cần món “đinh” cho cả bàn'],
+  tips:['hâm lại 2 phút bằng nồi chiên hoặc lò vi sóng là ngon như mới','đặt trước giờ cao điểm khoảng 20 phút để khỏi phải chờ','phần ăn không hết để ngăn mát và dùng trong ngày để giữ trọn vị'],
+  mistake:'để đồ ăn nguội hẳn rồi mới ăn, làm mất đúng vị ngon nhất của món',
+  persona:'dân văn phòng và các gia đình trẻ bận rộn',
+  cmpA:'vị truyền thống quen thuộc, ăn bao nhiêu lần cũng không ngán', cmpB:'vị biến tấu mới lạ, dành cho người thích thử cái mới',
+  behind:'4 giờ sáng shop đã có mặt để chọn nguyên liệu tươi trong ngày. Nguyên liệu nào không đạt là trả lại ngay tại chỗ, dù hôm đó phải bán ít đi.',
+  detail:'hộp được lót thêm lớp giữ nhiệt riêng, mở ra là thấy hơi nóng bốc lên',
+  tags:'#doanngon #anuong #monngonmoingay',
+  times:['11:00','17:30','11:30','17:00','11:00','18:00','10:30'],
+  faqs:[['{P} có phải đồ làm sẵn để qua ngày không?','Không ạ — shop làm mới trong ngày, hết là nghỉ, không bán đồ để qua đêm.'],['Đặt mấy phần thì được miễn phí ship?','Tùy khu vực ạ — bạn cho shop xin địa chỉ, shop báo phí ship chính xác và gợi ý gộp đơn để được miễn phí ship.'],['Ăn không hết thì bảo quản thế nào?','Bạn để ngăn mát và dùng trong ngày, hâm lại 2 phút bằng lò vi sóng hoặc nồi chiên là ngon như mới ạ.'],['Có nhận đặt số lượng lớn / tiệc không?','Có ạ — bạn đặt trước 1 ngày để shop chuẩn bị nguyên liệu tươi và giao đúng giờ hẹn.']]},
+'Gia dụng':{
+  pains:['đồ gia dụng mua về dùng vài lần là hỏng','dọn dẹp, nấu nướng tốn quá nhiều thời gian mỗi ngày','hàng không đúng công suất, mua về không dùng được vào việc','không có hướng dẫn tiếng Việt, mò mãi không ra cách dùng'],
+  wins:['bền bỉ, dùng hằng ngày nhiều năm vẫn ổn định','tiết kiệm rõ rệt thời gian làm việc nhà mỗi ngày','vận hành đơn giản, ai trong nhà cũng dùng được','bảo hành rõ ràng, có người hỗ trợ ngay khi cần'],
+  scenes:['bữa cơm tối cần nấu nhanh sau giờ làm','buổi cuối tuần tổng vệ sinh cả nhà','căn bếp nhỏ cần đồ gọn mà đa năng'],
+  tips:['vệ sinh ngay sau khi dùng để máy luôn bền và sạch','đọc kỹ mức công suất phù hợp trước khi dùng lần đầu','để máy nơi khô thoáng, tránh ẩm để tuổi thọ cao hơn'],
+  mistake:'dùng sai mức công suất khiến đồ nhanh xuống cấp mà không biết vì sao',
+  persona:'các gia đình và chị em nội trợ muốn nhẹ bớt việc nhà',
+  cmpA:'bản tiêu chuẩn gọn nhẹ, đủ dùng cho gia đình ít người', cmpB:'bản dung lượng lớn, một lần xử lý được nhiều việc cho gia đình đông người',
+  behind:'Mỗi sản phẩm trước khi giao đều được cắm điện chạy thử ngay tại shop. Chiếc nào phát ra tiếng lạ là đổi chiếc khác, không giao kiểu “hên xui”.',
+  detail:'con ốc ở vị trí chịu lực nhất được thay bằng loại chống gỉ',
+  tags:'#giadung #nhacua #songtiennghi',
+  times:['19:30','11:30','20:00','12:00','19:00','20:30','09:00'],
+  faqs:[['{P} dùng có tốn điện không?','Không ạ — công suất được thiết kế cho nhu cầu gia đình, dùng hằng ngày mà hóa đơn điện gần như không đổi. Shop tư vấn đúng mức dùng cho nhà bạn.'],['Sản phẩm có bảo hành không?','Có ạ — bảo hành theo chính sách hãng, lỗi trong thời gian bảo hành shop hỗ trợ xử lý theo đúng cam kết.'],['Nhà em ít người thì dùng bản nào?','Bạn cho shop biết số người trong nhà, shop gợi ý đúng dung lượng — tránh mua bản lớn thừa thãi hoặc bản nhỏ không đủ dùng.'],['Có hướng dẫn sử dụng không?','Có ạ — kèm hướng dẫn tiếng Việt và shop gửi thêm video dùng thực tế để bạn làm theo ngay từ lần đầu.']]},
+'Tài chính & Kế toán':{
+  pains:['sổ sách rối tung, cuối tháng đối chiếu mãi không khớp','sợ sai sót về thuế mà không có ai kiểm tra lại','mất hàng giờ mỗi tuần cho giấy tờ lặp đi lặp lại','không nắm được dòng tiền thật của doanh nghiệp mình'],
+  wins:['sổ sách gọn gàng, cần tra cứu lúc nào cũng ra ngay','có người rà soát trước khi nộp, yên tâm về thuế','tiết kiệm hàng giờ làm giấy tờ mỗi tuần','báo cáo rõ ràng để ra quyết định kinh doanh đúng hơn'],
+  scenes:['kỳ quyết toán cuối quý đang cận kề','shop online doanh thu tăng nhanh, sổ sách theo không kịp','doanh nghiệp mới thành lập cần setup kế toán từ đầu'],
+  tips:['lưu hóa đơn theo tuần thay vì dồn hết tới cuối tháng','chụp lại chứng từ ngay khi phát sinh để khỏi thất lạc','đối chiếu tài khoản ngân hàng mỗi tuần một lần cho khớp số liệu'],
+  mistake:'để dồn chứng từ tới cuối kỳ mới xử lý một thể',
+  persona:'chủ hộ kinh doanh, chủ shop online và doanh nghiệp nhỏ',
+  cmpA:'gói theo tháng linh hoạt cho shop nhỏ mới bắt đầu', cmpB:'gói trọn gói kèm rà soát thuế cho doanh nghiệp đã ổn định',
+  behind:'Đầu ngày, đội ngũ rà lại toàn bộ chứng từ phát sinh hôm trước của từng khách. Con số nào chưa khớp là xử lý ngay trong ngày, không để dồn sang kỳ sau.',
+  detail:'mỗi bộ hồ sơ đều có một trang tóm tắt riêng mà chỉ khách đã dùng dịch vụ mới được nhận',
+  tags:'#ketoan #taichinhdoanhnghiep #kinhdoanhonline',
+  times:['08:00','12:00','17:30','08:30','17:00','09:00','20:00'],
+  faqs:[['Shop em nhỏ, doanh thu chưa cao có cần {P} không?','Càng cần ạ — sổ sách gọn từ khi còn nhỏ thì sau này lớn lên không phải gỡ rối. Gói cho shop nhỏ được thiết kế đúng quy mô, chi phí nhẹ.'],['Em không rành giấy tờ thì có theo được không?','Được ạ — bạn chỉ cần gửi chứng từ phát sinh, phần còn lại đội ngũ xử lý và giải thích lại bằng ngôn ngữ dễ hiểu.'],['Dữ liệu của em có được bảo mật không?','Có ạ — thông tin chỉ dùng cho công việc đã thỏa thuận, không chia sẻ cho bất kỳ bên thứ ba nào.'],['Cuối kỳ có ai rà soát lại trước khi nộp không?','Có ạ — mọi số liệu đều được rà soát một lượt trước khi nộp, hạn chế tối đa sai sót bị phạt.']]},
+'Giáo dục & Đào tạo':{
+  pains:['học nhiều nơi mà vẫn không áp dụng được vào việc thật','không có thời gian học dài hạn vì vừa học vừa làm','học xong không có ai kèm, sai cũng không ai chỉ','sợ khóa học quảng cáo hay mà nội dung rỗng'],
+  wins:['học xong áp dụng được ngay vào công việc và kinh doanh thật','lộ trình rõ ràng theo từng tuần, không học lan man','có người kèm và chữa bài trong suốt khóa học','học online linh hoạt, xem lại bài bất cứ lúc nào'],
+  scenes:['buổi tối sau giờ làm dành 30 phút học thêm kỹ năng mới','lúc chủ shop muốn tự làm marketing thay vì thuê ngoài','khi nhân viên cần nâng cấp kỹ năng để lên vị trí mới'],
+  tips:['học tới đâu thực hành ngay tới đó với case của chính mình','đặt lịch học cố định trong tuần như một cuộc hẹn không hủy','ghi lại câu hỏi phát sinh để hỏi giảng viên ngay buổi sau'],
+  mistake:'học dồn nhiều bài trong một lúc rồi không thực hành bài nào',
+  persona:'người đi làm và chủ shop muốn nâng cấp kỹ năng',
+  cmpA:'học qua bài giảng quay sẵn, tự học theo tốc độ của mình', cmpB:'học có người kèm 1-1 và chữa bài trong suốt khóa',
+  behind:'Trước mỗi buổi học, giảng viên xem lại bài thực hành học viên đã nộp để buổi học đi đúng vào chỗ mọi người đang vướng, không dạy lan man.',
+  detail:'mỗi học viên có một lộ trình cá nhân hóa riêng theo đúng mục tiêu của mình',
+  tags:'#hoctap #nangcapkynang #phattrienbanthan',
+  times:['20:00','12:00','20:30','19:30','20:00','09:00','19:00'],
+  faqs:[['Em đi làm cả ngày thì học {P} có theo kịp không?','Theo kịp ạ — bài học được chia nhỏ, học online lúc rảnh và xem lại được. Lộ trình thiết kế riêng cho người vừa học vừa làm.'],['Học xong có áp dụng được vào việc thật không?','Đó là tiêu chí chính của khóa — mỗi phần đều có bài thực hành trên case thật của chính bạn, không học lý thuyết suông.'],['Có được hỗ trợ khi học không hiểu không?','Có ạ — bạn hỏi trực tiếp trong quá trình học, giảng viên và trợ giảng sẽ phản hồi, chữa bài cho bạn.'],['Học xong có tài liệu xem lại không?','Có ạ — tài liệu và bài giảng được giữ để bạn xem lại bất cứ lúc nào sau khóa.']]},
+'Dịch vụ & Khóa học':{
+  pains:['thuê dịch vụ xong, có vấn đề thì không ai hỗ trợ','báo giá một đằng, làm xong phát sinh một nẻo','không biết tiến độ tới đâu, phải nhắn hỏi liên tục','chất lượng mỗi lần một khác, không ổn định'],
+  wins:['báo giá trọn gói từ đầu, không phát sinh mập mờ','tiến độ rõ ràng, được cập nhật theo từng bước','cam kết hỗ trợ cả sau khi bàn giao','quy trình làm việc bài bản như một đội ngũ riêng'],
+  scenes:['khi doanh nghiệp cần hoàn thiện gấp một hạng mục trong tháng này','lúc shop muốn nâng cấp hình ảnh thương hiệu trước mùa sale','khi cá nhân cần chuyên gia xử lý việc mình không rành'],
+  tips:['trao đổi rõ nhu cầu và kết quả mong muốn ngay từ đầu','thống nhất mốc bàn giao cho từng giai đoạn','giữ một đầu mối liên lạc duy nhất để khỏi rối thông tin'],
+  mistake:'chọn nơi rẻ nhất mà không hỏi rõ phạm vi công việc gồm những gì',
+  persona:'chủ doanh nghiệp nhỏ và cá nhân bận rộn cần thuê ngoài',
+  cmpA:'gói cơ bản, xử lý gọn việc đang cần trước mắt', cmpB:'gói đồng hành dài hạn, có đội ngũ theo sát trong nhiều tháng',
+  behind:'Mỗi dự án đều có bảng tiến độ cập nhật hằng ngày. Khách mở ra là thấy việc đang ở bước nào, ai phụ trách và khi nào hoàn thành.',
+  detail:'bản báo cáo tiến độ có kèm ảnh chụp thực tế của từng giai đoạn',
+  tags:'#dichvuuytin #giaiphapdoanhnghiep #donghanh',
+  times:['09:00','12:00','17:30','09:30','17:00','10:00','20:00'],
+  faqs:[['Báo giá của {P} có phát sinh thêm không?','Không ạ — báo giá trọn gói theo đúng phạm vi đã thống nhất từ đầu; phát sinh nếu có phải được bạn đồng ý trước.'],['Làm bao lâu thì xong?','Tùy hạng mục ạ — ngay khi trao đổi, shop báo mốc bàn giao cụ thể cho từng giai đoạn để bạn chủ động sắp xếp.'],['Trong lúc làm em có nắm được tiến độ không?','Có ạ — tiến độ được cập nhật theo từng mốc, bạn không phải nhắn hỏi mới biết việc đang tới đâu.'],['Bàn giao xong có còn hỗ trợ không?','Có ạ — sau bàn giao vẫn có hỗ trợ theo đúng cam kết, không phải giao xong là hết trách nhiệm.']]},
+'Khác':{
+  pains:['mua phải sản phẩm không đúng như kỳ vọng ban đầu','không được tư vấn kỹ trước khi quyết định mua','sau khi mua có vấn đề mà không biết tìm ai để xử lý','giá cả mỗi nơi một khác, rất khó so sánh'],
+  wins:['được tư vấn đúng nhu cầu trước khi chốt','thông tin sản phẩm minh bạch, kiểm chứng được','hỗ trợ rõ ràng sau khi mua, liên hệ là có người trả lời','khách cũ quay lại và giới thiệu người quen liên tục'],
+  scenes:['lần đầu tìm mua và còn nhiều phân vân','khi mua để dùng lâu dài nên cần chọn thật kỹ','lúc mua tặng người thân, cần một nơi uy tín'],
+  tips:['hỏi kỹ nơi bán về cách dùng ngay tại thời điểm mua','giữ lại thông tin đơn hàng để được hỗ trợ nhanh nhất','dùng đúng hướng dẫn trong những lần đầu tiên'],
+  mistake:'quyết định vội chỉ vì giá rẻ mà chưa hỏi kỹ thông tin',
+  persona:'khách hàng đang tìm một nơi mua uy tín để dùng lâu dài',
+  cmpA:'phiên bản tiêu chuẩn, đáp ứng tốt nhu cầu cơ bản', cmpB:'phiên bản đầy đủ tính năng, dành cho người dùng lâu dài',
+  behind:'Trước khi gửi đi, mỗi đơn đều được kiểm tra lại một lượt từ sản phẩm tới đóng gói. Đơn nào chưa đạt chuẩn là làm lại từ đầu.',
+  detail:'tem kiểm tra chất lượng có chữ ký của người đóng gói',
+  tags:'#muasamuytin #shopuytin',
+  times:CAL_TIME_DEFAULT,
+  faqs:[['{P} có đúng như mô tả không?','Đúng ạ — thông tin shop đăng là thông tin thật của sản phẩm, bạn được kiểm tra khi nhận hàng.'],['Giá đã gồm những gì?','Giá niêm yết kèm đầy đủ hỗ trợ sau bán hàng của shop, không có chi phí ẩn. Bạn inbox để shop báo giá chính xác theo nhu cầu của bạn.'],['Ship bao lâu?','Shop giao toàn quốc, thường 2–4 ngày tùy khu vực. Bạn cho shop xin tỉnh/thành, shop báo thời gian chính xác.'],['Sau khi mua có được hỗ trợ không?','Có ạ — có vấn đề cứ liên hệ shop, shop xử lý theo đúng chính sách đã tư vấn lúc mua.']]}
 };
-var CAL_TIME=['19:30','11:30','20:00','12:00','19:00','20:30','09:00'];
-var CAL_FULL={
-  sales:[
-    '😩 {P} — GIẢI PHÁP CHO NỖI ĐAU MÀ KHÁCH CỦA BẠN ĐANG GẶNG MỖI NGÀY\n\nBạn có từng rơi vào cảnh: cần dùng thì không có sẵn, mua vội ở nơi khác thì chất lượng không như ý, tiền mất mà việc vẫn dở dang?\n\nĐó là lý do shop mang {P} về và giữ bán liên tục tới hôm nay.\n\n✓ Được chọn lọc kỹ trước khi lên kệ, không bán hàng trôi nổi\n✓ Tư vấn đúng nhu cầu trước khi chốt, không ép mua\n✓ Hỗ trợ đầy đủ sau bán hàng, có vấn đề là có người xử lý\n\nĐừng để nỗi đau cũ lặp lại thêm một lần nữa chỉ vì chần chừ.\n\n👉 Comment "TƯ VẤN" ngay dưới bài này, shop tư vấn miễn phí và báo giá chi tiết cho bạn trong hôm nay.\n\n#shoponline #muasamthongminh',
-    '🎥 3 ĐIỀU VỀ {P} MÀ CHỈ NGƯỜI ĐÃ DÙNG MỚI BIẾT\n\nĐiều 1: Nhìn bên ngoài thì đơn giản, nhưng chất lượng nằm ở chi tiết mà ảnh chụp thường không thấy hết — phải cầm tận tay mới rõ.\n\nĐiều 2: Dùng đúng cách ngay từ đầu sẽ bền và hiệu quả hơn hẳn. Khách của shop đều được hướng dẫn kỹ phần này khi mua.\n\nĐiều 3: Đây là mặt hàng khách quay lại mua lần 2 và giới thiệu người quen nhiều nhất tại shop trong thời gian qua.\n\nVideo hôm nay shop quay cận cảnh từng chi tiết để bạn xem trước khi quyết định — xem hết video để thấy rõ nhất nhé.\n\n👉 Cần báo giá hôm nay, inbox cho shop kèm mẫu bạn đang quan tâm, shop trả lời ngay.\n\n#reviewthat #trainghiemthat',
-    '💬 KHÁCH NÓI GÌ SAU KHI DÙNG {P}?\n\nBài này shop không tự khen sản phẩm của mình nữa — để khách đã mua nói thay:\n\n"Ban đầu mình cũng phân vân như mọi người, dùng rồi mới thấy đáng tiền." (trích feedback thật của khách — shop thay bằng feedback thật của bạn khi đăng)\n\nLý do khách chọn {P} ở shop thường chỉ gói trong 3 ý:\n✓ Đúng như tư vấn, nhận hàng không bị "khác xa ảnh"\n✓ Có vấn đề là được hỗ trợ nhanh, không bị bỏ mặc\n✓ Giá đi cùng chất lượng, không phải rẻ nhất nhưng đáng nhất\n\n👉 Đặt hàng qua inbox ngay hôm nay — số lượng đợt này có hạn, shop ưu tiên khách nhắn trước.\n\n#feedbackkhachhang #khachthatviecthat',
-    '❓ 5 CÂU HỎI KHÁCH HỎI NHIỀU NHẤT VỀ {P} — SHOP TRẢ LỜI HẾT TRONG BÀI NÀY\n\n1. {P} có đúng như hình không?\n→ Có. Ảnh shop đăng là ảnh thật của sản phẩm, nhận hàng bạn được kiểm tra trước.\n\n2. Giá đã là tốt nhất chưa?\n→ Đây là giá niêm yết kèm đầy đủ hỗ trợ sau bán hàng của shop, không phát sinh thêm chi phí ẩn.\n\n3. Ship bao lâu?\n→ Shop giao toàn quốc, thường 2–4 ngày tùy khu vực. Bạn cho shop xin tỉnh/thành, shop báo thời gian chính xác.\n\n4. Nhận hàng không ưng thì sao?\n→ Liên hệ shop ngay khi nhận, shop hỗ trợ xử lý theo đúng chính sách đã tư vấn lúc mua.\n\n5. Mua lần đầu có được tư vấn kỹ không?\n→ Có, shop tư vấn theo đúng nhu cầu của bạn trước khi chốt đơn.\n\n👉 Còn câu nào chưa rõ, comment ngay dưới bài — shop trả lời hết trong hôm nay.\n\n#hoidap #tuvanthat',
-    '🔥 CUỐI TUẦN NÀY, {P} CÓ GÌ KHÁC?\n\nCuối tuần là lúc khách của shop chốt đơn nhiều nhất — vì có thời gian xem kỹ, hỏi kỹ và so sánh kỹ.\n\n{P} tại shop cuối tuần này:\n✓ Hàng có sẵn, chốt là đóng gói gửi đi ngay\n✓ Được tư vấn 1-1 để chọn đúng mẫu phù hợp nhất\n✓ Ưu đãi của đợt này vẫn đang áp dụng (bạn điền ưu đãi thật của shop vào đây khi đăng)\n\nShop nói thẳng: ưu đãi theo đợt, hết đợt là về giá thường, shop không giữ suất cho khách nhắn muộn được.\n\n👉 Chốt đơn trước Chủ nhật để giữ ưu đãi — inbox cho shop ngay bây giờ nhé.\n\n#dealcuoituan #muangaykeolo',
-    '🔴 HÔM NAY SHOP DÙNG THỬ {P} TRỰC TIẾP — XEM TẬN MẮT TRƯỚC KHI MUA\n\nMua online sợ nhất là "ảnh một đằng, hàng một nẻo". Nên hôm nay shop lên live / quay video dài dùng thử {P} trực tiếp, không cắt ghép phần quan trọng:\n\n• Mở hộp và kiểm tra chi tiết ngay trên sóng\n• Dùng thử thực tế để bạn thấy đúng hiệu quả thật\n• Trả lời trực tiếp mọi câu hỏi về giá, cách dùng và chính sách của shop\n\nBạn đang phân vân điểm nào về {P}, vào xem là rõ nhất — thật hơn mọi lời quảng cáo.\n\n👉 Comment ngay trong live / dưới video để được tư vấn trực tiếp và giữ ưu đãi dành cho khách xem hôm nay.\n\n#livethat #dungthuthat',
-    '🌿 TỔNG KẾT TUẦN: KHÁCH CHỌN {P} VÌ LÝ DO NÀO NHẤT?\n\nMột tuần nữa trôi qua, shop ngồi tổng kết lại lý do khách chốt {P} nhiều nhất — và câu trả lời lặp lại nhiều nhất là: "được tư vấn kỹ và yên tâm sau khi mua".\n\nSản phẩm tốt là điều kiện cần, nhưng thứ giữ khách ở lại là cách shop đồng hành sau khi nhận hàng. Đó là điều shop cam kết giữ nguyên trong tuần mới:\n\n✓ Tư vấn đúng nhu cầu, không bán bằng mọi giá\n✓ Hàng đúng như mô tả, kiểm tra được khi nhận\n✓ Hỗ trợ sau bán hàng rõ ràng, liên hệ là có người trả lời\n\n👉 Tuần mới shop vẫn giữ một số suất ưu đãi cho khách nhắn sớm — inbox cho shop để giữ suất của bạn nhé.\n\n#tongkettuan #camonkhachhang'
-  ],
-  engage:[
-    '🌞 ĐẦU TUẦN CỦA BẠN THẾ NÀO?\n\nThứ 2 rồi — shop mở hàng tuần mới bằng một câu hỏi nhỏ cho vui nhà vui cửa:\n\nTrong tuần vừa rồi, điều khiến bạn đau đầu nhất liên quan tới {P} là gì?\n\nA. Chưa tìm được nơi mua uy tín\nB. Giá mỗi nơi một kiểu, không biết tin ai\nC. Mua rồi nhưng dùng chưa hiệu quả\nD. Chưa có thời gian tìm hiểu kỹ\n\nMỗi đáp án shop đều gặp ở khách của mình mỗi ngày — và mỗi trường hợp lại có cách xử lý khác nhau.\n\n👉 Comment đáp án của bạn (A / B / C / D) nhé, shop đọc hết và trả lời từng bạn. Biết đâu câu trả lời của shop đúng ngay vấn đề bạn đang gặp.\n\n#dautuan #tuongtac',
-    '💡 1 MẸO NHỎ GIÚP BẠN DÙNG SẢN PHẨM NGÀNH NÀY TỐT HƠN HẲN\n\nRất nhiều khách dùng sản phẩm một thời gian rồi than "sao không hiệu quả như người ta" — mà lỗi thường nằm ở một thói quen rất nhỏ ngay từ đầu.\n\nMẹo hôm nay của shop:\n✓ Đừng dùng theo cảm tính — hãy bắt đầu đúng hướng dẫn cơ bản nhất trong vài lần đầu\n✓ Kiên trì đủ thời gian tối thiểu trước khi kết luận hiệu quả\n✓ Khi thấy chưa ổn, hỏi lại nơi bán trước khi bỏ dở — đa số trường hợp chỉ sai một bước nhỏ\n\nVới {P}, shop luôn dặn khách 3 điều này khi mua, và đó là lý do khách của shop ít khi "mua về để đó".\n\n👉 Lưu bài này lại để dùng khi cần, và chia sẻ cho người quen đang dùng sai cách nhé.\n\n#meohay #kienthuc',
-    '🎬 MỘT NGÀY CHUẨN BỊ {P} Ở SHOP DIỄN RA NHƯ THẾ NÀO?\n\nKhách chỉ thấy sản phẩm khi nó đã đẹp đẽ trên kệ. Còn đây là phần ít ai thấy:\n\nBuổi sáng: kiểm tra lại toàn bộ hàng về, loại bỏ ngay những sản phẩm không đạt chuẩn — dù chỉ là lỗi nhỏ.\nBuổi trưa: đóng gói từng đơn, kiểm tra lần cuối trước khi dán tem gửi đi.\nBuổi chiều: trả lời inbox, tư vấn cho khách đang phân vân — có khách hỏi 3 ngày mới chốt, shop vẫn tư vấn như ngày đầu.\n\nShop tin một điều: khách cảm nhận được sự kỹ lưỡng đó khi mở hộp hàng ra.\n\n👉 Thả tim nếu bạn thích xem hậu trường kiểu này, shop sẽ quay thường xuyên hơn.\n\n#hậutruong #motngaycuashop',
-    '🤔 NẾU PHẢI CHỌN 1 TRONG 2, BẠN CHỌN BÊN NÀO?\n\nHôm nay shop nhờ bạn làm "giám khảo" giúp một việc:\n\n{P} hiện có 2 phiên bản mà khách của shop đang chia làm hai phe rõ rệt:\n\n🅰 Phiên bản A — thiên về sự tiện lợi, dùng nhanh, hợp người bận rộn\n🅱 Phiên bản B — thiên về trải nghiệm đầy đủ, hợp người thích chăm chút từng chi tiết\n\nKhông có đáp án đúng — chỉ có đáp án hợp với bạn. Kết quả bình chọn hôm nay cũng giúp shop quyết định nhập mạnh phiên bản nào trong đợt tới.\n\n👉 Comment A hoặc B và nói thêm một câu lý do của bạn nhé — shop đọc hết!\n\n#binhchon #bạnchọnbênnào',
-    '📖 CÂU CHUYỆN THẬT: KHÁCH ĐÃ THAY ĐỔI THẾ NÀO SAU KHI DÙNG {P}\n\nShop kể lại câu chuyện này với sự đồng ý của khách (bạn thay tên và chi tiết bằng câu chuyện khách thật của shop khi đăng nhé).\n\nNgày đầu nhắn cho shop, bạn ấy chỉ hỏi đúng một câu: "Em phân vân lâu rồi, sợ mua về lại không dùng được như lần trước".\n\nShop không vội chốt đơn. Shop hỏi kỹ nhu cầu, tư vấn đúng phiên bản phù hợp, và dặn cách dùng trong những ngày đầu.\n\nHai tuần sau, bạn ấy nhắn lại: lần này thì dùng đều, và điều bạn ấy hài lòng nhất không phải sản phẩm — mà là "có người đồng hành trong lúc dùng".\n\n👉 Nếu bạn thấy câu chuyện này giống trường hợp của mình, chia sẻ bài viết này — và cứ nhắn cho shop, shop tư vấn kỹ như vậy cho bạn.\n\n#cauchuyenthat #khachhang',
-    '🎁 MINI GAME NHẸ CUỐI TUẦN — ĐOÁN ĐÚNG CÓ QUÀ\n\nThử tài tinh mắt của bạn với {P} nhé:\n\nTrong ảnh bài viết này, có MỘT chi tiết mà chỉ khách đã mua {P} ở shop mới nhận ra ngay. Bạn đoán đó là chi tiết gì?\n\n🎁 Shop tặng quà nhỏ cho 3 bạn comment đáp án đúng và nhanh nhất.\n⏰ Công bố kết quả vào tối Chủ nhật ngay dưới bài này.\n\nGợi ý nhỏ: hãy nhìn vào phần mà shop luôn kiểm tra kỹ nhất trước khi gửi hàng cho khách.\n\n👉 Comment đáp án của bạn + tag 1 người bạn vào chơi cùng cho vui nhé!\n\n#minigame #cuoituanvui',
-    '🙋 HỎI ĐÁP CỘNG ĐỒNG — BẠN THẮC MẮC GÌ VỀ {P}, CỨ HỎI\n\nChủ nhật là ngày shop dành riêng để trả lời cộng đồng:\n\nBất kỳ thắc mắc nào về {P} — giá cả, cách dùng, cách chọn phiên bản, chính sách của shop — bạn cứ để lại dưới comment, shop trả lời hết trong hôm nay, không câu nào bị bỏ sót.\n\nCâu hỏi nào được nhiều bạn quan tâm nhất, tuần tới shop sẽ làm hẳn một bài / video riêng để giải đáp chi tiết.\n\n👉 Để lại câu hỏi của bạn ngay dưới bài này nhé. Hỏi càng cụ thể, shop trả lời càng trúng ý bạn.\n\n#hoidap #congđong'
-  ],
-  launch:[
-    '👀 MỘT THỨ MỚI SẮP CÓ MẶT TẠI SHOP…\n\nShop giữ bí mật này suốt thời gian qua, hôm nay mới dám hé lộ tấm ảnh đầu tiên.\n\nChưa nói được tên, chưa nói được giá — chỉ bật mí một điều: đây là thứ khách của shop hỏi nhiều nhất trong suốt thời gian qua mà shop chưa từng có để bán.\n\nẢnh úp mở trong bài này chứa một gợi ý duy nhất về nó. Bạn tinh mắt có đoán ra được không?\n\n👉 Comment dự đoán của bạn ngay dưới bài — dự đoán đúng và sớm nhất sẽ có quà khi sản phẩm chính thức ra mắt.\n\n#sapramat #comingsoon',
-    '🧩 VẤN ĐỀ NÀY BAO LÂU NAY CHƯA AI GIẢI QUYẾT TỬ TẾ — CHO TỚI TUẦN NÀY\n\nKhách của shop than đi than lại một chuyện: dùng sản phẩm hiện tại thì thiếu một điều quan trọng, mà tìm khắp nơi cũng không có lựa chọn nào giải quyết trọn vẹn.\n\nShop đã ghi lại từng góp ý đó. Và sản phẩm sắp ra mắt của shop được làm ra để giải quyết đúng vấn đề ấy — không thêm thắt những thứ thừa, chỉ tập trung vào điều khách cần nhất.\n\nNgày ra mắt đang rất gần rồi.\n\n👉 Bấm theo dõi page để không bỏ lỡ ngày ra mắt — suất đầu tiên luôn có ưu đãi riêng cho người theo dõi từ đầu.\n\n#sapramat #giaiquyetvande',
-    '✨ HÉ LỘ CHI TIẾT ĐẦU TIÊN CỦA {P}\n\nHôm nay shop chính thức hé lộ chi tiết đầu tiên của {P} — và đây cũng là phần shop tâm đắc nhất trong toàn bộ sản phẩm:\n\nChi tiết này được làm đi làm lại nhiều lần mới đạt đúng ý shop muốn: vừa là điểm khác biệt lớn nhất so với những gì bạn từng thấy trên thị trường, vừa là thứ khách sẽ cảm nhận được ngay trong lần dùng đầu tiên.\n\nẢnh cận cảnh trong bài là hàng thật 100%, không chỉnh sửa để "nịnh mắt".\n\n👉 Comment cảm nhận đầu tiên của bạn về {P} nhé — shop rất muốn nghe ý kiến thật trước ngày ra mắt.\n\n#helo #sanphammoi',
-    '📝 DANH SÁCH CHỜ {P} CHÍNH THỨC MỞ\n\nTin vui cho bạn đã theo dõi từ những ngày úp mở đầu tiên: danh sách chờ {P} chính thức mở từ hôm nay.\n\nVì sao nên vào danh sách chờ?\n✓ Được báo giá và thông tin đầy đủ TRƯỚC ngày mở bán công khai\n✓ Suất sớm có ưu đãi riêng, không áp dụng khi mở bán đại trà\n✓ Được tư vấn 1-1 để chắc chắn {P} hợp với nhu cầu của bạn trước khi quyết định\n\nSố suất sớm có giới hạn theo đúng lượng hàng đợt đầu shop chuẩn bị được.\n\n👉 Comment "ĐĂNG KÝ" ngay dưới bài, shop inbox xác nhận suất chờ cho bạn trong hôm nay.\n\n#danhsachcho #uudaisom',
-    '🚀 {P} CHÍNH THỨC RA MẮT HÔM NAY\n\nNgày bạn chờ đã tới: {P} chính thức có mặt tại shop từ hôm nay.\n\nToàn bộ thông tin bạn cần đều có trong bài này:\n✓ {P} giải quyết đúng vấn đề mà khách của shop than phiền bấy lâu\n✓ Chi tiết sản phẩm đã được hé lộ và kiểm chứng trong suốt tuần qua\n✓ Giá mở bán và ưu đãi ngày ra mắt áp dụng cho khách chốt trong hôm nay\n✓ Cách đặt hàng: inbox cho shop, được tư vấn xác nhận trước khi chốt\n\nĐợt hàng đầu tiên số lượng có hạn — shop ưu tiên theo thứ tự inbox.\n\n👉 Inbox chốt đơn ngay trong ngày ra mắt để giữ ưu đãi của bạn nhé.\n\n#ramat #sanphammoi',
-    '💬 NHỮNG KHÁCH ĐẦU TIÊN NÓI GÌ VỀ {P}?\n\n{P} mới ra mắt được ít ngày, nhưng những phản hồi đầu tiên đã về tới shop (bạn cập nhật feedback thật của khách khi đăng bài này nhé):\n\nĐiểm khách nhắc tới nhiều nhất: đúng như những gì shop hé lộ trong tuần ra mắt — không "quảng cáo một đằng, sản phẩm một nẻo".\n\nShop cảm ơn những khách đầu tiên đã tin tưởng chốt đơn ngay từ đợt mở bán. Phản hồi của các bạn là cơ sở để shop giữ chất lượng ổn định cho các đợt sau.\n\n👉 Đặt hàng qua inbox ngay hôm nay — đợt đầu đang vơi dần, shop sẽ thông báo ngay khi hết hàng đợt này.\n\n#feedback #khachdautien',
-    '📌 TỔNG KẾT TUẦN RA MẮT {P} + GIẢI ĐÁP TOÀN BỘ THẮC MẮC\n\nTuần ra mắt {P} khép lại, shop tổng hợp và trả lời một lần toàn bộ thắc mắc khách hỏi nhiều nhất:\n\n1. {P} khác gì sản phẩm trước đây của shop?\n→ Khác ở đúng chi tiết đã hé lộ trong tuần: giải quyết trọn vẹn vấn đề khách góp ý bấy lâu.\n\n2. Hết đợt đầu thì bao giờ có lại?\n→ Shop đang chuẩn bị đợt tiếp theo, khách inbox giữ chỗ sẽ được báo trước.\n\n3. Mua trong tuần ra mắt có còn ưu đãi không?\n→ Ưu đãi ra mắt chỉ áp dụng trong tuần này; từ tuần sau về chính sách thường.\n\n4. Chưa chắc {P} hợp với mình thì sao?\n→ Cứ inbox, shop tư vấn kỹ theo nhu cầu của bạn trước — hợp mới mua.\n\n👉 Còn câu hỏi nào còn lại, comment dưới bài — shop trả lời hết nhé.\n\n#tongket #faq'
-  ]
+var CAL_DAYNAMES=['Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7','Chủ nhật'];
+var CAL_DAYS={
+sales:[
+ {topic:['Bài nỗi đau của khách','Giải quyết nỗi đau lớn nhất của khách'],format:'Bài viết + ảnh sản phẩm',
+  hook:['Khách của bạn đang khổ vì {pain} — còn bạn thì chưa nói gì về nó?','Mỗi ngày trôi qua, khách của bạn vẫn đang {pain}'],
+  cta:['Comment TƯ VẤN để được tư vấn miễn phí','Inbox để shop tư vấn đúng trường hợp của bạn'],
+  full:['😩 BẠN CÓ ĐANG {painCap}?\n\nĐây là câu shop nghe khách than nhiều nhất trong thời gian qua: {pain}.\n\nNghe thì nhỏ, nhưng nó lặp lại mỗi ngày — tốn thời gian, tốn tiền, mà khó chịu nhất là cảm giác “biết vậy mà vẫn phải chịu”.\n\nĐó là lý do shop chọn {P}:\n✓ {winCap}\n✓ {win2Cap}\n✓ Được tư vấn đúng nhu cầu trước khi chốt, không ép mua\n\n👉 Comment “TƯ VẤN” ngay dưới bài này, shop tư vấn miễn phí và báo giá chi tiết cho bạn trong hôm nay.\n\n{tags}',
+        '⚠️ 3 DẤU HIỆU BẠN ĐANG CẦN {P} NGAY\n\n1. Bạn đang {pain}\n2. Bạn đã thử cách khác nhưng rồi lại quay về vấn đề cũ\n3. Bạn biết mình cần thay đổi mà cứ chần chừ vì chưa tìm được nơi uy tín\n\nNếu đúng từ 2 dấu hiệu trở lên, {P} là thứ shop muốn giới thiệu cho bạn hôm nay:\n✓ {winCap}\n✓ Tư vấn 1-1 theo đúng trường hợp của bạn trước khi quyết định\n✓ Hỗ trợ đầy đủ sau khi mua, có vấn đề là có người xử lý\n\n👉 Inbox cho shop và kể đúng tình trạng của bạn, shop tư vấn thẳng thắn — hợp mới mua, không hợp shop nói luôn.\n\n{tags}']},
+ {topic:['Giới thiệu {P} chi tiết','3 điều ít ai biết về {P}'],format:'Video ngắn 30–45 giây',
+  hook:['3 điều về {P} mà chỉ người đã dùng mới biết','Xem hết 45 giây này trước khi quyết định mua {P}'],
+  cta:'Inbox để nhận báo giá hôm nay',
+  full:['🎥 3 ĐIỀU VỀ {P} MÀ CHỈ NGƯỜI ĐÃ DÙNG MỚI BIẾT\n\nĐiều 1: {win} — chi tiết này ảnh chụp thường không thấy hết, phải trải nghiệm mới rõ.\n\nĐiều 2: {win2}. Đây là điểm khách của shop nhắc lại nhiều nhất khi giới thiệu cho người quen.\n\nĐiều 3: {P} phát huy tốt nhất trong {scene} — đúng khoảnh khắc khách cần nó nhất.\n\nVideo hôm nay shop quay cận cảnh từng chi tiết để bạn xem trước khi quyết định.\n\n👉 Cần báo giá hôm nay, inbox cho shop, shop trả lời ngay.\n\n{tags}',
+        '🔍 CẬN CẢNH {P} — XEM KỸ TRƯỚC KHI MUA\n\nMua online sợ nhất là “ảnh một đằng, hàng một nẻo”, nên hôm nay shop quay cận cảnh {P} không cắt ghép:\n\n• Điểm đầu tiên bạn sẽ thấy: {win}\n• Điểm khách dùng rồi mới để ý: {win2}\n• Và đây là {P} trong {scene} — đúng cách khách của shop đang dùng mỗi ngày\n\nXem hết video, còn thắc mắc gì cứ hỏi, shop trả lời dưới comment.\n\n👉 Inbox để nhận báo giá và ưu đãi hôm nay nhé.\n\n{tags}']},
+ {topic:['Feedback / khách thật','Khách nói gì sau khi dùng {P}?'],format:'Ảnh + trích dẫn khách hàng',
+  hook:['Khách nói gì sau khi dùng {P}? (dùng feedback thật của shop)','Lý do khách quay lại mua {P} lần 2 là gì?'],
+  cta:'Đặt hàng qua inbox, số lượng đợt này có hạn',
+  full:['💬 KHÁCH NÓI GÌ SAU KHI DÙNG {P}?\n\nBài này shop không tự khen sản phẩm của mình nữa — để khách đã mua nói thay:\n\n“Ban đầu mình cũng phân vân vì {pain}. Dùng rồi mới thấy đáng tiền.” (bạn thay bằng feedback thật của khách shop mình khi đăng nhé)\n\nĐiểm khách nhắc tới nhiều nhất về {P}:\n✓ {winCap}\n✓ Đúng như tư vấn, nhận hàng không bị “khác xa ảnh”\n✓ Có vấn đề là được hỗ trợ nhanh, không bị bỏ mặc\n\n👉 Đặt hàng qua inbox ngay hôm nay — shop ưu tiên khách nhắn trước.\n\n{tags}',
+        '⭐ VÌ SAO KHÁCH QUAY LẠI MUA {P} LẦN 2?\n\nKhách mua lần đầu vì tò mò. Khách quay lại lần 2 thì chỉ vì một lý do: lần đầu dùng thấy đúng như shop nói.\n\nVới {P}, điều khách kể lại cho shop nhiều nhất là khoảnh khắc {scene} — và cảm giác yên tâm vì {win}.\n\nĐó cũng là lý do khách cũ là người giới thiệu khách mới cho shop nhiều nhất, chứ không phải quảng cáo.\n\n👉 Bạn muốn được tư vấn như khách cũ của shop? Inbox ngay, shop tư vấn kỹ trước khi bạn quyết định.\n\n{tags}']},
+ {topic:['So sánh & giải đáp thắc mắc','Hỏi đáp thật về {P}'],format:'Bài hỏi — đáp',
+  hook:['Hỏi đáp thật: những câu khách hỏi nhiều nhất về {P}','Toàn bộ thắc mắc về {P}, shop trả lời trong 1 bài'],
+  cta:'Comment câu hỏi của bạn, shop trả lời ngay dưới bài',
+  full:['❓ NHỮNG CÂU HỎI KHÁCH HỎI NHIỀU NHẤT VỀ {P} — SHOP TRẢ LỜI HẾT\n\n{faq}\n\n👉 Còn câu nào chưa rõ, comment ngay dưới bài — shop trả lời hết trong hôm nay.\n\n{tags}',
+        '📌 TRƯỚC KHI MUA {P}, BẠN CẦN BIẾT NHỮNG ĐIỀU NÀY\n\nShop gom lại những điều khách hỏi nhiều nhất trước khi chốt {P}:\n\n{faq}\n\nKhách của shop đa phần là {persona} — nếu bạn cũng vậy, {P} rất đáng để cân nhắc.\n\n👉 Comment câu hỏi riêng của bạn, shop trả lời ngay dưới bài nhé.\n\n{tags}']},
+ {topic:['Ưu đãi cuối tuần','Nhắc đợt ưu đãi sắp khép lại'],format:'Bài bán hàng + ảnh ưu đãi',
+  hook:['Cuối tuần này {P} có gì khác? (điền ưu đãi thật của shop)','Khách chốt {P} nhiều nhất vào cuối tuần — vì lý do này'],
+  cta:'Chốt đơn trước Chủ nhật để giữ ưu đãi',
+  full:['🔥 CUỐI TUẦN NÀY, {P} CÓ GÌ KHÁC?\n\nCuối tuần là lúc khách của shop chốt đơn nhiều nhất — vì có thời gian xem kỹ, hỏi kỹ và so sánh kỹ.\n\n{P} tại shop cuối tuần này:\n✓ Hàng có sẵn, chốt là gửi đi ngay\n✓ {winCap}\n✓ Ưu đãi của đợt này vẫn đang áp dụng (bạn điền ưu đãi thật của shop vào đây khi đăng)\n\nƯu đãi tính theo đợt, hết đợt là về giá thường — shop không giữ suất cho khách nhắn muộn được.\n\n👉 Chốt đơn trước Chủ nhật để giữ ưu đãi — inbox cho shop ngay bây giờ nhé.\n\n{tags}',
+        '⏰ NHẮC NHẸ: ĐỢT ƯU ĐÃI {P} SẮP KHÉP LẠI\n\nShop nói thẳng để bạn khỏi tiếc: ưu đãi hiện tại của {P} chỉ áp dụng trong tuần này.\n\nKhách đang phân vân thường vướng đúng một điều: {pain}. Trong khi đó, thứ khách nhận được khi chốt sớm là:\n✓ {winCap}\n✓ Được tư vấn kỹ và giữ đúng phiên bản phù hợp nhất\n✓ Ưu đãi của đợt này (bạn điền ưu đãi thật của shop vào đây)\n\n👉 Inbox chốt đơn trước Chủ nhật để giữ ưu đãi của bạn nhé.\n\n{tags}']},
+ {topic:['Livestream / video trải nghiệm thật','Dùng thử {P} trực tiếp'],format:'Live hoặc video dài',
+  hook:['Dùng thử {P} trực tiếp — xem tận mắt trước khi mua','Trải nghiệm {P} trong {scene} — không cắt ghép'],
+  cta:'Comment trong live để được tư vấn trực tiếp',
+  full:['🔴 HÔM NAY SHOP DÙNG THỬ {P} TRỰC TIẾP — XEM TẬN MẮT TRƯỚC KHI MUA\n\nHôm nay shop lên live / quay video dài trải nghiệm {P} ngay trong {scene}, không cắt ghép phần quan trọng:\n\n• Trải nghiệm thực tế từ đầu tới cuối để bạn thấy đúng hiệu quả thật\n• Chỉ rõ điểm khách hay bỏ qua: {detail}\n• Trả lời trực tiếp mọi câu hỏi về giá, cách dùng và chính sách của shop\n\nBạn đang phân vân điểm nào về {P}, vào xem là rõ nhất — thật hơn mọi lời quảng cáo.\n\n👉 Comment ngay trong live / dưới video để được tư vấn trực tiếp và giữ ưu đãi dành cho khách xem hôm nay.\n\n{tags}',
+        '🎬 MỘT BUỔI TRẢI NGHIỆM {P} THẬT 100%\n\nKhông kịch bản, không diễn: shop ghi lại trọn vẹn một lần dùng {P} trong {scene} — đúng cách khách của shop vẫn dùng mỗi ngày.\n\nBạn sẽ thấy rõ:\n✓ {winCap} thể hiện thế nào trong thực tế\n✓ Chi tiết {detail}\n✓ Cả những điểm {P} chưa hoàn hảo — shop nói thẳng để bạn cân nhắc đúng\n\nXem xong mà còn phân vân, cứ hỏi, shop trả lời thật.\n\n👉 Comment dưới video để được tư vấn trực tiếp nhé.\n\n{tags}']},
+ {topic:['Tổng kết tuần + nhắc deal','Khép lại tuần cùng {P}'],format:'Bài viết nhẹ + ảnh',
+  hook:['Tuần này khách chọn {P} vì lý do nào nhất?','Bài học lớn nhất tuần này từ khách của shop'],
+  cta:'Nhắn inbox giữ suất ưu đãi tuần mới',
+  full:['🌿 TỔNG KẾT TUẦN: KHÁCH CHỌN {P} VÌ LÝ DO NÀO NHẤT?\n\nMột tuần nữa trôi qua, shop ngồi tổng kết lại lý do khách chốt {P} nhiều nhất — và câu trả lời lặp lại nhiều nhất là: “{win}”.\n\nKhách của shop đa phần là {persona}. Họ không cần lời quảng cáo hay — họ cần một nơi tư vấn đúng và đồng hành sau khi mua. Đó là điều shop cam kết giữ nguyên trong tuần mới:\n\n✓ Tư vấn đúng nhu cầu, không bán bằng mọi giá\n✓ Hàng đúng như mô tả, kiểm tra được khi nhận\n✓ Hỗ trợ sau bán hàng rõ ràng, liên hệ là có người trả lời\n\n👉 Tuần mới shop vẫn giữ một số suất ưu đãi cho khách nhắn sớm — inbox cho shop để giữ suất của bạn nhé.\n\n{tags}',
+        '📅 KHÉP LẠI MỘT TUẦN CÙNG {P}\n\nTuần này, khoảnh khắc shop nhớ nhất là khi một khách cũ quay lại và kể: trước đây bạn ấy từng {pain}, giờ thì mọi chuyện đã khác hẳn.\n\nĐó là lý do shop vẫn làm công việc này mỗi ngày: bán {P} không chỉ là gửi đi một sản phẩm, mà là giải quyết đúng một vấn đề thật của khách.\n\nTuần mới, shop vẫn ở đây:\n✓ Tư vấn kỹ trước khi chốt\n✓ {win2Cap}\n✓ Hỗ trợ tận nơi sau khi mua\n\n👉 Inbox cho shop để giữ suất ưu đãi tuần mới nhé.\n\n{tags}']}
+],
+engage:[
+ {topic:['Câu hỏi mở đầu tuần','Khảo sát nhanh đầu tuần'],format:'Bài tương tác',
+  hook:['Đầu tuần của bạn thế nào — chọn 1 đáp án về thói quen liên quan tới {P}','Khảo sát nhanh đầu tuần: bạn đang ở trường hợp nào?'],
+  cta:'Comment đáp án của bạn',
+  full:['🌞 ĐẦU TUẦN CỦA BẠN THẾ NÀO?\n\nThứ 2 rồi — shop mở hàng tuần mới bằng một câu hỏi nhỏ cho vui nhà vui cửa:\n\nĐiều khiến bạn đau đầu nhất liên quan tới {P} lúc này là gì?\n\nA. {painCap}\nB. {pain2Cap}\nC. Giá mỗi nơi một kiểu, không biết tin ai\nD. Chưa có thời gian tìm hiểu kỹ\n\nMỗi đáp án shop đều gặp ở khách của mình mỗi ngày — và mỗi trường hợp lại có cách xử lý khác nhau.\n\n👉 Comment đáp án của bạn (A / B / C / D) nhé, shop đọc hết và trả lời từng bạn. Biết đâu câu trả lời của shop đúng ngay vấn đề bạn đang gặp.\n\n{tags}',
+        '🗳️ KHẢO SÁT NHANH ĐẦU TUẦN CÙNG SHOP\n\nTuần mới, shop muốn nghe thật từ bạn — người đang quan tâm tới {P}:\n\nHiện tại bạn đang ở trường hợp nào?\n\nA. {painCap}\nB. Đã có lựa chọn tương tự nhưng dùng chưa ưng ý\nC. {pain2Cap}\nD. Mới bắt đầu tìm hiểu, chưa biết bắt đầu từ đâu\n\nKết quả khảo sát này giúp shop lên đúng nội dung bạn cần trong tuần — không đăng bài lan man nữa.\n\n👉 Comment chữ cái của bạn nhé, cuối tuần shop công bố kết quả và trả lời từng trường hợp.\n\n{tags}']},
+ {topic:['Mẹo / kiến thức hữu ích','Sai lầm ai cũng từng mắc'],format:'Video ngắn hoặc carousel',
+  hook:['1 mẹo nhỏ giúp bạn dùng sản phẩm ngành này tốt hơn hẳn','Sai lầm này khiến bạn dùng mãi mà không thấy hiệu quả'],
+  cta:'Lưu bài lại để dùng khi cần',
+  full:['💡 1 MẸO NHỎ GIÚP BẠN DÙNG TỐT HƠN HẲN\n\nRất nhiều khách dùng một thời gian rồi than “sao không hiệu quả như người ta” — mà lỗi thường nằm ở một thói quen rất nhỏ: {mistake}.\n\nMẹo hôm nay của shop:\n✓ {tipCap}\n✓ {tip2Cap}\n✓ Khi thấy chưa ổn, hỏi lại nơi bán trước khi bỏ dở — đa số trường hợp chỉ sai một bước nhỏ\n\nVới {P}, shop luôn dặn khách những điều này khi mua, và đó là lý do khách của shop ít khi “mua về để đó”.\n\n👉 Lưu bài này lại để dùng khi cần, và chia sẻ cho người quen đang dùng sai cách nhé.\n\n{tags}',
+        '🚫 SAI LẦM PHỔ BIẾN NHẤT KHI DÙNG SẢN PHẨM NGÀNH NÀY\n\nSai lầm đó là: {mistake}.\n\nNghe đơn giản vậy thôi mà phần lớn khách của shop đều từng mắc — và chỉ cần sửa đúng một điểm, trải nghiệm khác hẳn:\n\n✓ {tipCap}\n✓ {tip2Cap}\n\nKhi tư vấn {P}, đây là những điều shop dặn đi dặn lại, vì sản phẩm tốt mà dùng sai cách thì vẫn thành phí tiền.\n\n👉 Lưu bài lại, và gửi cho người quen đang dùng sai cách nhé.\n\n{tags}']},
+ {topic:['Hậu trường shop','Phần việc khách không bao giờ nhìn thấy'],format:'Ảnh / video hậu trường',
+  hook:['Một ngày chuẩn bị {P} ở shop diễn ra như thế nào?','Phần việc khách không bao giờ nhìn thấy đằng sau mỗi đơn {P}'],
+  cta:'Thả tim nếu bạn thích xem hậu trường',
+  full:['🎬 MỘT NGÀY CHUẨN BỊ {P} Ở SHOP DIỄN RA NHƯ THẾ NÀO?\n\nKhách chỉ thấy sản phẩm khi nó đã đẹp đẽ hoàn thiện. Còn đây là phần ít ai thấy:\n\n{behind}\n\nShop tin một điều: sự kỹ lưỡng đó khách sẽ cảm nhận được ngay khi nhận và dùng {P}.\n\n👉 Thả tim nếu bạn thích xem hậu trường kiểu này, shop sẽ quay thường xuyên hơn.\n\n{tags}',
+        '👀 PHẦN VIỆC KHÔNG AI THẤY ĐẰNG SAU MỖI ĐƠN {P}\n\nTrước khi một đơn {P} tới tay khách, nó đã đi qua khâu này:\n\n{behind}\n\nLàm kỹ thì chậm hơn một chút, nhưng shop chọn cách này từ ngày đầu — vì khách quay lại hay không nằm ở chính những chi tiết không ai nhìn thấy đó.\n\n👉 Bạn có muốn xem thêm hậu trường của shop không? Comment cho shop biết nhé.\n\n{tags}']},
+ {topic:['Khách chọn bên nào?','2 phe khách tranh luận'],format:'Bài bình chọn 2 lựa chọn',
+  hook:['Nếu phải chọn 1 trong 2 phiên bản của {P}, bạn chọn bên nào?','Cuộc tranh luận không hồi kết giữa 2 phe khách của shop'],
+  cta:'Comment A hoặc B',
+  full:['🤔 NẾU PHẢI CHỌN 1 TRONG 2, BẠN CHỌN BÊN NÀO?\n\nHôm nay shop nhờ bạn làm “giám khảo” giúp một việc:\n\n{P} hiện có 2 lựa chọn mà khách của shop đang chia làm hai phe rõ rệt:\n\n🅰 {cmpACap}\n🅱 {cmpBCap}\n\nKhông có đáp án đúng — chỉ có đáp án hợp với bạn. Kết quả bình chọn hôm nay cũng giúp shop quyết định ưu tiên bên nào trong đợt tới.\n\n👉 Comment A hoặc B và nói thêm một câu lý do của bạn nhé — shop đọc hết!\n\n{tags}',
+        '⚖️ 2 PHE KHÁCH CỦA SHOP ĐANG TRANH LUẬN VỀ {P}\n\nPhe A chọn: {cmpA}.\nPhe B nhất quyết: {cmpB}.\n\nShop đứng giữa nghe hai bên “bảo vệ quan điểm” mỗi ngày mà thấy vui — vì thật ra cả hai phe đều đúng, chỉ khác nhau ở thói quen và nhu cầu của mỗi người.\n\nCòn bạn, nếu hôm nay phải chọn một bên cho mình, bạn theo phe nào?\n\n👉 Comment A hoặc B nhé — phe thua cuộc tuần này sẽ được shop làm hẳn một bài “phản biện” vào tuần sau.\n\n{tags}']},
+ {topic:['Chia sẻ trải nghiệm khách','Câu chuyện thật của khách'],format:'Bài kể chuyện',
+  hook:['Câu chuyện thật: khách đã thay đổi thế nào sau khi dùng {P}','Từ phân vân tới hài lòng — hành trình của một khách'],
+  cta:'Chia sẻ bài nếu bạn thấy giống trường hợp của mình',
+  full:['📖 CÂU CHUYỆN THẬT: KHÁCH ĐÃ THAY ĐỔI THẾ NÀO SAU KHI DÙNG {P}\n\nShop kể lại câu chuyện này với sự đồng ý của khách (bạn thay tên và chi tiết bằng câu chuyện khách thật của shop khi đăng nhé).\n\nNgày đầu nhắn cho shop, bạn ấy chỉ nói đúng một câu: “Em phân vân lâu rồi, vì em đang {pain}”.\n\nShop không vội chốt đơn. Shop hỏi kỹ nhu cầu, tư vấn đúng lựa chọn phù hợp, và dặn những điều cần lưu ý trong thời gian đầu.\n\nÍt lâu sau, trong {scene}, bạn ấy nhắn lại cho shop một tin rất ngắn: “Lần này thì khác hẳn”.\n\n👉 Nếu bạn thấy câu chuyện này giống trường hợp của mình, chia sẻ bài viết này — và cứ nhắn cho shop, shop tư vấn kỹ như vậy cho bạn.\n\n{tags}',
+        '💌 MỘT TIN NHẮN LÀM SHOP VUI CẢ NGÀY\n\n“Trước đây em cứ {pain}. Em không nghĩ một thay đổi nhỏ lại khác tới vậy.”\n\nĐó là tin nhắn shop nhận được từ một khách đã dùng {P} (shop xin phép kể lại — bạn thay bằng câu chuyện khách thật của mình khi đăng).\n\nĐiều bạn ấy hài lòng nhất không hẳn là sản phẩm — mà là cảm giác được đồng hành: hỏi gì cũng có người trả lời, vướng đâu có người gỡ đó.\n\nĐó cũng là cách shop muốn làm với mọi khách hàng của mình.\n\n👉 Bạn đang ở giai đoạn phân vân giống bạn ấy ngày đầu? Nhắn cho shop, mình nói chuyện kỹ trước đã nhé.\n\n{tags}']},
+ {topic:['Mini game nhẹ','Thử tài tinh mắt'],format:'Bài tương tác',
+  hook:['Đoán đúng chi tiết này về {P}, shop tặng quà nhỏ cho 3 bạn nhanh nhất','Thử tài tinh mắt: chi tiết chỉ khách đã mua mới nhận ra'],
+  cta:'Comment đáp án + tag 1 người bạn',
+  full:['🎁 MINI GAME NHẸ CUỐI TUẦN — ĐOÁN ĐÚNG CÓ QUÀ\n\nThử tài tinh mắt của bạn với {P} nhé:\n\nTrong ảnh bài viết này có MỘT chi tiết mà chỉ khách đã mua {P} ở shop mới nhận ra ngay: {detail}.\n\nCâu hỏi là: chi tiết đó nằm ở vị trí nào trong ảnh?\n\n🎁 Shop tặng quà nhỏ cho 3 bạn comment đáp án đúng và nhanh nhất.\n⏰ Công bố kết quả vào tối Chủ nhật ngay dưới bài này.\n\n👉 Comment đáp án của bạn + tag 1 người bạn vào chơi cùng cho vui nhé!\n\n{tags}',
+        '🔎 THỬ TÀI TINH MẮT CÙNG {P}\n\nLuật chơi rất đơn giản: trong ảnh của bài viết này, shop giấu một chi tiết đặc biệt — {detail}.\n\nBạn tìm được vị trí của nó không?\n\n🎁 3 bạn comment đúng vị trí và nhanh nhất sẽ nhận quà nhỏ từ shop.\n⏰ Kết quả công bố tối Chủ nhật tại bài này.\n\nGợi ý: hãy nhìn vào phần mà shop luôn kiểm tra kỹ nhất trước khi giao cho khách.\n\n👉 Comment đáp án + tag 1 người bạn vào đoán cùng nhé!\n\n{tags}']},
+ {topic:['Hỏi đáp cộng đồng','Góc hỏi thật — đáp thật'],format:'Bài Q&A',
+  hook:['Bạn thắc mắc gì về {P}, cứ hỏi — shop trả lời hết dưới comment','Tổng hợp câu hỏi cộng đồng hỏi nhiều nhất tuần này'],
+  cta:'Để lại câu hỏi của bạn',
+  full:['🙋 HỎI ĐÁP CỘNG ĐỒNG — BẠN THẮC MẮC GÌ VỀ {P}, CỨ HỎI\n\nChủ nhật là ngày shop dành riêng để trả lời cộng đồng:\n\nBất kỳ thắc mắc nào về {P} — giá cả, cách dùng, cách chọn phiên bản, chính sách của shop — bạn cứ để lại dưới comment, shop trả lời hết trong hôm nay, không câu nào bị bỏ sót.\n\nĐể bạn tham khảo trước, đây là 2 câu được hỏi nhiều nhất:\n\n{faq2}\n\nCâu hỏi nào được nhiều bạn quan tâm nhất, tuần tới shop sẽ làm hẳn một bài / video riêng để giải đáp chi tiết.\n\n👉 Để lại câu hỏi của bạn ngay dưới bài này nhé. Hỏi càng cụ thể, shop trả lời càng trúng ý bạn.\n\n{tags}',
+        '💬 GÓC HỎI THẬT — ĐÁP THẬT CỦA CỘNG ĐỒNG SHOP\n\nMỗi tuần, shop nhận hàng chục câu hỏi về {P}. Thay vì trả lời rải rác trong inbox, hôm nay shop mở hẳn một bài để trả lời công khai:\n\n{faq2}\n\nVà phần quan trọng nhất: những câu hỏi của CHÍNH BẠN. Bạn đang vướng ở đâu về {P}, cứ comment thẳng dưới bài — shop trả lời hết, không câu nào bị bỏ sót.\n\n👉 Comment câu hỏi của bạn ngay nhé, hỏi càng cụ thể shop trả lời càng trúng ý.\n\n{tags}']}
+],
+launch:[
+ {topic:['Teaser ra mắt','Hé lộ sản phẩm sắp ra mắt'],format:'Ảnh úp mở / video 15 giây',
+  hook:['Một thứ mới sắp có mặt tại shop — bạn đoán được là gì không?','Thứ khách hỏi shop nhiều nhất bấy lâu sắp xuất hiện'],
+  cta:'Comment dự đoán của bạn',
+  full:['👀 MỘT THỨ MỚI SẮP CÓ MẶT TẠI SHOP…\n\nShop giữ bí mật này suốt thời gian qua, hôm nay mới dám hé lộ tấm ảnh đầu tiên.\n\nChưa nói được tên, chưa nói được giá — chỉ bật mí một điều: đây là thứ được làm ra để giải quyết đúng chuyện này: {pain}.\n\nẢnh úp mở trong bài này chứa một gợi ý duy nhất về nó. Bạn tinh mắt có đoán ra được không?\n\n👉 Comment dự đoán của bạn ngay dưới bài — dự đoán đúng và sớm nhất sẽ có quà khi sản phẩm chính thức ra mắt.\n\n{tags}',
+        '🤫 SHOP SẮP CÓ MỘT THỨ MÀ KHÁCH HỎI SUỐT BAO LÂU NAY\n\nKhách hỏi lần 1, shop ghi lại. Khách hỏi tới lần thứ mười, shop bắt đầu làm thật.\n\nVấn đề khách nhắc đi nhắc lại chính là: {pain}.\n\nTuần này, thứ giải quyết vấn đề đó sẽ chính thức lộ diện từng phần. Hôm nay mới chỉ là tấm ảnh đầu tiên thôi.\n\n👉 Comment dự đoán của bạn — bạn đoán nó là gì?\n\n{tags}']},
+ {topic:['Hé lộ vấn đề sản phẩm giải quyết','Vì sao shop làm sản phẩm này'],format:'Bài viết',
+  hook:['Vấn đề này bao lâu nay chưa ai giải quyết tử tế — cho tới tuần này','Câu than shop nghe đi nghe lại suốt mấy tháng trời'],
+  cta:'Theo dõi page để xem ngày ra mắt',
+  full:['🧩 VẤN ĐỀ NÀY BAO LÂU NAY CHƯA AI GIẢI QUYẾT TỬ TẾ — CHO TỚI TUẦN NÀY\n\nKhách của shop than đi than lại một chuyện: {pain}.\n\nShop đã ghi lại từng góp ý đó. Và sản phẩm sắp ra mắt của shop được làm ra để giải quyết đúng vấn đề ấy — không thêm thắt những thứ thừa, chỉ tập trung vào điều khách cần nhất.\n\nNgày ra mắt đang rất gần rồi.\n\n👉 Bấm theo dõi page để không bỏ lỡ ngày ra mắt — suất đầu tiên luôn có ưu đãi riêng cho người theo dõi từ đầu.\n\n{tags}',
+        '📝 SHOP NGHE KHÁCH THAN ĐIỀU NÀY SUỐT MẤY THÁNG TRỜI\n\n“{painCap}.”\n\nĐó là câu shop nghe lặp lại nhiều nhất từ khách — những người vốn là {persona}.\n\nNghe tới lần thứ n, shop quyết định: thay vì tư vấn vòng vo, hãy làm hẳn một sản phẩm giải quyết triệt để chuyện này.\n\nTuần này nó sẽ ra mắt. Và shop tin bạn sẽ hiểu vì sao shop mất công tới vậy.\n\n👉 Theo dõi page để xem ngày ra mắt nhé.\n\n{tags}']},
+ {topic:['Hé lộ chi tiết đầu tiên của {P}','Cận cảnh điểm khác biệt nhất'],format:'Ảnh cận cảnh',
+  hook:['Chi tiết đầu tiên của {P}: đây là phần shop tâm đắc nhất','Điểm khác biệt lớn nhất của {P} nằm ở chi tiết này'],
+  cta:'Comment cảm nhận đầu tiên của bạn',
+  full:['✨ HÉ LỘ CHI TIẾT ĐẦU TIÊN CỦA {P}\n\nHôm nay shop chính thức hé lộ chi tiết đầu tiên của {P} — và đây cũng là phần shop tâm đắc nhất trong toàn bộ sản phẩm:\n\n{winCap}.\n\nChi tiết này được làm đi làm lại nhiều lần mới đạt đúng ý shop muốn: vừa là điểm khác biệt lớn nhất so với những gì bạn từng thấy trên thị trường, vừa là thứ bạn cảm nhận được ngay trong lần dùng đầu tiên.\n\nẢnh cận cảnh trong bài là hàng thật 100%, không chỉnh sửa để “nịnh mắt”.\n\n👉 Comment cảm nhận đầu tiên của bạn về {P} nhé — shop rất muốn nghe ý kiến thật trước ngày ra mắt.\n\n{tags}',
+        '🔍 CẬN CẢNH ĐIỂM KHÁC BIỆT NHẤT CỦA {P}\n\nTrong tất cả những gì có thể hé lộ hôm nay, shop chọn hé lộ điều này đầu tiên: {win}.\n\nVì sao? Vì đây là điều khách của shop cần nhất — và là điều các lựa chọn hiện tại trên thị trường làm chưa tới.\n\nKèm theo đó là một chi tiết nhỏ mà chỉ nhìn cận cảnh mới thấy: {detail}.\n\nNgày ra mắt đang đếm ngược rồi.\n\n👉 Comment cảm nhận đầu tiên của bạn về {P} nhé — shop đọc hết trước ngày ra mắt.\n\n{tags}']},
+ {topic:['Mở đăng ký sớm','Danh sách chờ chính thức mở'],format:'Bài đăng ký',
+  hook:['Danh sách chờ {P} chính thức mở — suất sớm có ưu đãi riêng','Chưa mở bán, nhưng danh sách chờ {P} đã mở từ hôm nay'],
+  cta:'Comment ĐĂNG KÝ để vào danh sách chờ',
+  full:['📝 DANH SÁCH CHỜ {P} CHÍNH THỨC MỞ\n\nTin vui cho bạn đã theo dõi từ những ngày úp mở đầu tiên: danh sách chờ {P} chính thức mở từ hôm nay.\n\nVì sao nên vào danh sách chờ?\n✓ Được báo giá và thông tin đầy đủ TRƯỚC ngày mở bán công khai\n✓ Suất sớm có ưu đãi riêng, không áp dụng khi mở bán đại trà\n✓ Được tư vấn 1-1 để chắc chắn {P} hợp với nhu cầu của bạn trước khi quyết định\n\nSố suất sớm có giới hạn theo đúng lượng hàng đợt đầu shop chuẩn bị được.\n\n👉 Comment “ĐĂNG KÝ” ngay dưới bài, shop inbox xác nhận suất chờ cho bạn trong hôm nay.\n\n{tags}',
+        '⏳ CHƯA MỞ BÁN — NHƯNG DANH SÁCH CHỜ {P} ĐÃ MỞ\n\nShop làm vậy vì đợt hàng đầu tiên của {P} không nhiều, và shop muốn ưu tiên đúng những người đã theo dõi từ đầu.\n\nVào danh sách chờ, bạn nhận được:\n✓ Thông tin đầy đủ và giá mở bán trước tất cả mọi người\n✓ Ưu đãi riêng của suất sớm\n✓ Một buổi tư vấn 1-1 để chắc chắn {P} đúng thứ bạn đang cần — nhất là khi bạn đang {pain}\n\n👉 Comment “ĐĂNG KÝ” dưới bài, shop giữ suất cho bạn ngay hôm nay.\n\n{tags}']},
+ {topic:['Ngày ra mắt {P}','{P} chính thức lên kệ'],format:'Bài bán hàng + video',
+  hook:['{P} chính thức ra mắt hôm nay — đầy đủ thông tin trong bài này','Thứ shop ấp ủ suốt thời gian qua cuối cùng cũng lên kệ'],
+  cta:'Inbox chốt đơn trong ngày ra mắt để giữ ưu đãi',
+  full:['🚀 {P} CHÍNH THỨC RA MẮT HÔM NAY\n\nNgày bạn chờ đã tới: {P} chính thức có mặt tại shop từ hôm nay.\n\nToàn bộ thông tin bạn cần đều có trong bài này:\n✓ {P} giải quyết đúng vấn đề khách than phiền bấy lâu: {pain}\n✓ {winCap}\n✓ Giá mở bán và ưu đãi ngày ra mắt áp dụng cho khách chốt trong hôm nay\n✓ Cách đặt hàng: inbox cho shop, được tư vấn xác nhận trước khi chốt\n\nĐợt hàng đầu tiên số lượng có hạn — shop ưu tiên theo thứ tự inbox.\n\n👉 Inbox chốt đơn ngay trong ngày ra mắt để giữ ưu đãi của bạn nhé.\n\n{tags}',
+        '🎉 NGÀY RA MẮT {P} — THỨ SHOP ẤP Ủ SUỐT THỜI GIAN QUA\n\nTừ những góp ý đầu tiên của khách tới hôm nay, {P} cuối cùng cũng chính thức lên kệ.\n\nĐây là những gì làm nên {P}:\n✓ Sinh ra để giải quyết: {pain}\n✓ Điểm khác biệt lớn nhất: {win}\n✓ Kèm theo: {win2}\n\nGiá mở bán và ưu đãi ra mắt chỉ áp dụng cho khách chốt trong hôm nay — đợt đầu shop chuẩn bị số lượng giới hạn.\n\n👉 Inbox cho shop ngay để giữ ưu đãi ngày ra mắt của bạn nhé.\n\n{tags}']},
+ {topic:['Feedback những khách đầu tiên','Phản hồi đầu tiên đã về'],format:'Ảnh + trích dẫn',
+  hook:['Những khách đầu tiên nói gì về {P}? (cập nhật feedback thật)','Câu shop nhận được nhiều nhất từ khách đầu tiên: “Đúng như shop nói”'],
+  cta:'Đặt hàng qua inbox',
+  full:['💬 NHỮNG KHÁCH ĐẦU TIÊN NÓI GÌ VỀ {P}?\n\n{P} mới ra mắt được ít ngày, nhưng những phản hồi đầu tiên đã về tới shop (bạn cập nhật feedback thật của khách khi đăng bài này nhé):\n\nĐiểm khách nhắc tới nhiều nhất: đúng như những gì shop hé lộ trong tuần ra mắt — đặc biệt là {win}.\n\nShop cảm ơn những khách đầu tiên đã tin tưởng chốt đơn ngay từ đợt mở bán. Phản hồi của các bạn là cơ sở để shop giữ chất lượng ổn định cho các đợt sau.\n\n👉 Đặt hàng qua inbox ngay hôm nay — đợt đầu đang vơi dần, shop sẽ thông báo ngay khi hết hàng đợt này.\n\n{tags}',
+        '⭐ PHẢN HỒI ĐẦU TIÊN VỀ {P} ĐÃ VỀ\n\nCâu shop nhận được nhiều nhất từ những khách đầu tiên là: “Đúng như shop nói”.\n\nNghe đơn giản vậy thôi, nhưng với một sản phẩm mới, đó là lời khen shop quý nhất. Khách dùng trong {scene} và cảm nhận rõ nhất ở điểm này: {win}.\n\n(Bài này bạn cập nhật thêm feedback thật của khách đầu tiên khi đăng nhé.)\n\n👉 Đợt đầu còn số lượng giới hạn — inbox đặt hàng để không lỡ đợt này nhé.\n\n{tags}']},
+ {topic:['Tổng kết tuần ra mắt + FAQ','Giải đáp toàn bộ thắc mắc còn lại'],format:'Bài hỏi — đáp',
+  hook:['Giải đáp toàn bộ thắc mắc về {P} sau tuần ra mắt','Một tuần ra mắt {P} — và những câu hỏi còn lại'],
+  cta:'Comment câu hỏi còn lại của bạn',
+  full:['📌 TỔNG KẾT TUẦN RA MẮT {P} + GIẢI ĐÁP TOÀN BỘ THẮC MẮC\n\nTuần ra mắt {P} khép lại, shop tổng hợp và trả lời một lần những thắc mắc khách hỏi nhiều nhất:\n\n{faq2}\n\nThêm 2 câu hỏi riêng của tuần ra mắt:\n\n• Hết đợt đầu thì bao giờ có lại?\n→ Shop đang chuẩn bị đợt tiếp theo, khách inbox giữ chỗ sẽ được báo trước.\n\n• Ưu đãi ra mắt còn áp dụng không?\n→ Ưu đãi ra mắt chỉ áp dụng trong tuần này; từ tuần sau về chính sách thường.\n\n👉 Còn câu hỏi nào còn lại, comment dưới bài — shop trả lời hết nhé.\n\n{tags}',
+        '📋 MỘT TUẦN RA MẮT {P} — VÀ NHỮNG CÂU HỎI CÒN LẠI\n\nTuần ra mắt khép lại với nhiều tin nhắn hơn shop dự tính. Shop gom lại phần hỏi — đáp quan trọng nhất tại đây:\n\n{faq2}\n\nRiêng với khách đang phân vân vì {pain}: cứ inbox, shop tư vấn kỹ theo đúng trường hợp của bạn trước — hợp mới mua.\n\nTuần tới, {P} bước vào nhịp bán thường lệ và shop sẽ lên tiếp tuyến nội dung chuyên sâu hơn cho sản phẩm này.\n\n👉 Comment câu hỏi còn lại của bạn, shop trả lời hết nhé.\n\n{tags}']}
+]
 };
+function buildCalPlan(prod, indName, goal){
+  var prof=CAL_IND[indName]||CAL_IND['Khác'];
+  var base=calHash((prod+'|'+indName+'|'+goal).toLowerCase());
+  function rot(arr,off){ return arr[(base+off)%arr.length]; }
+  function faqText(list){ return list.map(function(f,i){ return (i+1)+'. '+calFill(f[0],{P:prod})+'\n→ '+calFill(f[1],{P:prod}); }).join('\n\n'); }
+  var rows=[], fulls=[];
+  CAL_DAYS[goal].forEach(function(d,idx){
+    var pain=rot(prof.pains,idx), pain2=rot(prof.pains,idx+1);
+    var win=rot(prof.wins,idx), win2=rot(prof.wins,idx+2);
+    var tip=rot(prof.tips,idx), tip2=rot(prof.tips,idx+1);
+    var ctx={P:prod, ind:indName,
+      pain:pain, pain2:pain2, painCap:calCap(pain), pain2Cap:calCap(pain2),
+      win:win, win2:win2, winCap:calCap(win), win2Cap:calCap(win2),
+      scene:rot(prof.scenes,idx), tip:tip, tip2:tip2, tipCap:calCap(tip), tip2Cap:calCap(tip2),
+      persona:prof.persona, tags:prof.tags, mistake:prof.mistake,
+      cmpA:prof.cmpA, cmpB:prof.cmpB, cmpACap:calCap(prof.cmpA), cmpBCap:calCap(prof.cmpB),
+      behind:prof.behind, detail:prof.detail,
+      faq:faqText(prof.faqs), faq2:faqText(prof.faqs.slice(base%3,(base%3)+2))};
+    function pick(a){ return Array.isArray(a)?a[(base+idx*3)%a.length]:a; }
+    rows.push([CAL_DAYNAMES[idx], calFill(pick(d.topic),ctx), d.format, calFill(pick(d.hook),ctx), calFill(pick(d.cta),ctx)]);
+    fulls.push(calFill(pick(d.full),ctx));
+  });
+  return {rows:rows, fulls:fulls, times:prof.times||CAL_TIME_DEFAULT};
+}
 function runCal(){
   if(isDemoUsed('calendar')){ demoUsedToast(); return; }
   var prod=document.getElementById('cProduct').value.trim();
@@ -2823,7 +3030,7 @@ function runCal(){
   var goal=getGoal()||'sales';
   var goalLabel=goal==='sales'?'Bán hàng':goal==='engage'?'Tăng tương tác':'Ra mắt sản phẩm';
   thinking(function(){
-    var rows=CAL[goal], fulls=CAL_FULL[goal];
+    var plan=buildCalPlan(prod, ind, goal); var rows=plan.rows, fulls=plan.fulls;
     outTitle.textContent=TOOL_TITLES.calendar;
     outBox.className='out-box'; outBox.innerHTML='';
     var list=document.createElement('div'); list.className='cal-list';
@@ -2832,7 +3039,7 @@ function runCal(){
       var topic=r[1].replace(/\{P\}/g,prod), hook=r[3].replace(/\{P\}/g,prod), full=fulls[idx].replace(/\{P\}/g,prod);
       var d=document.createElement('div'); d.className='cal-day';
       d.innerHTML='<div class="d">'+esc(r[0])+' · '+esc(r[2])+'</div><div class="t">'+esc(topic)+'</div><div class="hook">Hook gợi ý: “'+esc(hook)+'”</div><div class="f">CTA: '+esc(r[4])+'</div>'+
-        '<div class="meta-row"><span>Giờ đăng gợi ý: '+esc(CAL_TIME[idx])+'</span><span>Định dạng: '+esc(r[2])+'</span><span>'+full.length+' ký tự nội dung</span></div>'+
+        '<div class="meta-row"><span>Giờ đăng gợi ý: '+esc(plan.times[idx])+'</span><span>Định dạng: '+esc(r[2])+'</span><span>'+full.length+' ký tự nội dung</span></div>'+
         '<details><summary>Xem thêm — đọc nội dung bài viết hoàn chỉnh của '+esc(r[0])+'</summary><div class="full-content"></div><button type="button" class="btn ghost small copy-day">Chép riêng bài '+esc(r[0])+'</button><div class="full-note">Mẹo: thay các chỗ shop dặn trong ngoặc bằng thông tin / feedback thật của shop bạn trước khi đăng.</div></details>';
       d.querySelector('.full-content').textContent=full;
       d.querySelector('.copy-day').addEventListener('click',function(){
@@ -2842,7 +3049,7 @@ function runCal(){
       });
       list.appendChild(d);
       plain.push('════════ '+r[0].toUpperCase()+' · '+topic+' ════════');
-      plain.push('Định dạng: '+r[2]+' · Giờ đăng gợi ý: '+CAL_TIME[idx]);
+      plain.push('Định dạng: '+r[2]+' · Giờ đăng gợi ý: '+plan.times[idx]);
       plain.push('Hook: '+hook);
       plain.push('CTA: '+r[4]);
       plain.push('');

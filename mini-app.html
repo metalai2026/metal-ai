@@ -1602,7 +1602,7 @@ footer::before{background:var(--line2);box-shadow:none;height:1px}
       <div class="sec-head reveal">
         <div class="sec-top"><span class="sec-num" aria-hidden="true">04</span><span class="sec-kicker">Đi sâu vào từng gói</span></div>
         <h2>Mô tả chi tiết <span class="kw">4 sản phẩm Metal.AI</span></h2>
-        <p>Mỗi gói dưới đây đang thu gọn phần chi tiết — bấm <strong>“Xem&nbsp;thêm&nbsp;chi&nbsp;tiết”</strong> ở từng gói để xem đầy đủ: gói dành cho ai, bạn nhận được gì và dùng vào việc hằng ngày ra sao.</p>
+        <p>Mỗi gói dưới đây đang thu gọn toàn bộ phần chi tiết — bấm <strong>“Xem&nbsp;thêm&nbsp;chi&nbsp;tiết”</strong> ở từng gói để xem đầy đủ: gói dành cho ai, bạn nhận được gì, ảnh chụp thật từ công cụ và phản hồi thực tế của khách đang dùng.</p>
       </div>
 
       <div class="detail-list">
@@ -2242,13 +2242,16 @@ if('IntersectionObserver' in window && !reduce){
   revealEls.forEach(function(el){io.observe(el);});
 }else{ revealEls.forEach(function(el){el.classList.add('visible');}); }
 
-/* ================= CHI TIẾT SẢN PHẨM: XEM THÊM / THU GỌN ================= */
+/* ================= CHI TIẾT SẢN PHẨM: XEM THÊM / THU GỌN =================
+   Toàn bộ nội dung sau phần đầu thẻ (ảnh chụp công cụ, feedback khách, 3 cột chi tiết,
+   chân thẻ) đều nằm trong vùng thu gọn — khách bấm "Xem thêm chi tiết" mới mở ra xem. */
 document.querySelectorAll('.detail-card').forEach(function(card){
-  var cols=card.querySelector('.detail-cols'), foot=card.querySelector('.detail-foot');
-  if(!cols||!foot) return;
+  var top=card.querySelector('.detail-top');
+  if(!top) return;
   var more=document.createElement('div'); more.className='detail-more';
-  cols.parentNode.insertBefore(more,cols);
-  more.appendChild(cols); more.appendChild(foot);
+  top.parentNode.insertBefore(more,top.nextSibling);
+  while(more.nextSibling){ more.appendChild(more.nextSibling); }
+  if(!more.children.length) return;
   var btn=document.createElement('button');
   btn.type='button'; btn.className='detail-toggle'; btn.setAttribute('aria-expanded','false');
   btn.innerHTML='<span>Xem thêm chi tiết</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';

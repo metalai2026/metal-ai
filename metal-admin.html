@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Metal.AI — Kích hoạt Admin</title>
+<style>
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; background:#0a1428; color:#fff; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; text-align:center; padding:24px; box-sizing:border-box; }
+  .box { max-width:520px; }
+  h1 { color:#22d3ee; font-size:28px; margin:0 0 12px; letter-spacing:.5px; }
+  p { color:#cbd5e1; font-size:16px; line-height:1.6; margin:0 0 10px; }
+  a { color:#22d3ee; }
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>METAL.AI — Admin</h1>
+  <p>Đã bật quyền Admin trên trình duyệt này.<br>Demo không giới hạn đã được kích hoạt.</p>
+  <p>Đang chuyển về trang chính…</p>
+  <p><a href="mini-app.html">Bấm vào đây nếu không tự chuyển</a></p>
+</div>
+<script>
+  try { localStorage.setItem('metalai_admin_v1','1'); } catch(e) {}
+  setTimeout(function(){ location.replace('mini-app.html'); }, 1500);
+</script>
+</body>
+</html>

@@ -249,6 +249,23 @@ section[id],.hero{scroll-margin-top:72px}
 .no-copy{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .web-wm{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:6}
 .web-wm span{position:absolute;transform:rotate(-22deg);font-weight:900;font-size:19px;letter-spacing:3px;color:rgba(110,120,130,.14);white-space:nowrap}
+/* ---------- Website demo: mở ra giao diện web toàn màn hình (vẫn chỉ xem trước) ---------- */
+.webfs-open-btn{margin-bottom:12px}
+.webfs{position:fixed;inset:0;z-index:160;background:#46586a;display:none;flex-direction:column}
+.webfs.open{display:flex}
+.webfs-bar{display:flex;align-items:center;gap:10px;padding:9px 12px;background:#081426;color:#fff;border-bottom:1px solid rgba(255,255,255,.14);flex:none}
+.webfs-addr{flex:1;min-width:0;display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;color:#DCEBFA}
+.webfs-addr svg{flex:none;color:#4ade80}
+.webfs-addr span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.webfs-tag{flex:none;font-size:11px;font-weight:900;letter-spacing:.6px;text-transform:uppercase;background:rgba(255,176,32,.15);color:#FFC53D;border:1px solid rgba(255,176,32,.45);border-radius:999px;padding:6px 11px}
+.webfs-close{flex:none;width:42px;height:42px;min-height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font-size:21px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.webfs-close:hover{background:rgba(255,255,255,.22)}
+.webfs-body{flex:1;overflow-y:auto;overscroll-behavior:contain}
+.webfs-frame{position:relative;max-width:1060px;margin:0 auto;background:#fff;box-shadow:0 0 44px rgba(0,0,0,.35);min-height:100%}
+.webfs-foot{flex:none;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:10px 14px;background:#081426;color:#C7DCEF;font-size:12.5px;font-weight:600;border-top:1px solid rgba(255,255,255,.14);text-align:center}
+.webfs-foot .btn{min-height:40px;padding:9px 16px;font-size:13px}
+@media(max-width:640px){.webfs-tag{display:none}.webfs-frame{max-width:none}}
+@media print{.webfs{display:none!important}.web-preview{display:none!important}}
 .ws-site{--wp:#0a4d8c;--wd:#062544;--wa:#ffb020;--wsoft:#e8f3fb;font-size:14px;color:#22303c;background:#fff;line-height:1.55}
 .ws-nav{display:flex;align-items:center;gap:10px;padding:12px 18px;background:var(--wd);color:#fff}
 .ws-logo{width:34px;height:34px;border-radius:9px;background:var(--wa);color:var(--wd);display:grid;place-items:center;font-weight:900;font-size:16px;flex:none}
@@ -564,7 +581,7 @@ footer::before{content:'';position:absolute;top:-1px;left:0;right:0;height:2px;b
 .foot-top:hover{background:var(--cyan-soft);border-color:var(--blue)}
 @media(max-width:900px){.foot-grid{grid-template-columns:1fr 1fr;gap:26px}}
 @media(max-width:520px){.foot-grid{grid-template-columns:1fr;gap:24px}.foot-brand p{max-width:none}}
-.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:#0B2A4A;color:#ffffff;border:1px solid var(--line2);padding:12px 20px;border-radius:999px;font-size:14px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:90;box-shadow:var(--shadow-lg);max-width:92%}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:#0B2A4A;color:#ffffff;border:1px solid var(--line2);padding:12px 20px;border-radius:999px;font-size:14px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:260;box-shadow:var(--shadow-lg);max-width:92%}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .bottomnav{display:none}
 @media(max-width:720px){
@@ -1256,7 +1273,7 @@ footer::before{background:var(--line2);box-shadow:none;height:1px}
             <!-- WEBSITE DEMO FORM -->
             <div class="tool-pane" data-pane="website" hidden>
               <h3>AI dựng website demo cho shop của bạn</h3>
-              <p class="hint">Đưa thông tin sản phẩm vào — Metal.AI dựng ngay một <strong>website demo 6 section</strong> với <strong>màu sắc và hình ảnh chủ đạo tự khớp ngành hàng &amp; sản phẩm của bạn</strong>. Tải ảnh sản phẩm lên thì ảnh đó thành hình chủ đạo của web luôn. <span class="demo-badge">Bản demo chỉ xem trước — không chép, không tải về</span></p>
+              <p class="hint">Đưa thông tin sản phẩm vào — Metal.AI dựng ngay một <strong>website demo 6 section</strong> với <strong>màu sắc và hình ảnh chủ đạo tự khớp ngành hàng &amp; sản phẩm của bạn</strong>. Tải ảnh sản phẩm lên thì ảnh đó thành hình chủ đạo của web luôn. Dựng xong, giao diện web <strong>tự mở ra toàn màn hình như một website thật</strong> để bạn xem. <span class="demo-badge">Mỗi khách chỉ dựng được 1 lần — bản demo chỉ xem trước, không chép, không lưu, không tải về</span></p>
               <div class="field">
                 <label for="wShop">Tên shop / thương hiệu *</label>
                 <input id="wShop" type="text" placeholder="VD: Shop Chăn Ga Mây Trắng" autocomplete="off">
@@ -1921,6 +1938,22 @@ footer::before{background:var(--line2);box-shadow:none;height:1px}
       <button class="fb-lb-nav" type="button" id="fbLbNext" aria-label="Xem ảnh feedback tiếp theo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
     </figcaption>
   </figure>
+</div>
+
+<!-- WEBSITE DEMO TOÀN MÀN HÌNH — khách bấm dựng demo là giao diện web mở ra như web thật; chỉ xem trước, chặn chép / lưu / in -->
+<div class="webfs no-copy" id="webFs" role="dialog" aria-modal="true" aria-label="Website demo của bạn — bản xem trước toàn màn hình" aria-hidden="true">
+  <div class="webfs-bar">
+    <span class="webfs-addr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span id="webFsAddr">Website demo của shop bạn</span></span>
+    <span class="webfs-tag">Bản xem trước · Không tải về</span>
+    <button type="button" class="webfs-close" id="webFsClose" aria-label="Đóng bản xem trước website demo">&times;</button>
+  </div>
+  <div class="webfs-body" id="webFsBody">
+    <div class="webfs-frame" id="webFsFrame"></div>
+  </div>
+  <div class="webfs-foot">
+    <span>Đây là bản xem trước duy nhất của lượt demo này — không chép, không lưu, không tải về được.</span>
+    <a class="btn small" href="#dang-ky" id="webFsReg">Muốn có website thật như thế này →</a>
+  </div>
 </div>
 
 <!-- POPUP CHÚC MỪNG ĐĂNG KÝ THÀNH CÔNG -->
@@ -2887,6 +2920,7 @@ var WEB_IND_PAL={
   'Khác':WEB_PALS.blue
 };
 var webColor='auto', webImgUrl='';
+var lastWebHTML='', lastWebShop='';
 document.querySelectorAll('#wColor .pill').forEach(function(b){
   b.addEventListener('click',function(){
     document.querySelectorAll('#wColor .pill').forEach(function(x){ x.classList.remove('active'); });
@@ -2931,6 +2965,7 @@ function runWebsite(){
     var initial=(shop.charAt(0)||'M').toUpperCase();
     var H=[];
     H.push('<div class="web-note"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="flex:none;margin-top:2px" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span><b>Bản xem trước:</b> website demo này chỉ để xem ngay tại đây — không chép được nội dung, không có nút tải về. Website thật của shop bạn (tên miền riêng, đăng sản phẩm thật, nhận đăng ký &amp; đơn hàng) nằm trong gói Thiết lập Phòng ban Một người.</span></div>');
+    H.push('<button type="button" class="btn block webfs-open-btn" id="btnOpenWebFs">Mở website demo toàn màn hình</button>');
     H.push('<div class="web-preview no-copy" id="webPreview">');
     H.push('<div class="ws-site" style="--wp:'+pal.p+';--wd:'+pal.d+';--wa:'+pal.a+';--wsoft:'+pal.s+'">');
     /* Section 0: thanh điều hướng */
@@ -2978,6 +3013,10 @@ function runWebsite(){
     if(wm){ var spans=''; for(var r=0;r<5;r++) for(var c=0;c<3;c++) spans+='<span style="top:'+(4+r*21)+'%;left:'+(2+c*36)+'%">DEMO · METAL.AI</span>'; wm.innerHTML=spans; }
     var wp=outBox.querySelector('.web-preview');
     if(wp){ ['contextmenu','copy','cut','dragstart','selectstart'].forEach(function(ev){ wp.addEventListener(ev,function(e){ e.preventDefault(); }); }); }
+    var wsEl=outBox.querySelector('.ws-site');
+    lastWebHTML=wsEl?wsEl.outerHTML:''; lastWebShop=shop;
+    var ob=document.getElementById('btnOpenWebFs');
+    if(ob) ob.addEventListener('click',openWebFs);
     lastText='';
     btnCopy.hidden=true; btnVariant.hidden=true;
     outCount.textContent='Website demo 6 section · màu & hình chủ đạo theo ngành '+ind+' · chỉ xem trước';
@@ -2987,11 +3026,50 @@ function runWebsite(){
     linkedPack.innerHTML='Website demo này thuộc gói <b>Thiết lập Phòng ban Một người (4.999.000đ)</b> — bản thật có tên miền riêng và nhận đăng ký &amp; đơn hàng. Xem mô tả đầy đủ ở mục Chi tiết 4 gói bên dưới.<br><button type="button" class="btn small" data-goto-reg="setup">Đăng ký gói này →</button>';
     var b=linkedPack.querySelector('[data-goto-reg]');
     b.addEventListener('click',function(){ preselectProduct('setup'); document.getElementById('dang-ky').scrollIntoView({behavior:reduce?'auto':'smooth'}); });
-    toast('Dựng xong website demo — cuộn trong khung kết quả để xem hết 6 section nhé');
+    toast('Dựng xong website demo — đang mở giao diện web toàn màn hình cho bạn xem');
     markDemoUsed('website');
+    openWebFs();
   });
 }
 document.getElementById('btnWebsite').addEventListener('click',runWebsite);
+
+/* ---------- Xem website demo toàn màn hình: nhảy ra giao diện web như web thật, vẫn chỉ xem trước ----------
+   Mở lại được chính bản demo vừa dựng trong lượt này (không dựng thêm bản mới — lượt demo vẫn chỉ 1 lần).
+   Trong khung xem: chặn menu chuột phải, chép/cắt, chọn chữ, kéo thả, phím tắt lưu/in/xem nguồn và in ấn. */
+var webFsEl=document.getElementById('webFs'), webFsFrame=document.getElementById('webFsFrame'),
+    webFsBody=document.getElementById('webFsBody'), webFsIsOpen=false;
+function webWmSpans(){
+  var s=''; for(var r=0;r<6;r++) for(var c=0;c<3;c++) s+='<span style="top:'+(3+r*17)+'%;left:'+(2+c*36)+'%">DEMO · METAL.AI</span>'; return s;
+}
+function openWebFs(){
+  if(!lastWebHTML || !webFsEl) return;
+  webFsFrame.innerHTML=lastWebHTML+'<div class="web-wm" aria-hidden="true">'+webWmSpans()+'</div>';
+  document.getElementById('webFsAddr').textContent='Website demo · '+(lastWebShop||'Shop của bạn');
+  webFsEl.classList.add('open'); webFsEl.setAttribute('aria-hidden','false'); webFsIsOpen=true;
+  document.body.style.overflow='hidden';
+  webFsBody.scrollTop=0;
+  var cl=document.getElementById('webFsClose'); if(cl) cl.focus();
+}
+function closeWebFs(){
+  if(!webFsEl) return;
+  webFsEl.classList.remove('open'); webFsEl.setAttribute('aria-hidden','true'); webFsIsOpen=false;
+  document.body.style.overflow='';
+}
+if(webFsEl){
+  ['contextmenu','copy','cut','dragstart','selectstart'].forEach(function(ev){
+    webFsEl.addEventListener(ev,function(e){ e.preventDefault(); });
+  });
+  document.getElementById('webFsClose').addEventListener('click',closeWebFs);
+  document.getElementById('webFsReg').addEventListener('click',closeWebFs);
+  document.addEventListener('keydown',function(e){
+    if(!webFsIsOpen) return;
+    if(e.key==='Escape'){ closeWebFs(); return; }
+    if((e.ctrlKey||e.metaKey) && 'spucxa'.indexOf((e.key||'').toLowerCase())!==-1){
+      e.preventDefault();
+      toast('Bản demo chỉ để xem trước — không chép, không lưu hay tải về được bạn nhé');
+    }
+  });
+}
 
 /* ================= PRODUCTS RENDER =================
    Thẻ sản phẩm: tên gói, giá, mô tả ngắn, dòng "Phù hợp với", danh sách "Gồm có"

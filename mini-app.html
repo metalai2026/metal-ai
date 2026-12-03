@@ -239,6 +239,21 @@ section[id],.hero{scroll-margin-top:72px}
 .upload-preview img{width:100%;height:180px;object-fit:cover;display:block}
 .demo-badge{display:inline-flex;align-items:center;gap:6px;background:var(--cyan-soft);color:var(--blue-d);border:1px solid var(--line2);font-size:11.5px;font-weight:800;border-radius:999px;padding:5px 10px}
 .tpl-dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;vertical-align:-1px;border:1px solid rgba(11,42,74,.25);flex:none}
+/* ---------- Bảng màu cho demo ảnh & demo web: màu gợi ý + tự chọn đúng màu của khách ---------- */
+.color-hint{font-size:12.5px;color:var(--muted);line-height:1.55;margin:0 0 10px}
+.swatch-grid{display:flex;flex-wrap:wrap;gap:8px}
+.swatch{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line2);background:var(--surface);color:var(--ink2);border-radius:999px;padding:7px 12px 7px 8px;font-size:12.5px;font-weight:700;cursor:pointer;min-height:40px;line-height:1.25;text-align:left}
+.swatch:hover{border-color:var(--blue);color:var(--blue-d)}
+.swatch.active{background:var(--cyan-soft);border-color:var(--blue);color:var(--blue-d);box-shadow:0 0 0 3px rgba(8,119,216,.14)}
+.swatch .sw-dot{width:22px;height:22px;border-radius:50%;flex:none;border:1px solid rgba(11,42,74,.22);box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+.custom-color-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;background:var(--surface);border:1px dashed var(--line2);border-radius:12px;padding:10px 12px}
+.custom-color-row:focus-within{border-color:var(--blue)}
+.custom-color-pick{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:800;color:var(--ink2);cursor:pointer}
+.custom-color-pick input[type="color"]{width:46px;height:40px;min-height:40px;padding:3px;border:1px solid var(--line2);border-radius:10px;background:var(--surface);cursor:pointer;flex:none}
+.hex-input{width:104px;padding:10px 11px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font-size:13px;font-weight:700;text-transform:uppercase;outline:none;min-height:40px}
+.hex-input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(8,119,216,.14)}
+.color-state{flex:1 1 180px;min-width:160px;font-size:12.5px;font-weight:700;color:var(--blue-d);line-height:1.45}
+.color-state b{color:var(--navy)}
 .locked-box{display:none;border:1px solid var(--line2);background:var(--cyan-soft);border-radius:14px;padding:16px}
 .locked-box.show{display:block}
 .locked-box h4{margin:0 0 6px;font-size:15px}
@@ -1349,7 +1364,7 @@ footer::before{background:var(--line2);box-shadow:none;height:1px}
             <div class="tool-pane" data-pane="image" hidden>
               <div id="imgFormWrap">
                 <h3>Thiết kế ảnh sản phẩm từ ảnh của bạn</h3>
-                <p class="hint">Tải ảnh sản phẩm thật của shop lên — Metal.AI dựng thành <strong>poster sản phẩm hoàn thiện</strong> chuẩn đăng Facebook/Zalo: ảnh nằm trong thẻ bo góc lớn trên nền thương hiệu của mẫu bạn chọn, kèm huy hiệu giảm giá, giá và nội dung theo đúng những gì bạn nhập, thêm caption viết sẵn. Chọn 1 trong 3 mẫu poster ở dưới trước khi bấm thiết kế.</p>
+                <p class="hint">Tải ảnh sản phẩm thật của shop lên — Metal.AI dựng thành <strong>poster sản phẩm hoàn thiện</strong> chuẩn đăng Facebook/Zalo: ảnh nằm trong thẻ bo góc lớn trên nền thương hiệu của mẫu bạn chọn, kèm huy hiệu giảm giá, giá và nội dung theo đúng những gì bạn nhập, thêm caption viết sẵn. Chọn 1 trong 3 mẫu poster ở dưới, rồi chọn thêm <strong>màu trong bảng màu</strong> — dùng màu gợi ý có sẵn hoặc tự chọn đúng màu thương hiệu của shop — trước khi bấm thiết kế.</p>
                 <div class="field">
                   <label for="imgFile">Ảnh sản phẩm của bạn *</label>
                   <label class="upload-zone" for="imgFile">
@@ -1387,6 +1402,28 @@ footer::before{background:var(--line2);box-shadow:none;height:1px}
                     <button type="button" class="pill" data-tpl="bold"><span class="tpl-dot" style="background:linear-gradient(135deg,#171b21,#ffb020)"></span>Đậm nổi bật</button>
                   </div>
                 </div>
+                <div class="field">
+                  <label>Bảng màu poster — chọn đúng màu của shop bạn</label>
+                  <p class="color-hint">Ở chế độ mặc định, poster dùng màu theo mẫu bạn chọn ở trên. Bạn có thể bấm một màu gợi ý bên dưới để đổi tông ngay, hoặc tự chọn / nhập mã màu đúng màu thương hiệu của shop — nền, khung và điểm nhấn của poster sẽ đổi theo màu đó.</p>
+                  <div class="swatch-grid" id="imgColors" role="group" aria-label="Bảng màu gợi ý cho poster">
+                    <button type="button" class="swatch active" data-img-color="default"><span class="sw-dot" style="background:linear-gradient(135deg,#0a4d8c,#0da8c7 55%,#ffb020)"></span>Mặc định theo mẫu</button>
+                    <button type="button" class="swatch" data-img-color="#7C3AED" data-img-color-name="Tím sang trọng"><span class="sw-dot" style="background:#7C3AED"></span>Tím sang trọng</button>
+                    <button type="button" class="swatch" data-img-color="#B23A5E" data-img-color-name="Hồng rose"><span class="sw-dot" style="background:#B23A5E"></span>Hồng rose</button>
+                    <button type="button" class="swatch" data-img-color="#0F766E" data-img-color-name="Xanh ngọc"><span class="sw-dot" style="background:#0F766E"></span>Xanh ngọc</button>
+                    <button type="button" class="swatch" data-img-color="#1E7D4F" data-img-color-name="Xanh lá"><span class="sw-dot" style="background:#1E7D4F"></span>Xanh lá</button>
+                    <button type="button" class="swatch" data-img-color="#D3542E" data-img-color-name="Cam ấm"><span class="sw-dot" style="background:#D3542E"></span>Cam ấm</button>
+                    <button type="button" class="swatch" data-img-color="#8B5A2B" data-img-color-name="Nâu cà phê"><span class="sw-dot" style="background:#8B5A2B"></span>Nâu cà phê</button>
+                    <button type="button" class="swatch" data-img-color="#9B2226" data-img-color-name="Đỏ đô"><span class="sw-dot" style="background:#9B2226"></span>Đỏ đô</button>
+                    <button type="button" class="swatch" data-img-color="#B7791F" data-img-color-name="Vàng gold"><span class="sw-dot" style="background:#B7791F"></span>Vàng gold</button>
+                    <button type="button" class="swatch" data-img-color="#DB2777" data-img-color-name="Hồng đậm"><span class="sw-dot" style="background:#DB2777"></span>Hồng đậm</button>
+                    <button type="button" class="swatch" data-img-color="#2B3440" data-img-color-name="Xám than"><span class="sw-dot" style="background:#2B3440"></span>Xám than</button>
+                  </div>
+                  <div class="custom-color-row">
+                    <label class="custom-color-pick" for="imgCustomColor"><input type="color" id="imgCustomColor" value="#0a4d8c"><span>Tự chọn màu của shop</span></label>
+                    <input class="hex-input" id="imgCustomHex" type="text" value="#0A4D8C" maxlength="7" spellcheck="false" autocomplete="off" aria-label="Nhập mã màu HEX cho poster, ví dụ #7C3AED">
+                    <span class="color-state" id="imgColorState">Đang dùng: <b>Mặc định theo mẫu</b></span>
+                  </div>
+                </div>
                 <button class="btn block" type="button" id="btnImage">Thiết kế poster + viết caption ngay</button>
                 <div class="demo-used-box" hidden>
                   <p>Bạn đã dùng hết lượt demo miễn phí của công cụ này. Để dùng tiếp không giới hạn, đăng ký gói Metal.AI hoặc nhắn An để được mở thêm lượt.</p>
@@ -1402,7 +1439,7 @@ footer::before{background:var(--line2);box-shadow:none;height:1px}
             <!-- WEBSITE DEMO FORM -->
             <div class="tool-pane" data-pane="website" hidden>
               <h3>AI dựng website demo cho shop của bạn</h3>
-              <p class="hint">Đưa thông tin sản phẩm vào — hoặc <strong>tải file Excel / Word chứa nội dung sản phẩm</strong> ở ô đầu tiên — Metal.AI dựng ngay một <strong>website demo 7 section</strong> với <strong>màu sắc và hình ảnh chủ đạo tự khớp ngành hàng &amp; sản phẩm của bạn</strong>. Tải ảnh sản phẩm lên thì ảnh đó thành hình chủ đạo của web luôn. Section cuối của web là <strong>form đăng ký tư vấn &amp; đặt hàng</strong> cho khách của shop bạn. Dựng xong, giao diện web <strong>tự mở ra toàn màn hình như một website thật</strong> để bạn xem. <span class="demo-badge">Mỗi khách chỉ dựng được 1 lần — bản demo chỉ xem trước, không chép, không lưu, không tải về</span></p>
+              <p class="hint">Đưa thông tin sản phẩm vào — hoặc <strong>tải file Excel / Word chứa nội dung sản phẩm</strong> ở ô đầu tiên — Metal.AI dựng ngay một <strong>website demo 7 section</strong> với <strong>màu sắc và hình ảnh chủ đạo tự khớp ngành hàng &amp; sản phẩm của bạn</strong> — hoặc bạn tự chọn đúng màu của shop trong <strong>bảng màu</strong> bên dưới (có sẵn các màu gợi ý và ô tự chọn màu). Tải ảnh sản phẩm lên thì ảnh đó thành hình chủ đạo của web luôn. Section cuối của web là <strong>form đăng ký tư vấn &amp; đặt hàng</strong> cho khách của shop bạn. Dựng xong, giao diện web <strong>tự mở ra toàn màn hình như một website thật</strong> để bạn xem. <span class="demo-badge">Mỗi khách chỉ dựng được 1 lần — bản demo chỉ xem trước, không chép, không lưu, không tải về</span></p>
               <div class="field">
                 <label for="wProdFile">Tải file nội dung sản phẩm <span class="opt">(không bắt buộc — có file thì web chuẩn hơn hẳn)</span></label>
                 <label class="file-drop" for="wProdFile">
@@ -1460,7 +1497,8 @@ footer::before{background:var(--line2);box-shadow:none;height:1px}
                 <div class="upload-preview" id="wImgPreviewWrap"><img id="wImgPreview" alt="Ảnh sản phẩm bạn vừa tải lên để làm hình chủ đạo cho website demo"></div>
               </div>
               <div class="field">
-                <label>Màu chủ đạo của website</label>
+                <label>Bảng màu website — chọn đúng màu của shop bạn</label>
+                <p class="color-hint">Ở chế độ mặc định, website tự phối màu theo ngành hàng. Bạn có thể chọn một màu gợi ý bên dưới, hoặc tự chọn / nhập mã màu đúng màu thương hiệu của shop — toàn bộ website demo sẽ đổi sang tông màu đó.</p>
                 <div class="pills" id="wColor">
                   <button type="button" class="pill active" data-color="auto"><span class="tpl-dot" style="background:linear-gradient(135deg,#0a4d8c,#d3542e 55%,#b23a5e)"></span>Tự động theo ngành</button>
                   <button type="button" class="pill" data-color="blue"><span class="tpl-dot" style="background:#0a4d8c"></span>Xanh biển</button>
@@ -1468,6 +1506,17 @@ footer::before{background:var(--line2);box-shadow:none;height:1px}
                   <button type="button" class="pill" data-color="rose"><span class="tpl-dot" style="background:#b23a5e"></span>Hồng rose</button>
                   <button type="button" class="pill" data-color="orange"><span class="tpl-dot" style="background:#d3542e"></span>Cam ấm</button>
                   <button type="button" class="pill" data-color="charcoal"><span class="tpl-dot" style="background:#2b3440"></span>Xám đậm</button>
+                  <button type="button" class="pill" data-color="purple"><span class="tpl-dot" style="background:#7c3aed"></span>Tím sang trọng</button>
+                  <button type="button" class="pill" data-color="teal"><span class="tpl-dot" style="background:#0f766e"></span>Xanh ngọc</button>
+                  <button type="button" class="pill" data-color="coffee"><span class="tpl-dot" style="background:#8b5a2b"></span>Nâu cà phê</button>
+                  <button type="button" class="pill" data-color="wine"><span class="tpl-dot" style="background:#9b2226"></span>Đỏ đô</button>
+                  <button type="button" class="pill" data-color="gold"><span class="tpl-dot" style="background:#b7791f"></span>Vàng gold</button>
+                  <button type="button" class="pill" data-color="pink"><span class="tpl-dot" style="background:#db2777"></span>Hồng đậm</button>
+                </div>
+                <div class="custom-color-row">
+                  <label class="custom-color-pick" for="wCustomColor"><input type="color" id="wCustomColor" value="#0a4d8c"><span>Tự chọn màu của shop</span></label>
+                  <input class="hex-input" id="wCustomHex" type="text" value="#0A4D8C" maxlength="7" spellcheck="false" autocomplete="off" aria-label="Nhập mã màu HEX cho website, ví dụ #7C3AED">
+                  <span class="color-state" id="wColorState">Đang dùng: <b>Tự động theo ngành (mặc định)</b></span>
                 </div>
               </div>
               <button class="btn block" type="button" id="btnWebsite">Dựng website demo ngay</button>
@@ -2835,12 +2884,48 @@ imgFileEl.addEventListener('change',function(){
   var of=document.getElementById('pOffer').value.trim();
   if(of && !document.getElementById('imgOffer').value.trim()) document.getElementById('imgOffer').value=of;
 });
+var imgBaseTpl='navy', imgColorMode='default';
 document.querySelectorAll('#imgTpl .pill').forEach(function(b){
   b.addEventListener('click',function(){
     document.querySelectorAll('#imgTpl .pill').forEach(function(x){ x.classList.remove('active'); });
-    b.classList.add('active'); imgTpl=b.getAttribute('data-tpl')||'navy';
+    b.classList.add('active'); imgBaseTpl=b.getAttribute('data-tpl')||'navy';
+    imgTpl=(imgColorMode==='custom')?'custom':imgBaseTpl;
   });
 });
+function setImgCustomColor(hex,label){
+  var nh=normHex(hex); if(!nh) return false;
+  imgColorMode='custom'; POSTER_TPLS.custom=buildPosterPal(nh); imgTpl='custom';
+  var ci=document.getElementById('imgCustomColor'), hx=document.getElementById('imgCustomHex');
+  if(ci) ci.value=nh.toLowerCase(); if(hx) hx.value=nh;
+  var st=document.getElementById('imgColorState');
+  if(st) st.innerHTML='Đang dùng: <b>'+(label||'Màu tự chọn')+' · '+nh+'</b>';
+  return true;
+}
+function setImgDefaultColor(){
+  imgColorMode='default'; imgTpl=imgBaseTpl;
+  var st=document.getElementById('imgColorState');
+  if(st) st.innerHTML='Đang dùng: <b>Mặc định theo mẫu</b>';
+}
+document.querySelectorAll('#imgColors .swatch').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('#imgColors .swatch').forEach(function(x){ x.classList.remove('active'); });
+    b.classList.add('active');
+    var v=b.getAttribute('data-img-color');
+    if(!v||v==='default') setImgDefaultColor();
+    else setImgCustomColor(v,b.getAttribute('data-img-color-name')||'Màu gợi ý');
+  });
+});
+(function(){
+  var ci=document.getElementById('imgCustomColor'), hx=document.getElementById('imgCustomHex');
+  function activateCustom(){
+    document.querySelectorAll('#imgColors .swatch').forEach(function(x){ x.classList.remove('active'); });
+  }
+  if(ci) ci.addEventListener('input',function(){ activateCustom(); setImgCustomColor(ci.value,'Màu tự chọn'); });
+  if(hx){
+    hx.addEventListener('input',function(){ var nh=normHex(hx.value); if(nh){ activateCustom(); setImgCustomColor(nh,'Màu tự chọn'); if(ci) ci.value=nh.toLowerCase(); } });
+    hx.addEventListener('blur',function(){ var nh=normHex(hx.value); if(nh) hx.value=nh; });
+  }
+})();
 function wrapText(ctx,text,x,y,maxW,lineH,maxLines){
   var words=(''+text).split(/\s+/), line='', lines=[];
   for(var i=0;i<words.length;i++){
@@ -2851,6 +2936,23 @@ function wrapText(ctx,text,x,y,maxW,lineH,maxLines){
   if(line && lines.length<maxLines) lines.push(line);
   lines.forEach(function(l,i){ ctx.fillText(l,x,y+i*lineH); });
   return lines.length;
+}
+/* ---------- Bảng màu tự chọn: tiện ích màu dùng chung cho poster & website demo ---------- */
+function hexRgb(h){ h=(''+h).replace('#','').trim(); if(h.length===3) h=h.split('').map(function(c){return c+c;}).join(''); if(!/^[0-9a-fA-F]{6}$/.test(h)) return null; var n=parseInt(h,16); return {r:(n>>16)&255,g:(n>>8)&255,b:n&255}; }
+function rgbHex(r,g,b){ function c(v){ v=Math.max(0,Math.min(255,Math.round(v))); var s=v.toString(16); return s.length<2?'0'+s:s; } return '#'+c(r)+c(g)+c(b); }
+function mixHex(h,target,amt){ var a=hexRgb(h), b=hexRgb(target); if(!a||!b) return h; amt=Math.max(0,Math.min(1,amt)); return rgbHex(a.r+(b.r-a.r)*amt, a.g+(b.g-a.g)*amt, a.b+(b.b-a.b)*amt); }
+function darkenHex(h,amt){ return mixHex(h,'#000000',amt); }
+function lightenHex(h,amt){ return mixHex(h,'#ffffff',amt); }
+function hexLum(h){ var c=hexRgb(h); if(!c) return 0; return (0.299*c.r+0.587*c.g+0.114*c.b)/255; }
+function normHex(v){ var c=hexRgb(v); if(!c) return null; return rgbHex(c.r,c.g,c.b).toUpperCase(); }
+function buildPosterPal(hex){
+  if(hexLum(hex)>0.62){
+    return {panel:'#ffffff',panel2:mixHex(hex,'#ffffff',0.82),bg1:'#ffffff',bg2:mixHex(hex,'#ffffff',0.76),deco:hex,headSub:'rgba(11,42,74,.62)',pill:mixHex(hex,'#ffffff',0.8),pillInk:darkenHex(hex,0.35),ink:'#0b2a4a',sub:'rgba(11,42,74,.82)',faint:'rgba(11,42,74,.5)',line:'rgba(11,42,74,.16)',accent1:darkenHex(hex,0.32),accent2:darkenHex(hex,0.18),offerInk:'#ffffff',mark1:darkenHex(hex,0.18),mark2:darkenHex(hex,0.32),markInk:'#ffffff',cat:darkenHex(hex,0.35),price:darkenHex(hex,0.42),cta1:darkenHex(hex,0.28),cta2:darkenHex(hex,0.15),ctaInk:'#ffffff',badge1:'#ff5a3c',badge2:'#e63b3b',shadow:'rgba(11,42,74,.28)',_light:true};
+  }
+  return {panel:darkenHex(hex,0.3),panel2:darkenHex(hex,0.16),bg1:hex,bg2:darkenHex(hex,0.44),deco:lightenHex(hex,0.3),headSub:'rgba(255,255,255,.85)',pill:'rgba(255,255,255,.15)',pillInk:lightenHex(hex,0.55),ink:'#ffffff',sub:'rgba(255,255,255,.86)',faint:'rgba(255,255,255,.55)',line:'rgba(255,255,255,.22)',accent1:'#ffb020',accent2:'#ff8a3c',offerInk:'#3d2700',mark1:lightenHex(hex,0.22),mark2:hex,markInk:'#ffffff',cat:lightenHex(hex,0.5),price:'#ffd35c',cta1:'#ffb020',cta2:'#ff8a3c',ctaInk:'#3d2700',badge1:'#ff5a3c',badge2:'#e63b3b',shadow:'rgba(2,16,36,.5)',_light:false};
+}
+function buildWebPal(hex){
+  return {p:hex.toLowerCase(),d:darkenHex(hex,0.45),a:'#ffb020',s:mixHex(hex,'#ffffff',0.92)};
 }
 /* ---------- Poster sản phẩm hoàn thiện: ảnh phủ toàn khung + panel nội dung dựng theo đúng content khách nhập ---------- */
 var POSTER_TPLS={
@@ -3013,7 +3115,7 @@ function drawDesigned(cb){
   ctx.fillText('Thiết kế bởi Metal.AI',S-MX,titleTop+22);
   ctx.textAlign='left';
   if(benefit){
-    drawCheck(ctx,MX+11,titleBottom+32,11,P.accent1,(imgTpl==='light')?'#ffffff':P.bg2);
+    drawCheck(ctx,MX+11,titleBottom+32,11,P.accent1,(imgTpl==='light'||P._light)?'#ffffff':P.bg2);
     ctx.fillStyle=P.sub; ctx.font='500 21px '+F;
     ctx.fillText(fitLine(ctx,benefit,CW-40),MX+34,titleBottom+40);
   }
@@ -3036,7 +3138,7 @@ function drawDesigned(cb){
   ctx.fillStyle=cg; rrPath(ctx,ctaX,ctaY,ctaW,ctaH,32); ctx.fill(); ctx.restore();
   ctx.fillStyle=P.ctaInk;
   ctx.beginPath(); ctx.arc(ctaX+33,ctaY+ctaH/2,13,0,7); ctx.fill();
-  ctx.fillStyle=(imgTpl==='light')?'#0a4d8c':'#ffb020';
+  ctx.fillStyle=(imgTpl==='light'||P._light)?'#0a4d8c':'#ffb020';
   ctx.beginPath(); ctx.arc(ctaX+28,ctaY+ctaH/2-1,2.4,0,7); ctx.arc(ctaX+33,ctaY+ctaH/2-1,2.4,0,7); ctx.arc(ctaX+38,ctaY+ctaH/2-1,2.4,0,7); ctx.fill();
   ctx.fillStyle=P.ctaInk; ctx.font='800 25px '+F; ctx.textAlign='center'; ctx.textBaseline='middle';
   ctx.fillText(ctaTxt,ctaX+ctaW/2+15,ctaY+ctaH/2+1);
@@ -3127,7 +3229,13 @@ var WEB_PALS={
   green:{p:'#1e7d4f',d:'#0d3d26',a:'#ffc53d',s:'#eaf7ef'},
   rose:{p:'#b23a5e',d:'#571c30',a:'#ffd166',s:'#fbeef2'},
   orange:{p:'#d3542e',d:'#6e2410',a:'#ffd166',s:'#fdf1e7'},
-  charcoal:{p:'#2b3440',d:'#12161c',a:'#ffb020',s:'#eef1f4'}
+  charcoal:{p:'#2b3440',d:'#12161c',a:'#ffb020',s:'#eef1f4'},
+  purple:{p:'#7c3aed',d:'#3b1470',a:'#ffb020',s:'#f1eafb'},
+  teal:{p:'#0f766e',d:'#07332f',a:'#ffc53d',s:'#e8f6f3'},
+  coffee:{p:'#8b5a2b',d:'#402708',a:'#ffd166',s:'#faf2e7'},
+  wine:{p:'#9b2226',d:'#470d10',a:'#ffd166',s:'#fbeeee'},
+  gold:{p:'#b7791f',d:'#543806',a:'#ffd166',s:'#faf0da'},
+  pink:{p:'#db2777',d:'#670f36',a:'#ffd166',s:'#fcecf4'}
 };
 var WEB_IND_PAL={
   'Thời trang':WEB_PALS.rose,
@@ -3142,12 +3250,37 @@ var WEB_IND_PAL={
 };
 var webColor='auto', webImgUrl='';
 var lastWebHTML='', lastWebShop='';
+function setWebState(html){ var st=document.getElementById('wColorState'); if(st) st.innerHTML=html; }
 document.querySelectorAll('#wColor .pill').forEach(function(b){
   b.addEventListener('click',function(){
     document.querySelectorAll('#wColor .pill').forEach(function(x){ x.classList.remove('active'); });
     b.classList.add('active'); webColor=b.getAttribute('data-color')||'auto';
+    if(webColor==='auto') setWebState('Đang dùng: <b>Tự động theo ngành (mặc định)</b>');
+    else {
+      var pal=WEB_PALS[webColor]; var label=b.textContent.trim();
+      setWebState('Đang dùng: <b>'+label+(pal?' · '+pal.p.toUpperCase():'')+'</b>');
+      var ci=document.getElementById('wCustomColor'), hx=document.getElementById('wCustomHex');
+      if(pal&&ci) ci.value=pal.p; if(pal&&hx) hx.value=pal.p.toUpperCase();
+    }
   });
 });
+function setWebCustomColor(hex){
+  var nh=normHex(hex); if(!nh) return false;
+  WEB_PALS.custom=buildWebPal(nh); webColor='custom';
+  document.querySelectorAll('#wColor .pill').forEach(function(x){ x.classList.remove('active'); });
+  var ci=document.getElementById('wCustomColor'), hx=document.getElementById('wCustomHex');
+  if(ci) ci.value=nh.toLowerCase(); if(hx) hx.value=nh;
+  setWebState('Đang dùng: <b>Màu tự chọn · '+nh+'</b>');
+  return true;
+}
+(function(){
+  var ci=document.getElementById('wCustomColor'), hx=document.getElementById('wCustomHex');
+  if(ci) ci.addEventListener('input',function(){ setWebCustomColor(ci.value); });
+  if(hx){
+    hx.addEventListener('input',function(){ if(normHex(hx.value)) setWebCustomColor(hx.value); });
+    hx.addEventListener('blur',function(){ var nh=normHex(hx.value); if(nh) hx.value=nh; });
+  }
+})();
 var wImgFileEl=document.getElementById('wImgFile');
 wImgFileEl.addEventListener('change',function(){
   var f=wImgFileEl.files && wImgFileEl.files[0];
@@ -3674,7 +3807,7 @@ var NEED_INFO={
     why:'trong gói, lịch content được lên theo đúng đợt bán, ngày lễ và sản phẩm thật của shop anh/chị, tuần nào cũng có sẵn thay vì lên thử một tuần như demo'},
   image:{label:'thiết kế ảnh sản phẩm để đăng bán', productId:'marketing', demo:'image', demoName:'Thiết kế ảnh sản phẩm',
     solve:'Khách chỉ cần có ảnh sản phẩm chụp thật — AI dựng thành poster sản phẩm hoàn thiện kiểu studio: ảnh nằm trọn trong thẻ bo góc lớn đổ bóng mềm trên nền thương hiệu (nền mờ trong thẻ là chính ảnh đó nên không bị cắt mất sản phẩm), huy hiệu % giảm giá đọc từ ưu đãi chồng lên góc thẻ, phía dưới là nội dung dựng theo đúng những gì khách nhập gồm tên sản phẩm viết hoa chuẩn tiêu đề, dòng lợi ích, giá tự định dạng, nút kêu gọi inbox và hàng điểm tin cậy theo ngành hàng, đồng thời viết sẵn caption đi kèm. Ra một poster vuông 1080×1080 tải về đăng được ngay.',
-    steps:'chuẩn bị sẵn <b>1 ảnh sản phẩm rõ nét</b> → bấm chọn ảnh tải lên → điền <b>tên shop, tên sản phẩm, điểm nổi bật (không bắt buộc), ưu đãi, giá</b> → chọn <b>1 trong 3 mẫu poster</b> (Navy chuyên nghiệp / Trắng tối giản / Đậm nổi bật) → bấm <b>Thiết kế poster + viết caption ngay</b> → tải poster về và chép caption để đăng. Lưu ý nhỏ: demo thiết kế ảnh chỉ dùng được <b>1 lần</b> nên anh/chị chọn ảnh ưng ý nhất nhé',
+    steps:'chuẩn bị sẵn <b>1 ảnh sản phẩm rõ nét</b> → bấm chọn ảnh tải lên → điền <b>tên shop, tên sản phẩm, điểm nổi bật (không bắt buộc), ưu đãi, giá</b> → chọn <b>1 trong 3 mẫu poster</b> (Navy chuyên nghiệp / Trắng tối giản / Đậm nổi bật) → chọn <b>màu trong bảng màu</b>: để mặc định theo mẫu, bấm một màu gợi ý có sẵn, hoặc tự chọn / nhập mã màu đúng màu thương hiệu của shop → bấm <b>Thiết kế poster + viết caption ngay</b> → tải poster về và chép caption để đăng. Lưu ý nhỏ: demo thiết kế ảnh chỉ dùng được <b>1 lần</b> nên anh/chị chọn ảnh ưng ý nhất nhé',
     why:'bản đầy đủ thiết kế không giới hạn, theo đúng màu sắc và phong cách riêng của shop anh/chị'},
   video:{label:'làm video bán hàng (TikTok / Reels)', productId:'marketing', demo:'post', demoName:'Viết bài quảng cáo',
     solve:'Video bán hàng bắt đầu từ kịch bản và câu mở đầu (hook) giữ người xem ở lại. Trong lúc chờ dùng thử phần dựng video, anh/chị có thể dùng ngay công cụ Viết bài quảng cáo để AI soạn hook và nội dung — đó chính là phần khó nhất của một video bán hàng.',
@@ -3690,7 +3823,7 @@ var NEED_INFO={
     why:'đây là gói duy nhất gồm cả hai hệ thống trợ lý Marketing + Bán hàng, tự động hóa n8n/Make và cả trang đích/website mini, thiết lập theo đúng cách vận hành của anh/chị'},
   website:{label:'làm website / trang đích bán hàng cho shop', productId:'setup', demo:'website', demoName:'Làm website demo',
     solve:'Có website riêng thì khách tin hơn hẳn, và shop có một chỗ đàng hoàng để chạy quảng cáo đổ khách về thay vì chỉ có mỗi Facebook. Ngay trên trang này, anh/chị chỉ cần nhập thông tin sản phẩm là AI dựng luôn một website demo gồm 6 section — thanh điều hướng & hero, lợi ích nổi bật, giới thiệu sản phẩm, giá & ưu đãi, khách hàng nói gì và phần liên hệ — với màu sắc và hình ảnh chủ đạo tự khớp theo ngành hàng và sản phẩm của shop mình. Bản demo chỉ để xem trước ngay trên trang, không chép hay tải về được.',
-    steps:'nhập <b>tên shop + tên sản phẩm chính</b> → chọn <b>ngành hàng</b> → chọn <b>màu chủ đạo</b> (để “Tự động theo ngành” là AI tự phối màu theo sản phẩm của anh/chị) → nếu có sẵn <b>ảnh sản phẩm</b> thì tải lên để làm hình chủ đạo cho web → bấm <b>Dựng website demo ngay</b> rồi cuộn xem hết 6 section trong khung kết quả',
+    steps:'nhập <b>tên shop + tên sản phẩm chính</b> → chọn <b>ngành hàng</b> → chọn <b>màu trong bảng màu</b> (để “Tự động theo ngành” là AI tự phối màu theo sản phẩm của anh/chị, hoặc bấm một màu gợi ý / tự chọn đúng màu thương hiệu của shop) → nếu có sẵn <b>ảnh sản phẩm</b> thì tải lên để làm hình chủ đạo cho web → bấm <b>Dựng website demo ngay</b> rồi cuộn xem hết 6 section trong khung kết quả',
     why:'gói này gồm phần xây dựng trang đích & website mini thật cho shop anh/chị: có tên miền riêng, đăng sản phẩm thật, nhận đăng ký và đơn hàng — thuộc về shop mình 100% chứ không chỉ là bản xem trước như demo'}
 };
 var NEED_FORM={
@@ -3783,8 +3916,8 @@ function openDemo(tool){
     post:'Điền tên shop (bắt buộc) và tên sản phẩm của anh/chị, thêm ưu đãi nếu có, rồi bấm “Tạo bài viết ngay”. Xong bấm “Chép bài viết” và “Mở Facebook” để đăng luôn ạ.',
     inbox:'Bấm thử một câu khách hay hỏi có sẵn, hoặc dán câu hỏi thật shop mình vừa nhận, điền thêm giá/ship nếu có rồi bấm “Tạo câu trả lời” ạ.',
     calendar:'Nhập sản phẩm chính, chọn mục tiêu tuần này rồi bấm “Lên lịch 7 ngày chi tiết”. Nhớ bấm “Xem thêm” ở từng ngày để đọc bài viết hoàn chỉnh ạ.',
-    image:'Chọn ảnh sản phẩm rõ nét nhất của shop, điền tên shop/sản phẩm/ưu đãi/giá, chọn 1 trong 3 mẫu poster rồi bấm “Thiết kế poster + viết caption ngay”. Demo này chỉ dùng được 1 lần nên anh/chị chọn ảnh ưng ý nhất nhé.',
-    website:'Nhập tên shop và tên sản phẩm, chọn ngành hàng và màu chủ đạo (hoặc để “Tự động theo ngành”), tải ảnh sản phẩm lên làm hình chủ đạo nếu có — và tải thêm file Excel/Word chứa nội dung sản phẩm để danh mục trên web lấy đúng dữ liệu thật — rồi bấm “Dựng website demo ngay”. Bản demo gồm 7 section, cuối web có form đăng ký cho khách, và chỉ để xem trước ngay trên trang — không chép hay tải về được ạ.'
+    image:'Chọn ảnh sản phẩm rõ nét nhất của shop, điền tên shop/sản phẩm/ưu đãi/giá, chọn 1 trong 3 mẫu poster và chọn màu trong bảng màu (mặc định theo mẫu, một màu gợi ý có sẵn, hoặc tự chọn đúng màu của shop) rồi bấm “Thiết kế poster + viết caption ngay”. Demo này chỉ dùng được 1 lần nên anh/chị chọn ảnh ưng ý nhất nhé.',
+    website:'Nhập tên shop và tên sản phẩm, chọn ngành hàng và màu trong bảng màu (mặc định “Tự động theo ngành”, một màu gợi ý có sẵn, hoặc tự chọn đúng màu của shop), tải ảnh sản phẩm lên làm hình chủ đạo nếu có — và tải thêm file Excel/Word chứa nội dung sản phẩm để danh mục trên web lấy đúng dữ liệu thật — rồi bấm “Dựng website demo ngay”. Bản demo gồm 7 section, cuối web có form đăng ký cho khách, và chỉ để xem trước ngay trên trang — không chép hay tải về được ạ.'
   };
   botSay('Dạ, An mở công cụ <b>'+esc(names[tool]||'demo')+'</b> cho anh/chị đây ạ. Cách làm: '+tips[tool]);
   setTimeout(function(){

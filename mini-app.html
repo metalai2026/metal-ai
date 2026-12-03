@@ -735,6 +735,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[role="tab"]:focus-vi
 /* --- Xuất hiện 3D khi cuộn tới: trượt lên + xoay X nhẹ + rõ dần. Nội dung luôn hiển thị mặc định; JS chỉ chạy animation khi phần tử cuộn vào tầm nhìn, nên kể cả khi JS/IntersectionObserver lỗi thì nội dung vẫn hiện đầy đủ --- */
 .js-fx .reveal.visible{animation:fxReveal3d .75s cubic-bezier(.22,.8,.3,1) backwards}
 @keyframes fxReveal3d{from{opacity:0;transform:perspective(950px) rotateX(11deg) translateY(38px)}to{opacity:1;transform:perspective(950px) rotateX(0deg) translateY(0)}}
+/* Section demo (#trai-nghiem): tĩnh hoàn toàn — không xoay 3D khi hiện, không nghiêng theo chuột/chạm */
+.js-fx #trai-nghiem .reveal.visible{animation:none}
+#trai-nghiem .tilt,#trai-nghiem .playground,#trai-nghiem .web-callout,#trai-nghiem .out-box{transform:none!important}
+#trai-nghiem .tilt.tap-pop{animation:none}
 
 /* --- Thẻ nghiêng 3D theo chuột (JS gắn transform) + nảy 1 nhịp khi chạm trên màn cảm ứng --- */
 .tilt{transform-style:preserve-3d;transition:transform .3s cubic-bezier(.22,.8,.3,1),box-shadow .3s ease,border-color .25s ease}
@@ -3979,10 +3983,11 @@ if(finePointer && !reduce){
   var coarseP = window.matchMedia && window.matchMedia('(pointer:coarse)').matches;
 
   /* --- Nghiêng 3D theo chuột cho các thẻ (tối đa ~7-8 độ, ánh sáng theo hướng nghiêng qua --mx/--my) --- */
-  var tiltSel='.prod,.detail-card,.hero-card,.quiz,.feedback-slot,.web-callout,.out-box,.playground';
+  var tiltSel='.prod,.detail-card,.hero-card,.quiz,.feedback-slot';
   function bindTilt(el){
     if(el._tiltBound) return; el._tiltBound=true;
-    var cap=el.classList.contains('playground')?0.35:1; /* khung công cụ lớn: nghiêng rất nhẹ */
+    if(el.closest && el.closest('#trai-nghiem')) return;
+    var cap=1;
     var raf=null, ev=null;
     el.addEventListener('pointermove',function(e){
       if(e.pointerType && e.pointerType!=='mouse' && e.pointerType!=='pen') return;

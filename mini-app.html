@@ -954,6 +954,61 @@ footer::before{background:var(--line2);box-shadow:none;height:1px}
 .a-meta{font-size:12.5px;font-weight:600;color:var(--muted);margin:0 0 10px}
 .a-more{margin-top:auto;font-size:14px;font-weight:800;color:var(--blue-d);text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-height:32px}
 .a-more:hover{text-decoration:underline}
+
+/* ---------- Tải file nội dung sản phẩm (Excel / Word / CSV) + form đăng ký làm web ---------- */
+.file-drop{position:relative;display:flex;gap:13px;align-items:flex-start;border:2px dashed var(--line2);border-radius:14px;background:var(--surface);padding:16px;cursor:pointer;text-align:left}
+.file-drop:hover,.file-drop:focus-within{border-color:var(--blue);background:var(--cyan-soft)}
+.file-drop input{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
+.file-drop .fd-ic{width:44px;height:44px;border-radius:12px;background:var(--grad);color:#fff;display:grid;place-items:center;flex:none}
+.file-drop .fd-main{flex:1;min-width:0}
+.file-drop .fd-main strong{display:block;font-size:14px;color:var(--ink);line-height:1.4}
+.file-drop .fd-main small{display:block;font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.5}
+.file-drop .fd-types{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.file-drop .fd-types span{font-size:10.5px;font-weight:900;letter-spacing:.5px;background:var(--cyan-soft);color:var(--blue-d);border:1px solid var(--line);border-radius:999px;padding:3px 9px}
+.file-result{margin-top:12px;border:1px solid var(--line2);background:var(--cyan-soft);border-radius:13px;padding:13px 15px;font-size:13px;color:var(--ink2)}
+.file-result[hidden]{display:none}
+.file-result .fr-head{display:flex;gap:9px;align-items:flex-start;justify-content:space-between}
+.file-result .fr-name{font-weight:800;color:var(--navy);word-break:break-word}
+.file-result .fr-meta{font-size:12px;color:var(--muted);margin-top:2px}
+.file-result .fr-remove{flex:none;border:1px solid var(--line2);background:var(--surface);color:var(--ink2);width:32px;height:32px;min-height:32px;border-radius:50%;cursor:pointer;font-size:16px;line-height:1;display:grid;place-items:center}
+.file-result ul{list-style:none;margin:10px 0 0;padding:10px 0 0;border-top:1px dashed var(--line2);display:grid;gap:7px}
+.file-result ul li{display:flex;gap:8px;align-items:baseline;font-size:13px;line-height:1.45}
+.file-result ul li::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--cyan);flex:none;transform:translateY(-1px)}
+.file-result ul li b{color:var(--navy)}
+.file-result ul li .fr-price{color:var(--blue-d);font-weight:800;white-space:nowrap}
+.file-result .fr-note{margin:9px 0 0;font-size:12.5px;color:var(--muted)}
+.file-cols{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.file-cols span{font-size:12px;font-weight:700;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 11px;color:var(--ink2)}
+/* Section đăng ký làm website + tải file sản phẩm */
+#dang-ky-web{background:rgba(255,255,255,.6)}
+.webreg-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:26px;align-items:start}
+@media(max-width:900px){.webreg-grid{grid-template-columns:1fr}}
+.webreg-side h3{font-size:19px;margin:0 0 10px;text-wrap:balance}
+.webreg-side>p{font-size:14.5px;color:var(--muted);margin:0 0 18px;line-height:1.65;text-wrap:pretty}
+.webreg-steps{display:grid;gap:12px;margin:0 0 20px}
+.webreg-step{display:flex;gap:13px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:15px 16px;box-shadow:var(--shadow)}
+.webreg-step b.n{width:30px;height:30px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:14px;flex:none}
+.webreg-step strong{display:block;font-size:14.5px;color:var(--navy);margin-bottom:2px}
+.webreg-step span{font-size:13px;color:var(--muted);line-height:1.55;display:block}
+.webreg-form{background:var(--surface);border:1px solid var(--line);border-radius:var(--card-r);background:linear-gradient(180deg,#ffffff,#F6FAFF);box-shadow:var(--shadow-lg);padding:26px;position:relative}
+.webreg-form::before{content:'';position:absolute;top:-1px;left:24px;right:24px;height:3px;border-radius:99px;background:var(--grad)}
+@media(max-width:560px){.webreg-form{padding:22px 16px}}
+.webreg-form h3{font-size:18px;margin:0 0 4px}
+.webreg-form .wf-intro{font-size:13.5px;color:var(--muted);margin:0 0 18px;line-height:1.6}
+/* Danh mục sản phẩm + form đăng ký bên trong website demo do AI dựng */
+.ws-catalog{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:640px){.ws-catalog{grid-template-columns:1fr}}
+.ws-prod{background:#fff;border:1px solid rgba(10,40,70,.12);border-radius:12px;padding:13px 14px;font-size:13px;color:#33475a}
+.ws-prod b{display:block;color:var(--wd);font-size:13.5px;margin-bottom:3px}
+.ws-prod .p-price{color:var(--wp);font-weight:900;font-size:14.5px}
+.ws-prod .p-desc{display:block;margin-top:4px;line-height:1.5}
+.ws-regform{display:grid;gap:9px;max-width:520px;margin:0 auto;text-align:left}
+.ws-regform input,.ws-regform select,.ws-regform textarea{width:100%;padding:11px 13px;border:1px solid rgba(10,40,70,.22);border-radius:10px;background:#fff;color:#22303c;font:inherit;font-size:13.5px;min-height:44px}
+.ws-regform textarea{min-height:64px;resize:vertical}
+.ws-regform .ws-btn{text-align:center;cursor:pointer;border:0;width:100%}
+.ws-regnote{font-size:12px;color:#5b7186;text-align:center;margin:2px 0 0;line-height:1.5}
+.ws-regdone{display:none;background:#E4F6EC;border:1px solid #A9DCC0;color:#14663F;border-radius:10px;padding:11px 13px;font-size:13px;font-weight:700;text-align:center}
+.ws-regdone.show{display:block}
 </style>
 <script>try{if(window.matchMedia&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){document.documentElement.classList.add('js-fx');}}catch(e){}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Metal.AI","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":"vi","url":"https://metalai-tech.pages.dev/","description":"Trải nghiệm Metal.AI trực tiếp: AI viết bài quảng cáo, trả lời inbox khách, lên lịch content 7 ngày, thiết kế ảnh và dựng website demo ngay trên sản phẩm của bạn.","offers":{"@type":"AggregateOffer","lowPrice":"599000","highPrice":"4999000","priceCurrency":"VND"}}</script>
@@ -968,6 +1023,7 @@ footer::before{background:var(--line2);box-shadow:none;height:1px}
       <a href="#trai-nghiem">Trải nghiệm AI</a>
       <a href="#san-pham">Sản phẩm</a>
       <a href="#chi-tiet-san-pham">Chi tiết 4 gói</a>
+      <a href="#dang-ky-web">Đăng ký làm web</a>
       <a href="#feedback">Feedback</a>
       <a href="#bai-viet">Bài viết</a>
       <a href="#dang-ky" data-open-chat>Tư vấn viên An</a>
@@ -984,7 +1040,7 @@ footer::before{background:var(--line2);box-shadow:none;height:1px}
         <span class="sec-kicker">Metal.AI · Trải nghiệm trực tiếp</span>
         <h1>Đừng chỉ nghe về AI.<br><span class="kw">Hãy thử cho AI làm việc</span> <span class="cyan">trên sản phẩm của bạn.</span></h1>
         <p class="hero-claim">AI viết bài quảng cáo trong 5 giây, trả lời inbox như nhân viên thật, lên lịch content cả tuần — ngay trên sản phẩm của bạn.</p>
-        <p class="lead">Nhập tên shop &amp; sản phẩm của bạn — Metal.AI làm thử ngay 5 việc mỗi ngày: viết bài quảng cáo, trả lời inbox, lên lịch content 7 ngày có sẵn bài hoàn chỉnh, thiết kế poster từ ảnh bạn tải lên và dựng website demo 6 section khớp màu &amp; hình sản phẩm. Xem ngay tại đây — hợp thì chọn gói, chưa hợp cứ mang mẫu về dùng. Website demo chỉ để xem trước, website thật nằm trong gói Phòng ban Một người.</p>
+        <p class="lead">Nhập tên shop &amp; sản phẩm của bạn — Metal.AI làm thử ngay 5 việc mỗi ngày: viết bài quảng cáo, trả lời inbox, lên lịch content 7 ngày có sẵn bài hoàn chỉnh, thiết kế poster từ ảnh bạn tải lên và dựng website demo 7 section khớp màu &amp; hình sản phẩm — có sẵn danh mục từ file Excel/Word bạn tải lên và form đăng ký cho khách của shop. Xem ngay tại đây — hợp thì chọn gói, chưa hợp cứ mang mẫu về dùng. Website demo chỉ để xem trước, website thật nằm trong gói Phòng ban Một người.</p>
         <div class="hero-steps">
           <span class="step"><b>1</b> Nhập tên shop & sản phẩm của bạn</span>
           <span class="step"><b>2</b> AI viết bài & thiết kế ảnh theo shop bạn</span>
@@ -1047,7 +1103,7 @@ footer::before{background:var(--line2);box-shadow:none;height:1px}
 
       <button type="button" class="web-callout reveal" id="gotoWebsiteDemo">
         <span class="wc-badge">Mới nhất</span>
-        <span class="wc-text"><strong>Demo làm website</strong> — công cụ thứ 5 vừa thêm: nhập thông tin sản phẩm của bạn, AI dựng ngay website demo 6 section khớp màu &amp; hình chủ đạo. Bản demo chỉ để xem trước ngay tại đây.</span>
+        <span class="wc-text"><strong>Demo làm website</strong> — công cụ thứ 5 vừa thêm: nhập thông tin sản phẩm của bạn, AI dựng ngay website demo 7 section khớp màu &amp; hình chủ đạo — tải file Excel/Word chứa nội dung sản phẩm lên thì danh mục trên web lấy đúng dữ liệu thật của shop, cuối web có sẵn form đăng ký cho khách. Bản demo chỉ để xem trước ngay tại đây.</span>
         <span class="wc-go">Thử demo làm web →</span>
       </button>
 
@@ -1273,7 +1329,16 @@ footer::before{background:var(--line2);box-shadow:none;height:1px}
             <!-- WEBSITE DEMO FORM -->
             <div class="tool-pane" data-pane="website" hidden>
               <h3>AI dựng website demo cho shop của bạn</h3>
-              <p class="hint">Đưa thông tin sản phẩm vào — Metal.AI dựng ngay một <strong>website demo 6 section</strong> với <strong>màu sắc và hình ảnh chủ đạo tự khớp ngành hàng &amp; sản phẩm của bạn</strong>. Tải ảnh sản phẩm lên thì ảnh đó thành hình chủ đạo của web luôn. Dựng xong, giao diện web <strong>tự mở ra toàn màn hình như một website thật</strong> để bạn xem. <span class="demo-badge">Mỗi khách chỉ dựng được 1 lần — bản demo chỉ xem trước, không chép, không lưu, không tải về</span></p>
+              <p class="hint">Đưa thông tin sản phẩm vào — hoặc <strong>tải file Excel / Word chứa nội dung sản phẩm</strong> ở ô đầu tiên — Metal.AI dựng ngay một <strong>website demo 7 section</strong> với <strong>màu sắc và hình ảnh chủ đạo tự khớp ngành hàng &amp; sản phẩm của bạn</strong>. Tải ảnh sản phẩm lên thì ảnh đó thành hình chủ đạo của web luôn. Section cuối của web là <strong>form đăng ký tư vấn &amp; đặt hàng</strong> cho khách của shop bạn. Dựng xong, giao diện web <strong>tự mở ra toàn màn hình như một website thật</strong> để bạn xem. <span class="demo-badge">Mỗi khách chỉ dựng được 1 lần — bản demo chỉ xem trước, không chép, không lưu, không tải về</span></p>
+              <div class="field">
+                <label for="wProdFile">Tải file nội dung sản phẩm <span class="opt">(không bắt buộc — có file thì web chuẩn hơn hẳn)</span></label>
+                <label class="file-drop" for="wProdFile">
+                  <input id="wProdFile" type="file" accept=".xlsx,.xls,.csv,.docx,.doc,.txt,.pdf">
+                  <span class="fd-ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span>
+                  <span class="fd-main"><strong>Bấm để chọn file sản phẩm của shop</strong><small>File Excel hoặc Word chứa tên sản phẩm, giá bán, mô tả, ưu đãi… Hệ thống đọc file ngay trên máy của bạn, tự điền sản phẩm chính và đưa danh sách sản phẩm thật lên web demo.</small><span class="fd-types"><span>EXCEL .XLSX / .XLS</span><span>WORD .DOCX / .DOC</span><span>.CSV</span><span>.TXT</span><span>.PDF</span></span></span>
+                </label>
+                <div class="file-result" id="wFileResult" hidden></div>
+              </div>
               <div class="field">
                 <label for="wShop">Tên shop / thương hiệu *</label>
                 <input id="wShop" type="text" placeholder="VD: Shop Chăn Ga Mây Trắng" autocomplete="off">
@@ -1384,11 +1449,88 @@ footer::before{background:var(--line2);box-shadow:none;height:1px}
     </div>
   </section>
 
+  <!-- ĐĂNG KÝ LÀM WEBSITE + TẢI FILE SẢN PHẨM -->
+  <section id="dang-ky-web">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-top"><span class="sec-num" aria-hidden="true">02</span><span class="sec-kicker">Đăng ký làm website · Gửi kèm file sản phẩm</span></div>
+        <h2>Đăng ký làm website &amp; <span class="kw">tải file sản phẩm của bạn lên</span></h2>
+        <p>Muốn website của shop chuẩn ngay từ đầu? Điền form dưới đây và tải kèm file Excel hoặc Word chứa nội dung sản phẩm của shop — đội ngũ Metal.AI dựng web theo đúng dữ liệu thật đó, không phải nội dung mẫu.</p>
+      </div>
+      <div class="webreg-grid">
+        <div class="webreg-side reveal">
+          <h3>File sản phẩm nên có những gì?</h3>
+          <p>File càng đầy đủ, website dựng ra càng sát với shop của bạn: đúng tên sản phẩm, đúng giá, đúng mô tả — khách xem web là thấy đúng hàng bạn đang bán.</p>
+          <div class="webreg-steps">
+            <div class="webreg-step"><b class="n">1</b><div><strong>Chuẩn bị file sản phẩm</strong><span>Dùng file Excel (.xlsx, .xls, .csv) hoặc Word (.docx, .doc) có sẵn của shop — file quản lý hàng, bảng giá hay catalogue đều được.</span></div></div>
+            <div class="webreg-step"><b class="n">2</b><div><strong>Tải file lên ngay trong form</strong><span>File được đọc ngay trên máy của bạn để lấy danh sách sản phẩm; bản tóm tắt sản phẩm đi kèm thông tin đăng ký gửi về Metal.AI.</span></div></div>
+            <div class="webreg-step"><b class="n">3</b><div><strong>Metal.AI liên hệ &amp; dựng web theo file</strong><span>Đội ngũ liên hệ tư vấn 1-1, rồi dựng website có danh mục sản phẩm thật và form đăng ký cho khách của shop bạn.</span></div></div>
+          </div>
+          <p style="font-size:13px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:var(--navy);margin:0 0 2px">Các cột / nội dung nên có trong file</p>
+          <div class="file-cols">
+            <span>Tên sản phẩm</span><span>Giá bán</span><span>Mô tả / điểm nổi bật</span><span>Ưu đãi đang chạy</span><span>Size / màu / phân loại</span><span>Ghi chú giao hàng &amp; bảo hành</span>
+          </div>
+          <p style="font-size:13.5px;color:var(--muted);margin:16px 0 0;line-height:1.65">Chưa có file? Cứ gửi form không kèm file — hoặc thử ngay công cụ <a href="#trai-nghiem" style="color:var(--blue-d);font-weight:800">Làm website demo</a> ở trên: tải file vào đó là AI dựng bản xem trước từ chính dữ liệu trong file.</p>
+        </div>
+        <div class="webreg-form reveal">
+          <h3>Form đăng ký làm website</h3>
+          <p class="wf-intro">Điền thông tin shop của bạn và tải file sản phẩm lên — Metal.AI liên hệ lại để tư vấn và dựng website.</p>
+          <div class="form-status" id="wrStatus" role="status"></div>
+          <form id="wrForm" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="wrName">Họ và tên *</label>
+                <input id="wrName" type="text" placeholder="Nhập họ và tên" autocomplete="name">
+              </div>
+              <div class="field">
+                <label for="wrPhone">Số điện thoại *</label>
+                <input id="wrPhone" type="tel" placeholder="Nhập số điện thoại" autocomplete="tel">
+              </div>
+              <div class="field">
+                <label for="wrShop">Tên shop / thương hiệu *</label>
+                <input id="wrShop" type="text" placeholder="VD: Shop Chăn Ga Mây Trắng" autocomplete="organization">
+              </div>
+              <div class="field">
+                <label for="wrEmail">Email</label>
+                <input id="wrEmail" type="email" placeholder="Nhập địa chỉ email" autocomplete="email">
+              </div>
+              <div class="field full">
+                <label for="wrNeed">Bạn muốn làm website để làm gì?</label>
+                <select id="wrNeed">
+                  <option value="">Chọn nhu cầu</option>
+                  <option>Làm website bán hàng mới cho shop</option>
+                  <option>Làm trang đích cho một sản phẩm / chiến dịch</option>
+                  <option>Nâng cấp website đang có</option>
+                  <option>Chưa rõ — cần tư vấn trước</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label for="wrProdFile">Tải file nội dung sản phẩm <span class="opt">(Excel / Word / CSV / TXT / PDF — không bắt buộc nhưng nên có)</span></label>
+                <label class="file-drop" for="wrProdFile">
+                  <input id="wrProdFile" type="file" accept=".xlsx,.xls,.csv,.docx,.doc,.txt,.pdf">
+                  <span class="fd-ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span>
+                  <span class="fd-main"><strong>Bấm để chọn file sản phẩm của shop</strong><small>File chứa tên sản phẩm, giá, mô tả… để Metal.AI dựng web đúng nội dung thật của shop bạn.</small><span class="fd-types"><span>EXCEL .XLSX / .XLS</span><span>WORD .DOCX / .DOC</span><span>.CSV</span><span>.TXT</span><span>.PDF</span></span></span>
+                </label>
+                <div class="file-result" id="wrFileResult" hidden></div>
+              </div>
+              <div class="field full">
+                <label for="wrNote">Ghi chú thêm <span class="opt">(không bắt buộc)</span></label>
+                <textarea id="wrNote" placeholder="VD: Shop bán chăn ga, cần web có form đăng ký tư vấn và danh mục theo size giường…" style="min-height:76px"></textarea>
+              </div>
+            </div>
+            <button class="btn block" type="submit" id="wrSubmit" style="font-size:15px;margin-top:18px">Gửi đăng ký làm website</button>
+            <p class="form-note">Thông tin (kèm tóm tắt sản phẩm trong file bạn tải lên) gửi thẳng về hệ thống Metal.AI để đội ngũ liên hệ tư vấn. Không chia sẻ cho bên thứ ba.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- PRODUCTS -->
   <section id="san-pham">
     <div class="wrap">
       <div class="sec-head reveal">
-        <div class="sec-top"><span class="sec-num" aria-hidden="true">02</span><span class="sec-kicker">Bảng giá · Chọn gói theo nhu cầu</span></div>
+        <div class="sec-top"><span class="sec-num" aria-hidden="true">03</span><span class="sec-kicker">Bảng giá · Chọn gói theo nhu cầu</span></div>
         <h2>4 sản phẩm <span class="kw">Metal.AI</span></h2>
         <p>Bốn gói theo bốn cấp độ, từ nền tảng kỹ năng đến hệ thống phòng ban AI một người. Mô tả đầy đủ của từng gói nằm ở mục Chi tiết 4 gói ngay bên dưới.</p>
       </div>
@@ -1413,7 +1555,7 @@ footer::before{background:var(--line2);box-shadow:none;height:1px}
   <section id="chi-tiet-san-pham">
     <div class="wrap">
       <div class="sec-head reveal">
-        <div class="sec-top"><span class="sec-num" aria-hidden="true">03</span><span class="sec-kicker">Đi sâu vào từng gói</span></div>
+        <div class="sec-top"><span class="sec-num" aria-hidden="true">04</span><span class="sec-kicker">Đi sâu vào từng gói</span></div>
         <h2>Mô tả chi tiết <span class="kw">4 sản phẩm Metal.AI</span></h2>
         <p>Mỗi gói dưới đây đang thu gọn phần chi tiết — bấm <strong>“Xem&nbsp;thêm&nbsp;chi&nbsp;tiết”</strong> ở từng gói để xem đầy đủ: gói dành cho ai, bạn nhận được gì và dùng vào việc hằng ngày ra sao.</p>
       </div>
@@ -1671,7 +1813,7 @@ footer::before{background:var(--line2);box-shadow:none;height:1px}
   <section id="feedback">
     <div class="wrap">
       <div class="sec-head reveal">
-        <div class="sec-top"><span class="sec-num" aria-hidden="true">04</span><span class="sec-kicker">Phản hồi từ người dùng</span></div>
+        <div class="sec-top"><span class="sec-num" aria-hidden="true">05</span><span class="sec-kicker">Phản hồi từ người dùng</span></div>
         <h2>Feedback của <span class="kw">người dùng</span></h2>
         <p>Ảnh chụp phản hồi thật từ khách hàng đã trải nghiệm Metal.AI. Bấm vào từng ảnh để phóng to xem cho rõ.</p>
       </div>
@@ -1699,7 +1841,7 @@ footer::before{background:var(--line2);box-shadow:none;height:1px}
   <section id="dang-ky">
     <div class="wrap">
       <div class="sec-head reveal">
-        <div class="sec-top"><span class="sec-num" aria-hidden="true">05</span><span class="sec-kicker">Tư vấn 1-1 · Miễn phí</span></div>
+        <div class="sec-top"><span class="sec-num" aria-hidden="true">06</span><span class="sec-kicker">Tư vấn 1-1 · Miễn phí</span></div>
         <h2>Đăng ký <span class="kw">tư vấn & nhận demo</span></h2>
         <p class="intro">Để lại thông tin, đội ngũ Metal.AI liên hệ tư&nbsp;vấn&nbsp;1-1 và demo trực tiếp trên sản phẩm của bạn — miễn phí, không&nbsp;ràng&nbsp;buộc.</p>
       </div>
@@ -1735,6 +1877,15 @@ footer::before{background:var(--line2);box-shadow:none;height:1px}
                 <option>Tìm hiểu thêm về các sản phẩm</option>
               </select>
             </div>
+            <div class="field full">
+              <label for="fProdFile">Tải file nội dung sản phẩm của bạn <span class="opt">(không bắt buộc — Excel / Word chứa sản phẩm, giá, mô tả để Metal.AI demo &amp; tư vấn đúng hàng của shop)</span></label>
+              <label class="file-drop" for="fProdFile">
+                <input id="fProdFile" type="file" accept=".xlsx,.xls,.csv,.docx,.doc,.txt,.pdf">
+                <span class="fd-ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span>
+                <span class="fd-main"><strong>Bấm để chọn file sản phẩm</strong><small>File được đọc ngay trên máy của bạn; danh sách sản phẩm tóm tắt trong file sẽ đi kèm thông tin đăng ký gửi về Metal.AI.</small><span class="fd-types"><span>EXCEL .XLSX / .XLS</span><span>WORD .DOCX / .DOC</span><span>.CSV</span><span>.TXT</span><span>.PDF</span></span></span>
+              </label>
+              <div class="file-result" id="fFileResult" hidden></div>
+            </div>
           </div>
           <div class="total-row"><span>TỔNG GIÁ TRỊ SẢN PHẨM ĐÃ CHỌN</span><strong id="totalPrice">0đ</strong></div>
           <button class="btn block" type="submit" id="regSubmit" style="font-size:15px">Gửi thông tin đăng ký</button>
@@ -1748,7 +1899,7 @@ footer::before{background:var(--line2);box-shadow:none;height:1px}
   <section id="faq">
     <div class="wrap">
       <div class="sec-head reveal">
-        <div class="sec-top"><span class="sec-num" aria-hidden="true">06</span><span class="sec-kicker">Giải đáp thắc mắc</span></div>
+        <div class="sec-top"><span class="sec-num" aria-hidden="true">07</span><span class="sec-kicker">Giải đáp thắc mắc</span></div>
         <h2>Câu hỏi <span class="kw">thường gặp</span></h2>
       </div>
       <div class="faq reveal">
@@ -1756,6 +1907,8 @@ footer::before{background:var(--line2);box-shadow:none;height:1px}
         <details><summary>Bản trải nghiệm trên trang này khác gì bản trong gói sản phẩm?</summary><p>Bản trên trang là bản trải nghiệm miễn phí, chạy theo mẫu chung cho mọi ngành hàng. Phần khác biệt của bản đầy đủ trong từng gói được mô tả ở mục Chi tiết 4 gói phía trên.</p></details>
         <details><summary>Tôi chưa có kinh nghiệm dùng AI thì bắt đầu từ đâu?</summary><p>Bắt đầu từ gói Marketing Skills (599.000đ). Mô tả từng gói nằm ở mục Chi tiết 4 gói phía trên — hoặc nhắn An, An hỏi 1–2 câu là gợi ý đúng gói cho bạn.</p></details>
         <details><summary>Tôi có thể đăng ký nhiều sản phẩm cùng lúc không?</summary><p>Có. Cứ tick chọn các sản phẩm bạn quan tâm trong form đăng ký, tổng giá trị sẽ tự cộng lại và đội ngũ tư vấn theo đúng tổ hợp đó.</p></details>
+        <details><summary>Website demo có form đăng ký cho khách của shop tôi không?</summary><p>Có. Website demo AI dựng có đủ 7 section, section cuối là form đăng ký tư vấn &amp; đặt hàng mang tên shop bạn để khách để lại họ tên, số điện thoại và sản phẩm quan tâm. Trên website thật trong gói Phòng ban Một người, form này gửi thông tin thẳng về cho shop.</p></details>
+        <details><summary>Tôi tải file Excel / Word sản phẩm lên thì được gì?</summary><p>Ở công cụ Làm website demo và ở mục Đăng ký làm website, bạn tải file Excel (.xlsx, .xls, .csv) hoặc Word (.docx, .doc) chứa tên sản phẩm, giá và mô tả của shop lên — hệ thống đọc file ngay trên máy của bạn, tự điền sản phẩm chính và đưa danh sách sản phẩm thật vào web demo, thay vì nội dung mẫu chung chung. Khi gửi form đăng ký làm website, bản tóm tắt sản phẩm trong file đi kèm thông tin đăng ký để đội ngũ dựng web thật đúng dữ liệu của shop.</p></details>
         <details><summary>Để lại số điện thoại trong chat với An thì ai sẽ gọi lại?</summary><p>Chuyên viên người thật của Metal.AI. An chỉ ghi nhận và chuyển thông tin về hệ thống, phần tư vấn sâu 1-1 do người phụ trách.</p></details>
       </div>
     </div>
@@ -1859,6 +2012,7 @@ footer::before{background:var(--line2);box-shadow:none;height:1px}
           <li><a href="#feedback">Feedback</a></li>
           <li><a href="#bai-viet">Bài viết</a></li>
           <li><a href="#faq">Câu hỏi thường gặp</a></li>
+          <li><a href="#dang-ky-web">Đăng ký làm website</a></li>
           <li><a href="#dang-ky">Đăng ký</a></li>
         </ul>
       </div>
@@ -1988,6 +2142,8 @@ footer::before{background:var(--line2);box-shadow:none;height:1px}
 </div>
 
 <div class="toast" id="toast" role="status"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
 
 <script>
 (function(){
@@ -2899,7 +3055,7 @@ function runImage(){
 document.getElementById('btnImage').addEventListener('click',runImage);
 
 /* ================= TOOL 5: WEBSITE DEMO (CHỈ XEM TRƯỚC) =================
-   Khách đưa thông tin sản phẩm -> AI dựng website demo 6 section, màu & keyvisual theo ngành/sản phẩm.
+   Khách đưa thông tin sản phẩm -> AI dựng website demo 7 section (cuối web có form đăng ký cho khách của shop), màu & keyvisual theo ngành/sản phẩm; khách tải file Excel/Word sản phẩm lên thì danh mục trên web lấy đúng dữ liệu trong file.
    Bản demo CHỈ để xem: không nút tải, chặn chọn chữ / chép / menu chuột phải / kéo thả, phủ watermark DEMO. */
 var WEB_PALS={
   blue:{p:'#0a4d8c',d:'#062544',a:'#ffb020',s:'#e8f3fb'},
@@ -2945,17 +3101,147 @@ function webPal(ind){
   if(webColor!=='auto' && WEB_PALS[webColor]) return WEB_PALS[webColor];
   return WEB_IND_PAL[ind]||WEB_PALS.blue;
 }
+/* ================= TẢI FILE NỘI DUNG SẢN PHẨM (Excel / Word / CSV / TXT) =================
+   File được đọc NGAY TRÊN MÁY của khách (không tải lên máy chủ): trích danh sách sản phẩm
+   (tên / giá / mô tả) để tự điền form, đưa danh mục thật lên website demo và đính bản tóm tắt
+   vào thông tin đăng ký gửi về Metal.AI. XLSX đọc bằng SheetJS, DOCX bằng Mammoth — nếu thư
+   viện chưa tải được, hệ thống vẫn ghi nhận tên file và hướng dẫn khách gửi file qua chat An. */
+var webFileProducts=[], webFileName='', webFileText='';
+var regFileProducts=[], regFileName='';
+var wrFileProducts=[], wrFileName='';
+function fileSizeText(n){ if(!n&&n!==0) return ''; if(n<1024) return n+' B'; if(n<1048576) return (n/1024).toFixed(1).replace('.',',')+' KB'; return (n/1048576).toFixed(2).replace('.',',')+' MB'; }
+function cellText(v){ return (v==null?'':(''+v)).replace(/\s+/g,' ').trim(); }
+function rowsToProducts(rows){
+  var clean=(rows||[]).map(function(r){ return (r||[]).map(cellText); }).filter(function(r){ return r.some(function(c){ return c; }); });
+  if(!clean.length) return [];
+  var nameKeys=['ten san pham','ten hang','san pham','product','ten sp','hang hoa','dich vu','ten dich vu','name','mon hang'];
+  var priceKeys=['gia ban','don gia','gia','price','gia niem yet','gia sp'];
+  var descKeys=['mo ta','description','noi dung','chi tiet','dac diem','cong dung','diem noi bat','ghi chu'];
+  var offerKeys=['uu dai','khuyen mai','offer','giam gia'];
+  function findCol(header, keys){
+    for(var k=0;k<keys.length;k++) for(var i=0;i<header.length;i++){ if(norm(header[i])===keys[k]) return i; }
+    for(var k2=0;k2<keys.length;k2++) for(var i2=0;i2<header.length;i2++){ var h=norm(header[i2]); if(h && h.indexOf(keys[k2])===0) return i2; }
+    return -1;
+  }
+  var hi=-1, ci={name:-1,price:-1,desc:-1,offer:-1};
+  for(var r=0;r<Math.min(6,clean.length);r++){
+    var cn=findCol(clean[r],nameKeys), cp=findCol(clean[r],priceKeys);
+    if(cn!==-1){ hi=r; ci.name=cn; ci.price=cp; ci.desc=findCol(clean[r],descKeys); ci.offer=findCol(clean[r],offerKeys); break; }
+  }
+  var start=0;
+  if(hi!==-1) start=hi+1; else { ci={name:0,price:1,desc:2,offer:3}; }
+  var out=[];
+  for(var i=start;i<clean.length && out.length<60;i++){
+    var row=clean[i];
+    var nm=ci.name>=0?row[ci.name]:'';
+    if(!nm || norm(nm)===norm('ten san pham')) continue;
+    if(nm.length<2) continue;
+    var pr=ci.price>=0?(row[ci.price]||''):'';
+    var ds=ci.desc>=0?(row[ci.desc]||''):'';
+    var of=ci.offer>=0?(row[ci.offer]||''):'';
+    if(ds && of) ds=ds+' · '+of; else if(of) ds=of;
+    out.push({name:nm, price:pr?fmtPrice(pr):'', desc:ds});
+  }
+  return out;
+}
+function textToProducts(text){
+  var lines=(''+(text||'')).split(/\r?\n/).map(function(s){ return s.replace(/\s+/g,' ').trim(); }).filter(function(s){ return s.length>1; });
+  if(!lines.length) return [];
+  var rows=lines.map(function(l){ return l.split(/\t|;|\|/).map(cellText); });
+  var hasDelim=rows.some(function(r){ return r.length>1; });
+  if(hasDelim) return rowsToProducts(rows);
+  var out=[];
+  lines.forEach(function(l){
+    if(out.length>=60) return;
+    var m=l.match(/^(.{2,80}?)\s*[-–—:]\s*(\d[\d\.\s]{3,}\s*(?:đ|₫|vnd|k)?)\s*(?:[-–—]\s*(.*))?$/i);
+    if(m) out.push({name:m[1].trim(), price:fmtPrice(m[2]), desc:(m[3]||'').trim()});
+    else if(l.length<=140) out.push({name:l, price:'', desc:''});
+  });
+  return out;
+}
+function parseProductFile(file, cb){
+  var ext=(file.name.split('.').pop()||'').toLowerCase();
+  function done(products, note, rawText){ cb({products:products||[], note:note||'', text:rawText||''}); }
+  if(ext==='xlsx'||ext==='xls'){
+    if(typeof XLSX==='undefined'){ done([], 'Chưa đọc được nội dung file Excel trong lần mở này — tên file đã được ghi nhận, bạn gửi kèm file cho Metal.AI qua chat An để đội ngũ dùng đúng dữ liệu nhé.'); return; }
+    var rd=new FileReader();
+    rd.onload=function(){ try{ var wb=XLSX.read(new Uint8Array(rd.result),{type:'array'}); var ws=wb.Sheets[wb.SheetNames[0]]; var rows=XLSX.utils.sheet_to_json(ws,{header:1,defval:''}); done(rowsToProducts(rows)); }catch(e){ done([], 'File Excel chưa đọc được (có thể file lỗi hoặc có mật khẩu) — tên file đã được ghi nhận.'); } };
+    rd.onerror=function(){ done([], 'Chưa đọc được file — tên file đã được ghi nhận.'); };
+    rd.readAsArrayBuffer(file); return;
+  }
+  if(ext==='docx'){
+    if(typeof mammoth==='undefined'){ done([], 'Chưa đọc được nội dung file Word trong lần mở này — tên file đã được ghi nhận, bạn gửi kèm file cho Metal.AI qua chat An nhé.'); return; }
+    var rd2=new FileReader();
+    rd2.onload=function(){ mammoth.extractRawText({arrayBuffer:rd2.result}).then(function(res){ done(textToProducts(res.value), '', res.value); }).catch(function(){ done([], 'File Word chưa đọc được — tên file đã được ghi nhận.'); }); };
+    rd2.onerror=function(){ done([], 'Chưa đọc được file — tên file đã được ghi nhận.'); };
+    rd2.readAsArrayBuffer(file); return;
+  }
+  if(ext==='csv'||ext==='txt'){
+    var rd3=new FileReader();
+    rd3.onload=function(){ var txt=''+rd3.result; var rows=txt.split(/\r?\n/).map(function(l){ return l.split(/;|,|\t/).map(cellText); }); var prods=rowsToProducts(rows); if(!prods.length) prods=textToProducts(txt); done(prods,'',txt); };
+    rd3.onerror=function(){ done([], 'Chưa đọc được file — tên file đã được ghi nhận.'); };
+    rd3.readAsText(file); return;
+  }
+  if(ext==='doc'||ext==='pdf'){
+    done([], 'Định dạng .'+ext.toUpperCase()+' chưa đọc trực tiếp được trên trình duyệt — tên file đã được ghi nhận kèm đăng ký của bạn; đội ngũ Metal.AI sẽ xin lại file qua điện thoại/Zalo để dựng web đúng nội dung. Nếu tiện, bạn xuất file sang .xlsx hoặc .docx rồi tải lại để hệ thống đọc luôn danh sách sản phẩm.'); return;
+  }
+  done([], 'Định dạng file chưa được hỗ trợ đọc tự động — tên file đã được ghi nhận kèm đăng ký của bạn.');
+}
+function fileSummaryText(fname, products){
+  if(!fname) return '';
+  var s='File sản phẩm: '+fname;
+  if(products && products.length){
+    var names=products.slice(0,10).map(function(x){ return x.name; }).join(', ');
+    s+=' ('+products.length+' sản phẩm: '+names+(products.length>10?'…':'')+')';
+  }
+  return s;
+}
+function renderFileResult(box, file, products, note, onRemove){
+  if(!box) return;
+  if(!file){ box.hidden=true; box.innerHTML=''; return; }
+  var h='<div class="fr-head"><div><div class="fr-name">'+esc(file.name)+'</div><div class="fr-meta">'+fileSizeText(file.size)+(products.length?(' · Đọc được '+products.length+' sản phẩm từ file'):'')+'</div></div><button type="button" class="fr-remove" aria-label="Bỏ file đã chọn">×</button></div>';
+  if(products.length){
+    h+='<ul>'+products.slice(0,6).map(function(x){ return '<li><span><b>'+esc(x.name)+'</b>'+(x.desc?(' — '+esc(x.desc.length>90?x.desc.slice(0,90)+'…':x.desc)):'')+'</span>'+(x.price?('<span class="fr-price">'+esc(x.price)+'</span>'):'')+'</li>'; }).join('')+'</ul>';
+    if(products.length>6) h+='<p class="fr-note">… và '+(products.length-6)+' sản phẩm nữa — tất cả sẽ có mặt trong danh mục của website.</p>';
+  }
+  if(note) h+='<p class="fr-note">'+esc(note)+'</p>';
+  box.innerHTML=h; box.hidden=false;
+  var rm=box.querySelector('.fr-remove');
+  if(rm) rm.addEventListener('click',function(){ if(onRemove) onRemove(); });
+}
+function attachProductFile(inputId, resultId, store){
+  var inp=document.getElementById(inputId), box=document.getElementById(resultId);
+  if(!inp) return;
+  inp.addEventListener('change',function(){
+    var f=inp.files && inp.files[0];
+    if(!f){ store.clear(); renderFileResult(box,null,[],''); return; }
+    if(f.size>15*1024*1024){ toast('File hơi lớn (tối đa 15MB) — bạn chọn file nhẹ hơn nhé'); inp.value=''; return; }
+    store.setName(f.name);
+    box.hidden=false; box.innerHTML='<div class="fr-meta">Đang đọc file '+esc(f.name)+'…</div>';
+    parseProductFile(f,function(res){
+      store.set(res.products, res.text||'');
+      renderFileResult(box, f, res.products, res.note, function(){ inp.value=''; store.clear(); renderFileResult(box,null,[],''); if(store.onClear) store.onClear(); });
+      if(res.products.length) toast('Đã đọc được '+res.products.length+' sản phẩm từ file '+f.name);
+      if(store.onDone) store.onDone(res.products);
+    });
+  });
+}
+
 function runWebsite(){
   if(isDemoUsed('website')){ demoUsedToast(); return; }
   var shop=document.getElementById('wShop').value.trim();
   if(!shop){ toast('Bạn nhập tên shop / thương hiệu trước nhé — website demo sẽ mang tên shop bạn'); document.getElementById('wShop').focus(); return; }
   var name=document.getElementById('wName').value.trim();
-  if(!name){ toast('Bạn nhập tên sản phẩm / dịch vụ chính trước nhé'); document.getElementById('wName').focus(); return; }
+  if(!name && webFileProducts.length){ name=webFileProducts[0].name; document.getElementById('wName').value=name; }
+  if(!name){ toast('Bạn nhập tên sản phẩm / dịch vụ chính trước nhé — hoặc tải file sản phẩm lên để AI tự lấy'); document.getElementById('wName').focus(); return; }
   var ind=document.getElementById('wIndustry').value;
   var benefit=document.getElementById('wBenefit').value.trim();
   var offer=document.getElementById('wOffer').value.trim();
   var price=fmtPrice(document.getElementById('wPrice').value.trim());
   var phone=document.getElementById('wPhone').value.trim();
+  var fileFirst=webFileProducts.length?webFileProducts[0]:null;
+  if(!benefit && fileFirst && fileFirst.desc) benefit=fileFirst.desc;
+  if(!price && fileFirst && fileFirst.price) price=fileFirst.price;
   thinking(function(){
     var pal=webPal(ind);
     var prof=contentProfile(name,shop);
@@ -2964,7 +3250,7 @@ function runWebsite(){
     var ben=benefit||prof.benefit;
     var initial=(shop.charAt(0)||'M').toUpperCase();
     var H=[];
-    H.push('<div class="web-note"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="flex:none;margin-top:2px" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span><b>Bản xem trước:</b> website demo này chỉ để xem ngay tại đây — không chép được nội dung, không có nút tải về. Website thật của shop bạn (tên miền riêng, đăng sản phẩm thật, nhận đăng ký &amp; đơn hàng) nằm trong gói Thiết lập Phòng ban Một người.</span></div>');
+    H.push('<div class="web-note"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="flex:none;margin-top:2px" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span><b>Bản xem trước:</b> website demo này chỉ để xem ngay tại đây — không chép được nội dung, không có nút tải về. Cuối web có sẵn form đăng ký tư vấn &amp; đặt hàng cho khách của shop bạn. Website thật của shop bạn (tên miền riêng, đăng sản phẩm thật, nhận đăng ký &amp; đơn hàng) nằm trong gói Thiết lập Phòng ban Một người.</span></div>');
     H.push('<button type="button" class="btn block webfs-open-btn" id="btnOpenWebFs">Mở website demo toàn màn hình</button>');
     H.push('<div class="web-preview no-copy" id="webPreview">');
     H.push('<div class="ws-site" style="--wp:'+pal.p+';--wd:'+pal.d+';--wa:'+pal.a+';--wsoft:'+pal.s+'">');
@@ -3001,7 +3287,28 @@ function runWebsite(){
     H.push('<div class="ws-quote">“Sản phẩm đúng như mô tả, shop tư vấn rất kỹ trước khi mình chốt nên yên tâm hẳn.”<b>— Khách hàng của '+esc(shop)+' (nội dung mẫu)</b></div>');
     H.push('<div class="ws-quote">“Nhận hàng nhanh, đóng gói cẩn thận. Có thắc mắc gì nhắn là shop trả lời ngay.”<b>— Khách hàng của '+esc(shop)+' (nội dung mẫu)</b></div>');
     H.push('</div></div>');
-    /* Section 6: Liên hệ / CTA + footer */
+    /* Section 5b: Danh mục sản phẩm thật từ file khách tải lên (nếu có) */
+    if(webFileProducts.length){
+      H.push('<div class="ws-sec"><h5>Danh mục sản phẩm của '+esc(shop)+'</h5><p class="lead2">Lấy trực tiếp từ file <b>'+esc(webFileName)+'</b> bạn vừa tải lên — '+webFileProducts.length+' sản phẩm thật của shop, không phải nội dung mẫu.</p><div class="ws-catalog">');
+      webFileProducts.slice(0,12).forEach(function(x){
+        H.push('<div class="ws-prod"><b>'+esc(titleCaseVi(x.name))+'</b>'+(x.price?('<span class="p-price">'+esc(x.price)+'</span>'):'<span class="p-price" style="font-size:12.5px">Giá: liên hệ shop</span>')+(x.desc?('<span class="p-desc">'+esc(x.desc)+'</span>'):'')+'</div>');
+      });
+      H.push('</div>');
+      if(webFileProducts.length>12) H.push('<p class="lead2" style="margin:12px 0 0">… và '+(webFileProducts.length-12)+' sản phẩm nữa trong file của bạn — trên website thật, toàn bộ danh mục trong file đều được đăng đầy đủ.</p>');
+      H.push('</div>');
+    }
+    /* Section 6: Form đăng ký tư vấn & đặt hàng cho khách của shop */
+    H.push('<div class="ws-sec alt"><h5 style="text-align:center">Đăng ký tư vấn &amp; đặt hàng</h5><p class="lead2" style="text-align:center;max-width:520px;margin-left:auto;margin-right:auto">Để lại thông tin — '+esc(shop)+' liên hệ lại để tư vấn đúng sản phẩm bạn cần'+(offer?(' và giữ ưu đãi: '+esc(offer)):'')+'.</p><div class="ws-regform">');
+    H.push('<input type="text" placeholder="Họ và tên của bạn *" aria-label="Họ và tên">');
+    H.push('<input type="tel" placeholder="Số điện thoại *" aria-label="Số điện thoại">');
+    var regOpts=webFileProducts.length?webFileProducts.slice(0,12).map(function(x){ return x.name; }):[dispName];
+    H.push('<select aria-label="Sản phẩm bạn quan tâm"><option>Sản phẩm bạn quan tâm: '+esc(regOpts[0])+'</option>'+regOpts.slice(1).map(function(o){ return '<option>'+esc(o)+'</option>'; }).join('')+'</select>');
+    H.push('<textarea placeholder="Bạn cần tư vấn thêm gì? (không bắt buộc)" aria-label="Nội dung cần tư vấn"></textarea>');
+    H.push('<span class="ws-btn" data-ws-reg="1" role="button">Gửi đăng ký cho '+esc(shop)+'</span>');
+    H.push('<div class="ws-regdone" data-ws-reg-done="1">Đã ghi nhận đăng ký của bạn (bản demo) — trên website thật, thông tin này gửi thẳng về cho '+esc(shop)+'.</div>');
+    H.push('<p class="ws-regnote">Form đăng ký có sẵn trong website demo này. Trên website thật của shop, mỗi đăng ký ở form này được gửi thẳng về cho shop để gọi lại chốt đơn.</p>');
+    H.push('</div></div>');
+    /* Section 7: Liên hệ / CTA + footer */
     H.push('<div class="ws-sec ws-cta"><h5 style="text-align:center">Bạn cần tư vấn thêm?</h5><p>Nhắn cho '+esc(shop)+' để được tư vấn đúng trường hợp của bạn và giữ ưu đãi đang chạy'+(offer?(' — '+esc(offer)):'')+'.</p><span class="ws-btn">'+(phone?('Gọi / Zalo: '+esc(phone)):'Inbox ngay cho '+esc(shop))+'</span></div>');
     H.push('<div class="ws-foot"><strong>'+esc(shop)+'</strong><br>'+esc(dispName)+' · '+esc(prof.label.charAt(0)+prof.label.slice(1).toLowerCase())+'<br>Website demo dựng bởi Metal.AI</div>');
     H.push('</div>'); /* .ws-site */
@@ -3019,7 +3326,7 @@ function runWebsite(){
     if(ob) ob.addEventListener('click',openWebFs);
     lastText='';
     btnCopy.hidden=true; btnVariant.hidden=true;
-    outCount.textContent='Website demo 6 section · màu & hình chủ đạo theo ngành '+ind+' · chỉ xem trước';
+    outCount.textContent='Website demo 7 section (có form đăng ký ở cuối web) · màu & hình chủ đạo theo ngành '+ind+(webFileProducts.length?(' · '+webFileProducts.length+' sản phẩm lấy từ file '+webFileName):'')+' · chỉ xem trước';
     outTime.textContent='Tạo lúc '+new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'});
     publishPanel.className='publish';
     linkedPack.className='linked-pack show';
@@ -3060,6 +3367,72 @@ if(webFsEl){
     webFsEl.addEventListener(ev,function(e){ e.preventDefault(); });
   });
   document.getElementById('webFsClose').addEventListener('click',closeWebFs);
+  /* Bấm nút gửi ở form đăng ký trong website demo (cả bản xem trong trang lẫn bản toàn màn hình) */
+  document.addEventListener('click',function(e){
+    var b=e.target && e.target.closest ? e.target.closest('[data-ws-reg]') : null;
+    if(!b) return;
+    e.preventDefault();
+    var wrap=b.parentNode, done=wrap?wrap.querySelector('[data-ws-reg-done]'):null;
+    if(done) done.classList.add('show');
+    b.textContent='Đã gửi đăng ký ✓ (bản demo)';
+    toast('Form đăng ký trong web demo đã ghi nhận — website thật sẽ gửi thông tin này thẳng về cho shop');
+  });
+  /* Gắn 3 ô tải file sản phẩm: công cụ làm web, form đăng ký làm website, form đăng ký chung */
+  attachProductFile('wProdFile','wFileResult',{
+    setName:function(n){ webFileName=n; }, set:function(prods,txt){ webFileProducts=prods||[]; webFileText=txt||''; },
+    clear:function(){ webFileProducts=[]; webFileName=''; webFileText=''; },
+    onDone:function(prods){
+      if(prods && prods.length){
+        var f=prods[0];
+        var wName=document.getElementById('wName'); if(wName && !wName.value.trim()) wName.value=f.name;
+        var wPrice=document.getElementById('wPrice'); if(wPrice && !wPrice.value.trim() && f.price) wPrice.value=f.price;
+        var wBen=document.getElementById('wBenefit'); if(wBen && !wBen.value.trim() && f.desc) wBen.value=f.desc;
+      }
+    }
+  });
+  attachProductFile('wrProdFile','wrFileResult',{
+    setName:function(n){ wrFileName=n; }, set:function(prods){ wrFileProducts=prods||[]; },
+    clear:function(){ wrFileProducts=[]; wrFileName=''; }
+  });
+  attachProductFile('fProdFile','fFileResult',{
+    setName:function(n){ regFileName=n; }, set:function(prods){ regFileProducts=prods||[]; },
+    clear:function(){ regFileProducts=[]; regFileName=''; }
+  });
+  /* Form đăng ký làm website (section riêng) — gửi lead về cùng Sheet + email như form chính */
+  var wrForm=document.getElementById('wrForm'), wrStatus=document.getElementById('wrStatus');
+  if(wrForm){
+    wrForm.addEventListener('submit',function(e){
+      e.preventDefault();
+      var name=document.getElementById('wrName').value.trim();
+      var phone=document.getElementById('wrPhone').value.trim();
+      var shop=document.getElementById('wrShop').value.trim();
+      var email=document.getElementById('wrEmail').value.trim();
+      var need=document.getElementById('wrNeed').value;
+      var note=document.getElementById('wrNote').value.trim();
+      wrStatus.className='form-status';
+      function werr(m){ wrStatus.className='form-status err'; wrStatus.textContent=m; wrStatus.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'}); }
+      if(!name) return werr('Bạn cho Metal.AI xin họ tên nhé.');
+      if(!validPhone(phone)) return werr('Số điện thoại chưa đúng định dạng (10 số, bắt đầu bằng 0). Bạn kiểm tra lại giúp nhé.');
+      if(!shop) return werr('Bạn nhập tên shop / thương hiệu giúp nhé — website sẽ mang tên shop bạn.');
+      var needFull=[need||'Đăng ký làm website cho shop', 'Shop: '+shop];
+      if(note) needFull.push('Ghi chú: '+note);
+      var fs=fileSummaryText(wrFileName, wrFileProducts); if(fs) needFull.push(fs);
+      var btn=document.getElementById('wrSubmit'); btn.disabled=true; btn.textContent='Đang gửi thông tin…';
+      sendLead({name:name, phone:phone, email:email, products:'Làm website cho shop (Thiết lập Phòng ban Một người)', need:needFull.join(' · '), total:''})
+        .then(function(){
+          wrStatus.className='form-status ok';
+          wrStatus.innerHTML='✓ <b>Đã gửi thành công!</b> Cảm ơn '+esc(name)+', đội ngũ Metal.AI sẽ liên hệ số '+esc(phone)+' để tư vấn và dựng website cho '+esc(shop)+(wrFileName?(' theo đúng file sản phẩm '+esc(wrFileName)+' bạn vừa tải lên'):'')+'.';
+          var sName=name, sPhone=phone;
+          wrForm.reset(); wrFileProducts=[]; wrFileName=''; renderFileResult(document.getElementById('wrFileResult'),null,[],'');
+          openSuccessPopup({name:sName, phone:sPhone, products:'Làm website cho shop '+shop});
+        })
+        .catch(function(){
+          wrStatus.className='form-status err';
+          wrStatus.textContent='Chưa gửi được do kết nối gián đoạn. Bạn thử lại sau ít phút, hoặc bấm nút chat An ở góc màn hình để An ghi nhận thay nhé.';
+        })
+        .finally(function(){ btn.disabled=false; btn.textContent='Gửi đăng ký làm website'; });
+    });
+  }
   document.getElementById('webFsReg').addEventListener('click',closeWebFs);
   document.addEventListener('keydown',function(e){
     if(!webFsIsOpen) return;
@@ -3209,6 +3582,7 @@ regForm.addEventListener('submit',function(e){
   var phone=document.getElementById('fPhone').value.trim();
   var email=document.getElementById('fEmail').value.trim();
   var need=document.getElementById('fNeed').value;
+  var regFs=fileSummaryText(regFileName, regFileProducts); if(regFs) need=(need?need+' · ':'')+regFs;
   var chosen=[]; prodOpts.querySelectorAll('input:checked').forEach(function(c){ chosen.push(c.value); });
   formStatus.className='form-status';
   function err(m){ formStatus.className='form-status err'; formStatus.textContent=m; formStatus.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'}); }
@@ -3374,7 +3748,7 @@ function demoGuide(){
   '<b>2. Trả lời inbox khách</b> — chọn câu khách hay hỏi hoặc dán câu hỏi thật, AI soạn sẵn câu trả lời khéo (2 bản: đầy đủ & ngắn gọn).<br>'+
   '<b>3. Lịch content 7 ngày</b> — nhập sản phẩm chính, chọn mục tiêu tuần, AI xếp lịch cả tuần kèm bài viết hoàn chỉnh từng ngày (bấm “Xem thêm”).<br>'+
   '<b>4. Thiết kế ảnh sản phẩm</b> — tải ảnh sản phẩm của anh/chị lên, AI dựng poster bán hàng (có 3 mẫu thiết kế để chọn) + viết caption. Riêng demo này chỉ dùng được <b>1 lần</b>.<br>'+
-  '<b>5. Làm website demo</b> — nhập thông tin sản phẩm, AI dựng luôn một website demo 6 section, màu sắc & hình ảnh chủ đạo khớp với sản phẩm của anh/chị. Bản này chỉ để <b>xem trước</b>, không chép hay tải về được ạ.<br><br>'+
+  '<b>5. Làm website demo</b> — nhập thông tin sản phẩm, AI dựng luôn một website demo 7 section — có danh mục lấy từ file Excel/Word sản phẩm anh/chị tải lên và form đăng ký cho khách ở cuối web — màu sắc & hình ảnh chủ đạo khớp với sản phẩm của anh/chị. Bản này chỉ để <b>xem trước</b>, không chép hay tải về được ạ.<br><br>'+
   'Anh/chị muốn thử công cụ nào trước? Bấm vào là An đưa tới đúng công cụ và hướng dẫn từng bước ở đó ạ.');
   setChips([
     {label:'Thử viết bài quảng cáo', act:'demo', val:'post'},
@@ -3391,7 +3765,7 @@ function openDemo(tool){
     inbox:'Bấm thử một câu khách hay hỏi có sẵn, hoặc dán câu hỏi thật shop mình vừa nhận, điền thêm giá/ship nếu có rồi bấm “Tạo câu trả lời” ạ.',
     calendar:'Nhập sản phẩm chính, chọn mục tiêu tuần này rồi bấm “Lên lịch 7 ngày chi tiết”. Nhớ bấm “Xem thêm” ở từng ngày để đọc bài viết hoàn chỉnh ạ.',
     image:'Chọn ảnh sản phẩm rõ nét nhất của shop, điền tên shop/sản phẩm/ưu đãi/giá, chọn 1 trong 3 mẫu poster rồi bấm “Thiết kế poster + viết caption ngay”. Demo này chỉ dùng được 1 lần nên anh/chị chọn ảnh ưng ý nhất nhé.',
-    website:'Nhập tên shop và tên sản phẩm, chọn ngành hàng và màu chủ đạo (hoặc để “Tự động theo ngành”), tải ảnh sản phẩm lên làm hình chủ đạo nếu có, rồi bấm “Dựng website demo ngay”. Bản demo gồm 6 section và chỉ để xem trước ngay trên trang — không chép hay tải về được ạ.'
+    website:'Nhập tên shop và tên sản phẩm, chọn ngành hàng và màu chủ đạo (hoặc để “Tự động theo ngành”), tải ảnh sản phẩm lên làm hình chủ đạo nếu có — và tải thêm file Excel/Word chứa nội dung sản phẩm để danh mục trên web lấy đúng dữ liệu thật — rồi bấm “Dựng website demo ngay”. Bản demo gồm 7 section, cuối web có form đăng ký cho khách, và chỉ để xem trước ngay trên trang — không chép hay tải về được ạ.'
   };
   botSay('Dạ, An mở công cụ <b>'+esc(names[tool]||'demo')+'</b> cho anh/chị đây ạ. Cách làm: '+tips[tool]);
   setTimeout(function(){

@@ -2101,7 +2101,7 @@ footer::before{background:var(--line2);box-shadow:none;height:1px}
       <div class="avatar">A</div>
       <div>
         <div class="nm">An — Tư vấn viên Metal.AI</div>
-        <div class="st">● Đang trực tuyến · trả lời ngay</div>
+        <div class="st">● Đang trực tuyến · An học thêm mỗi ngày từ câu hỏi của khách</div>
       </div>
       <button class="chat-close" type="button" id="chatClose" aria-label="Đóng chat">×</button>
     </div>
@@ -3974,7 +3974,9 @@ regForm.addEventListener('submit',function(e){
    2) Hiểu khách đang cần gì & muốn làm gì TRƯỚC (ngành/shop, việc đang tốn thời gian, mục tiêu).
    3) Chỉ cách dùng thử demo ngay trên trang cho đúng nhu cầu đó.
    4) Sau đó mới gợi ý sản phẩm + giá phù hợp với nhu cầu đã nghe được.
-   5) Xin thông tin liên hệ là bước CUỐI và không bắt buộc — khách từ chối là tôn trọng, không hỏi lại. */
+   5) Xin thông tin liên hệ là bước CUỐI và không bắt buộc — khách từ chối là tôn trọng, không hỏi lại.
+   6) Tự học mỗi ngày: mọi câu hỏi tự do của khách được ghi về Sheet (products = "Chat An — câu hỏi khách",
+      câu chưa phân loại gắn nhãn [CẦN BỔ SUNG]) để bổ sung câu trả lời sâu vào AN_KB trong các đợt cập nhật sau. */
 var chatMsgs=document.getElementById('chatMsgs'), chatChips=document.getElementById('chatChips'),
     chatForm=document.getElementById('chatForm'), chatText=document.getElementById('chatText');
 var cState='idle'; /* idle | lead_name | lead_phone | lead_product | done */
@@ -4073,11 +4075,106 @@ function detectProduct(text){
   return null;
 }
 
+/* ---------- AN TỰ HỌC MỖI NGÀY: GHI LẠI CÂU HỎI KHÁCH + KHO CÂU TRẢ LỜI SÂU ----------
+   Cách vòng tự học vận hành ngay trên trang này:
+   1) Mọi câu khách nhắn tự do cho An đều được ghi về Google Sheet "Metal.AI - Lead đăng ký"
+      qua đúng endpoint đang dùng cho lead, với products = "Chat An — câu hỏi khách" để tách
+      khỏi lead đăng ký; cột Nhu cầu chứa nguyên văn câu hỏi kèm chủ đề An nhận diện được.
+   2) Câu nào An chưa phân loại được sẽ gắn nhãn [CẦN BỔ SUNG] trong Sheet — đó chính là
+      danh sách để đợt cập nhật nội dung mỗi ngày viết thêm câu trả lời sâu cho An vào AN_KB.
+   3) AN_KB dưới đây là kiến thức An đã học lại từ những câu khách hỏi thật: mỗi mục có mẫu
+      nhận diện (trên câu hỏi đã bỏ dấu), câu trả lời sâu và chip gợi ý bước tiếp theo. */
+var AN_KB_UPDATED='04/12/2026';
+var AN_KB=[
+ {id:'pay', topic:'Thanh toán & quy trình mua', re:/thanh toan|tra tien|chuyen khoan|cach mua|mua bang cach nao|quy trinh mua|mua xong thi sao|nhan goi the nao|sau khi dang ky|dang ky xong roi/,
+  ans:'Dạ, quy trình mua bên Metal.AI đi 3 bước cho chắc chắn, <b>không cần trả tiền ngay trên web</b> ạ:<br><br><b>Bước 1:</b> anh/chị để lại họ tên + số điện thoại ngay trong chat này hoặc ở form đăng ký cuối trang.<br><b>Bước 2:</b> chuyên viên người thật gọi lại tư vấn 1-1, nghe đúng nhu cầu của shop rồi mới chốt gói phù hợp — tránh mua thừa phần không dùng tới.<br><b>Bước 3:</b> khi anh/chị đã rõ và đồng ý, đội ngũ Metal.AI <b>trực tiếp thiết kế & cài đặt</b> hệ thống AI theo đúng sản phẩm, quy trình và cách vận hành của shop mình.<br><br>Cả 4 gói đều theo hình thức <b>trả một lần</b> để có trợ lý làm việc mỗi ngày, giá niêm yết rõ ngay trên trang này, từ 599.000đ ạ.',
+  chips:[{label:'Để lại SĐT — chuyên viên gọi lại tư vấn & chốt gói', act:'lead'},{label:'Xem lại bảng giá 4 gói', act:'prices'}]},
+ {id:'deploy', topic:'Thời gian triển khai & bàn giao', re:/bao lau thi|mat bao lau|may ngay thi co|khi nao thi dung duoc|trien khai the nao|ban giao|mua xong nhan duoc gi|nhan duoc nhung gi/,
+  ans:'Dạ, vì mỗi shop được <b>thiết kế & cài đặt riêng</b> theo đúng sản phẩm, quy trình và bộ máy vận hành của mình — không phải một bản chung cho mọi shop — nên lộ trình được chuyên viên chốt rõ ngay trong buổi tư vấn 1-1, dựa trên lượng sản phẩm và quy trình anh/chị muốn đưa vào hệ thống.<br><br>Cái anh/chị nhận được khi hoàn tất: một <b>hệ thống AI Agent chạy trên dữ liệu thật của chính shop mình</b> (sản phẩm, bảng giá, chính sách, giọng văn), và anh/chị <b>trực tiếp quản lý được tài sản AI đó</b> qua ChatGPT, Claude, Gemini… cá nhân của mình. Anh/chị cứ để lại số điện thoại, chuyên viên nghe nhu cầu cụ thể rồi báo lộ trình sát nhất, không nói chung chung đâu ạ.',
+  chips:[{label:'Để lại SĐT — nghe lộ trình cho shop của tôi', act:'lead'},{label:'Xem chi tiết 4 gói trước', act:'prices'}]},
+ {id:'notech', topic:'Không rành công nghệ có dùng được không', re:/khong ranh|khong biet dung ai|khong biet cong nghe|khong biet may tinh|lon tuoi roi|hoc co kho|co kho dung khong|de dung khong|khong co kinh nghiem|so khong theo kip/,
+  ans:'Dạ dùng được ạ — phần lớn khách của Metal.AI cũng bắt đầu từ con số 0, nên lộ trình mới có gói <b>Marketing Skills (599.000đ)</b> làm nền tảng: học cách hiểu khách hàng, xây thương hiệu, và <b>kỹ năng làm việc trên Claude & ChatGPT</b> — cách ra lệnh, cách kiểm tra kết quả, cách dùng AI an toàn trong việc thật.<br><br>Phần khó nhất là thiết kế & cài đặt hệ thống thì <b>đội ngũ Metal.AI làm trực tiếp cho anh/chị</b>; phần của anh/chị là quản lý qua các công cụ AI cá nhân quen thuộc. Anh/chị cứ thử ngay một demo ở đầu trang này trên điện thoại của mình — bấm dùng được demo là dùng được bản đầy đủ ạ.',
+  chips:[{label:'Xem gói Marketing Skills 599.000đ', act:'prodinfo', val:'skills'},{label:'Hướng dẫn dùng thử demo', act:'demoguide'}]},
+ {id:'chatgpt', topic:'Khác gì tự dùng ChatGPT / Claude / Gemini', re:/chatgpt|chat gpt|claude|gemini|tu dung ai|ai mien phi thi sao|sao khong tu dung|cong cu ai san co/,
+  ans:'Dạ khác ở chỗ này ạ: ChatGPT, Claude hay Gemini là <b>công cụ chung cho mọi người</b> — rất mạnh, nhưng chúng không biết shop anh/chị bán gì, giá bao nhiêu, chính sách ship ra sao, khách của anh/chị hay hỏi gì. Mỗi lần dùng là mỗi lần giải thích lại từ đầu.<br><br>Metal.AI <b>thiết kế & cài đặt AI Agent chạy trên dữ liệu thật của chính anh/chị</b>: đúng sản phẩm, đúng bảng giá, đúng quy trình vận hành và giọng văn của shop — nên AI trả lời và làm việc như một nhân sự đã được đào tạo riêng cho shop mình. Và điểm hay là anh/chị <b>vẫn trực tiếp quản lý tài sản AI Agent đó ngay trên ChatGPT, Claude, Gemini… cá nhân</b>: xem AI đang làm gì, bổ sung kiến thức mới, đổi cách AI trả lời khách — tài sản là của anh/chị, không bị khóa trong nền tảng của bên nào cả.',
+  chips:[{label:'Tôi muốn AI chạy trên dữ liệu của shop tôi', act:'askneed'},{label:'Xem gói Thiết lập Phòng ban Một người', act:'prodinfo', val:'setup'}]},
+ {id:'data', topic:'AI chạy trên dữ liệu thật của shop', re:/du lieu that|hoc du lieu|du lieu san pham|nap du lieu|dua san pham cua toi|dua bang gia cua|ai co biet san pham cua toi|day ai bang du lieu/,
+  ans:'Dạ có — đó là điểm khác biệt chính của bản đầy đủ ạ. Hệ thống được nạp <b>đúng sản phẩm, bảng giá, ưu đãi, chính sách ship/đổi trả và giọng văn riêng của shop anh/chị</b>, nên AI viết bài, trả lời khách đều bám sát hàng thật của shop, dùng được ngay trong vận hành hằng ngày.<br><br>Ngay trên trang này anh/chị cũng thấy trước một phần: ở công cụ <b>Làm website demo</b>, anh/chị tải file Excel/Word chứa sản phẩm của shop lên là web demo dùng luôn danh sách sản phẩm thật đó, thay vì nội dung mẫu. Bản trong gói đi xa hơn: dữ liệu thật được đưa vào toàn bộ hệ thống trợ lý của shop ạ.',
+  chips:[{label:'Thử làm website demo bằng dữ liệu thật', act:'demo', val:'website'},{label:'Xem gói Thiết lập Phòng ban Một người', act:'prodinfo', val:'setup'}]},
+ {id:'industry', topic:'Ngành nghề nào dùng được', re:/nganh nao cung|nganh cua toi|nganh cua em|san xuat|nha may|xuong san xuat|ban offline|cua hang truc tiep|khai truong cua hang/,
+  ans:'Dạ, Metal.AI làm cho <b>đa ngành nghề</b> ạ: từ kinh doanh online, bán hàng tại cửa hàng offline, tới doanh nghiệp sản xuất — vì hệ thống không dùng một khuôn chung, mà được <b>thiết kế & cài đặt riêng theo đúng sản phẩm, quy trình và bộ máy vận hành của từng đối tượng</b>.<br><br>Anh/chị đang làm ngành gì ạ? Nhắn cho An ngành + việc đang tốn thời gian nhất, An chỉ đúng phần AI đỡ được nhiều nhất cho ngành của mình — mỗi ngành một cách dùng khác nhau, An không tư vấn một kiểu cho tất cả đâu ạ.',
+  chips:[{label:'Tôi kể ngành & nhu cầu của tôi', act:'askneed'},{label:'Hướng dẫn dùng thử demo', act:'demoguide'}]},
+ {id:'support', topic:'Hỗ trợ sau khi mua', re:/ho tro sau khi mua|mua xong ai ho tro|co nguoi huong dan khong|huong dan su dung|bao hanh the nao|bao tri|gap loi thi|bi loi thi sao|dong hanh sau/,
+  ans:'Dạ, anh/chị không bị bỏ một mình sau khi mua đâu ạ. Cách Metal.AI làm là <b>trực tiếp thiết kế, xây dựng và cài đặt</b> hệ thống cho từng shop, và trước khi chốt gói luôn có <b>chuyên viên người thật tư vấn 1-1</b> để hai bên rõ nhau từ đầu — phần cam kết hỗ trợ cụ thể theo từng gói, chuyên viên sẽ trao đổi rõ trong buổi tư vấn đó, anh/chị thấy hợp lý mới quyết định.<br><br>Ngoài ra anh/chị có <b>cộng đồng Metal.AI trên Zalo</b> để hỏi đáp và nhận tài liệu, và liên hệ được đội ngũ qua email <b>metalai.tech@gmail.com</b> bất cứ lúc nào ạ.',
+  chips:[{label:'Để lại SĐT — nghe cam kết hỗ trợ theo gói', act:'lead'},{label:'Xem chi tiết 4 gói', act:'prices'}]},
+ {id:'mobile', topic:'Dùng trên điện thoại', re:/dung tren dien thoai|co app khong|co ung dung khong|iphone|android|ipad|may tinh bang|chi co dien thoai/,
+  ans:'Dạ được ạ. Ngay trang này và cả 5 công cụ demo đều dùng tốt trên điện thoại — anh/chị đang cầm điện thoại là thử được luôn, không cần máy tính.<br><br>Khi dùng bản đầy đủ, anh/chị <b>quản lý tài sản AI Agent của mình ngay trên điện thoại cá nhân</b> qua các ứng dụng quen thuộc như ChatGPT, Claude, Gemini…: xem AI đang làm gì, bổ sung kiến thức, đổi cách AI trả lời khách — ở đâu cũng quản lý được ạ.',
+  chips:[{label:'Hướng dẫn dùng thử demo', act:'demoguide'},{label:'Tôi kể nhu cầu của tôi', act:'askneed'}]},
+ {id:'discount', topic:'Ưu đãi & giá đang giảm', re:/uu dai|giam gia|khuyen mai|co sale khong|dang sale|bot gia|co bot khong/,
+  ans:function(){
+    var h='Dạ, ưu đãi hiện tại nằm ngay trong giá niêm yết trên trang ạ — cả 4 gói đều đang giảm so với giá gốc:<ul>';
+    PRODUCTS.forEach(function(p){ h+='<li><b>'+esc(p.name)+'</b>: '+money(p.price)+' (giá gốc '+money(p.old)+', <b>tiết kiệm '+money(p.old-p.price)+'</b>)</li>'; });
+    h+='</ul>Các gói đều là <b>trả một lần</b> để có trợ lý làm việc mỗi ngày, nên anh/chị so với chi phí thuê thêm một người làm content/bán hàng sẽ thấy nhẹ hơn rất nhiều. Anh/chị đang nhắm gói nào, An tư vấn kỹ gói đó cho mình nhé?';
+    return h;
+  },
+  chips:[{label:'Xem bảng giá & chi tiết 4 gói', act:'prices'},{label:'An gợi ý gói hợp ngân sách của tôi', act:'askneed'}]},
+ {id:'demolimit', topic:'Demo dùng được mấy lần', re:/may lan|het luot|khong dung duoc nua|bi khoa roi|gioi han may lan/,
+  ans:'Dạ, mỗi công cụ demo trên trang cho khách trải nghiệm <b>1 lần</b> — để anh/chị làm thật trên đúng sản phẩm của mình một lượt cho rõ AI làm được gì, thay vì xem ví dụ mẫu của người khác. Vì vậy trước khi bấm tạo, anh/chị chuẩn bị sẵn thông tin/ảnh sản phẩm ưng ý nhất giúp An nhé.<br><br>Còn trong gói đầy đủ, các trợ lý <b>làm việc đều đặn mỗi ngày cho shop, không tính theo lượt demo</b> — đó mới là phần đáng tiền nhất ạ. Nếu anh/chị đã dùng hết lượt demo mà muốn xem thêm, cứ để lại số điện thoại, chuyên viên mở buổi tư vấn 1-1 và trình bày kỹ hơn cho mình.',
+  chips:[{label:'Để lại SĐT — tư vấn 1-1 kỹ hơn', act:'lead'},{label:'Xem 4 gói đầy đủ', act:'prices'}]},
+ {id:'contact', topic:'Liên hệ Metal.AI', re:/lien he the nao|dia chi o dau|cong ty o dau|hotline|so dien thoai lien he|email cua|nhom zalo|cong dong zalo|fanpage cua|facebook cua metal/,
+  ans:'Dạ, anh/chị liên hệ Metal.AI qua các kênh chính thức này ạ:<br><br>• <b>Địa chỉ:</b> Số 381 Nguyễn Khang, Cầu Giấy, Hà Nội<br>• <b>Email:</b> metalai.tech@gmail.com<br>• <b>Cộng đồng Zalo:</b> <a href="https://zalo.me/g/yz8jfn5jfa3u6vtrqw6y" target="_blank" rel="noopener">nhóm Cộng đồng Metal.AI</a> — vào nhóm để được tư vấn 1-1, nhận tài liệu và ưu đãi cho thành viên<br>• <b>Fanpage:</b> <a href="https://www.facebook.com/profile.php?id=61596767264505" target="_blank" rel="noopener">Metal.AI trên Facebook</a><br><br>Hoặc nhanh nhất: anh/chị cứ để lại số điện thoại ngay trong chat này, chuyên viên người thật sẽ gọi lại tư vấn trực tiếp ạ.',
+  chips:[{label:'Để lại SĐT — chuyên viên gọi lại', act:'lead'},{label:'Chưa cần, An tư vấn tiếp ở đây', act:'nolead'}]},
+ {id:'whoan', topic:'An là người hay AI', re:/an la ai|an la nguoi|ban la ai vay|la bot a|la may a|nguoi that hay|ai that khong|robot a/,
+  ans:'Dạ, An là <b>trợ lý AI của Metal.AI</b> ạ — An trực chat này để trả lời nhanh các câu hỏi về sản phẩm, giá và cách dùng thử demo. An còn <b>học thêm mỗi ngày từ chính những câu hỏi khách hỏi thật</b> để tư vấn ngày càng sâu và sát hơn.<br><br>Riêng phần tư vấn sâu 1-1 theo đúng shop của anh/chị thì do <b>chuyên viên người thật</b> phụ trách: anh/chị chỉ cần để lại họ tên + số điện thoại, chuyên viên sẽ gọi lại. Còn cứ hỏi An ở đây cũng được, An trả lời được tới đâu An trả lời rõ tới đó ạ.',
+  chips:[{label:'Để lại thông tin gặp chuyên viên', act:'lead'},{label:'Hỏi An tiếp ở đây', act:'askneed'}]},
+ {id:'about', topic:'Metal.AI là gì', re:/metal\.?ai la gi|metal\.?ai la cong ty|cong ty.*lam gi|ben ban chuyen lam gi|gioi thieu ve metal/,
+  ans:'Dạ, <b>Metal.AI</b> là đội ngũ <b>phát triển AI Agent chuyên sâu</b> cho doanh nghiệp và shop bán hàng ạ. Việc của Metal.AI là <b>trực tiếp thiết kế, xây dựng và cài đặt mô hình AI Agent theo đúng sản phẩm, quy trình và bộ máy vận hành của từng khách</b> — từ kinh doanh online, offline tới sản xuất — để anh/chị chỉ cần <b>một gói cước AI là vận hành được cả doanh nghiệp</b>: content có trợ lý lo, inbox có trợ lý trực, dữ liệu là dữ liệu thật của chính mình.<br><br>Trên trang này anh/chị xem được đủ 4 sản phẩm và dùng thử 5 công cụ demo làm thật trên sản phẩm của mình đấy ạ.',
+  chips:[{label:'Xem 4 sản phẩm', act:'prices'},{label:'Hướng dẫn dùng thử demo', act:'demoguide'}]},
+ {id:'combo', topic:'Mua nhiều gói / trọn bộ', re:/mua nhieu goi|mua ca 4|mua het ca|combo|mua hai goi|mua 2 goi|ca bo thi sao|tron bo thi/,
+  ans:'Dạ được ạ — anh/chị đăng ký nhiều sản phẩm cùng lúc được, trong form đăng ký cuối trang cứ tick chọn các gói quan tâm là <b>tổng giá trị tự cộng lại</b> và đội ngũ tư vấn theo đúng tổ hợp đó.<br><br>Nhưng An gợi ý thật: nếu anh/chị muốn có trọn bộ cả Marketing + Bán hàng + tự động hóa, thì gói <b>Thiết lập Phòng ban Một người — 4.999.000đ</b> đã gồm sẵn cả hai hệ thống trợ lý, tự động hóa n8n/Make và cả trang đích/website mini, thiết lập đồng bộ một lần — thường gọn và lợi hơn mua lẻ từng phần ạ.',
+  chips:[{label:'Xem chi tiết gói Phòng ban Một người', act:'prodinfo', val:'setup'},{label:'Xem bảng giá 4 gói', act:'prices'}]}
+];
+function matchKB(t){ for(var i=0;i<AN_KB.length;i++){ if(AN_KB[i].re.test(t)) return AN_KB[i]; } return null; }
+function answerKB(kb){
+  botSay(typeof kb.ans==='function'?kb.ans():kb.ans);
+  setChips(kb.chips||leadChips());
+}
+/* Ghi 1 câu hỏi của khách về Sheet để An học lại mỗi ngày.
+   Không ghi: câu test của admin, lời chào/cảm ơn/tạm biệt ngắn, số điện thoại khách gõ riêng,
+   và các bước đang thu lead (tên/SĐT) — những dữ liệu đó đã đi theo luồng lead riêng. */
+function classifyChatTopic(t, text){
+  var needs=detectNeeds(t);
+  if(needs.length) return 'Nhu cầu: '+NEED_INFO[needs[0]].label;
+  var kb=matchKB(t); if(kb) return 'Hỏi sâu: '+kb.topic;
+  var p=detectProduct(text); if(p) return 'Hỏi về gói: '+p.name;
+  if(/gia|bao nhieu tien|chi phi/.test(t)) return 'Hỏi giá chung';
+  if(/dang ky|muon mua|chot goi|mua goi/.test(t)) return 'Muốn đăng ký / mua';
+  return '';
+}
+function logChatQuestion(text, t){
+  try{
+    if(typeof isAdmin==='function' && isAdmin()) return;
+    if(!text || text.length<2) return;
+    if(/^(xin chao|chao|hello|hi|alo|em oi|an oi)\b/.test(t) && t.length<30) return;
+    if(/cam on|thank|tam biet|hen gap lai/.test(t)) return;
+    var digits=text.replace(/\D/g,'');
+    if(validPhone(digits) && digits.length===text.replace(/[\s.]/g,'').length) return;
+    var topic=classifyChatTopic(t, text);
+    var need=text.slice(0,600)+'  ||  Chủ đề An nhận diện: '+(topic||'[CẦN BỔ SUNG] An chưa có câu trả lời sâu — cần viết thêm vào kho kiến thức');
+    if(ctx.biz) need+='  ||  Ngành khách nhắc tới: '+ctx.biz;
+    if(ctx.need && NEED_INFO[ctx.need]) need+='  ||  Nhu cầu đang tư vấn: '+NEED_INFO[ctx.need].label;
+    var pr=sendLead({name:'Khách chat với An', phone:'', email:'', products:'Chat An — câu hỏi khách', need:need, total:''});
+    if(pr && pr.catch) pr.catch(function(){});
+  }catch(e){}
+}
+
 /* ---------- Các đoạn tư vấn ---------- */
 var START_CHIPS=[
   {label:'AI viết bài quảng cáo giúp tôi', act:'need', val:'content'},
   {label:'Tôi quá tải vì inbox khách', act:'need', val:'inbox'},
-  {label:'Hướng dẫn dùng thử demo', act:'demoguide'}
+  {label:'Hướng dẫn dùng thử demo', act:'demoguide'},
+  {label:'Khác gì tự dùng ChatGPT?', act:'kb', val:'chatgpt'},
+  {label:'Mua xong được hỗ trợ ra sao?', act:'kb', val:'support'}
 ];
 function leadChips(){
   if(ctx.leadDeclined) return [];
@@ -4100,7 +4197,10 @@ function consult(needKey, alsoKeys){
   h+='<br><button type="button" class="mini-btn" data-demo="'+info.demo+'">Mở demo '+esc(info.demoName)+' →</button>';
   h+='<br><br>Còn khi muốn AI làm việc này <b>đều mỗi ngày</b> cho shop mình, gói đúng nhất là <b>'+esc(p.name)+' — '+money(p.price)+'</b> (giá gốc '+money(p.old)+'): '+info.why+'.';
   botSay(h);
-  var chips=[{label:'Xem chi tiết gói '+p.name, act:'prodinfo', val:p.id},{label:'Tôi cần việc khác', act:'askneed'}].concat(leadChips());
+  var chips=[{label:'Xem chi tiết gói '+p.name, act:'prodinfo', val:p.id}];
+  if(alsoKeys && alsoKeys.length && NEED_INFO[alsoKeys[0]]) chips.push({label:'Tư vấn tiếp: '+NEED_INFO[alsoKeys[0]].label, act:'need', val:alsoKeys[0]});
+  chips.push({label:'Tôi cần việc khác', act:'askneed'});
+  chips=chips.concat(leadChips());
   setChips(chips);
 }
 function demoGuide(){
@@ -4248,6 +4348,7 @@ function handleLeadInput(text){
 /* ---------- Xử lý chip ---------- */
 function handleChip(c){
   addMsg(esc(c.label),'user'); setChips([]);
+  if(c.act==='kb'){ for(var ki=0;ki<AN_KB.length;ki++){ if(AN_KB[ki].id===c.val){ answerKB(AN_KB[ki]); return; } } return; }
   if(c.act==='prices'){ showPrices(); return; }
   if(c.act==='lead'){ startLead(''); return; }
   if(c.act==='leadprod'){ startLead(c.val); return; }
@@ -4286,6 +4387,7 @@ chatForm.addEventListener('submit',function(e){
     cState='idle'; /* khách đổi ý giữa chừng -> rơi xuống xử lý theo đúng ý mới bên dưới */
   }
   var biz=detectBiz(text,t); if(biz && !ctx.biz) ctx.biz=biz;
+  logChatQuestion(text,t); /* ghi câu hỏi về Sheet để An học lại mỗi ngày */
 
   /* Khách tự gõ số điện thoại = muốn được gọi lại */
   var digits=text.replace(/\D/g,'');
@@ -4308,6 +4410,8 @@ chatForm.addEventListener('submit',function(e){
     botSay('Dạ, phần tư vấn sâu 1-1 theo đúng shop của anh/chị là do <b>chuyên viên người thật</b> của Metal.AI phụ trách ạ. Nếu anh/chị muốn, cứ để lại họ tên và số điện thoại ngay trong chat này — An chuyển qua hệ thống để chuyên viên gọi lại. Còn chưa tiện thì mình cứ trao đổi tiếp với An ở đây, không sao cả ạ.');
     setChips([{label:'Để lại thông tin để chuyên viên gọi lại', act:'lead'},{label:'Chưa cần, An tư vấn tiếp ở đây', act:'nolead'}]); return;
   }
+  /* Hỏi giới hạn số lần dùng demo -> trả lời sâu từ kho kiến thức An đã học */
+  if(/may lan|het luot|khong dung duoc nua|bi khoa roi/.test(t)){ var kbd=matchKB(t); if(kbd){ answerKB(kbd); return; } }
   /* Hỏi cách dùng demo / muốn trải nghiệm */
   if(/demo|dung thu|trai nghiem|thu (cong cu|lam|viet|o dau)|cach dung|huong dan|bat dau thu/.test(t) && !/dang ky/.test(t)){ demoGuide(); return; }
   /* Hỏi kết nối / đăng Facebook */
@@ -4338,6 +4442,9 @@ chatForm.addEventListener('submit',function(e){
   /* Khách nói rõ nhu cầu / việc muốn làm -> tư vấn theo nhu cầu */
   var needs=detectNeeds(t);
   if(needs.length){ consult(needs[0], needs.slice(1)); return; }
+  /* Kho kiến thức An đã học lại từ câu hỏi thật của khách (cập nhật mỗi ngày) */
+  var kbHit=matchKB(t);
+  if(kbHit){ answerKB(kbHit); return; }
   /* Khách mới chỉ nói mình bán gì -> ghi nhận, hỏi việc muốn AI đỡ */
   if(biz){
     botSay('Dạ, shop mình làm về <b>'+esc(biz)+'</b> ạ — ngành này dùng AI đỡ việc rất rõ luôn. Để An tư vấn đúng trọng tâm: anh/chị đang muốn AI đỡ <b>việc gì nhất</b> cho shop — viết bài quảng cáo mỗi ngày, trả lời inbox khách, lên lịch content, thiết kế ảnh sản phẩm, hay làm website cho shop ạ?');

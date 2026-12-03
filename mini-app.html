@@ -146,6 +146,13 @@ section[id],.hero{scroll-margin-top:72px}
 /* Demo 1 lần duy nhất */
 .demo-once-note{display:flex;align-items:center;gap:8px;padding:11px 18px;font-size:13px;color:var(--muted);background:var(--surface2);border-bottom:1px solid var(--line)}
 .demo-once-note svg{flex:none;color:var(--blue-d)}
+.demo-once-note.admin{background:#E7F6EC;color:#14632F;font-weight:700}
+.demo-once-note.admin svg{color:#1E9E4A}
+.admin-badge{position:fixed;left:18px;bottom:18px;z-index:110;display:flex;align-items:center;gap:10px;background:#0B2A4A;color:#fff;border-radius:999px;padding:9px 10px 9px 16px;box-shadow:0 10px 28px rgba(4,32,64,.4);font-size:13px;font-weight:700}
+.admin-badge .ab-dot{width:9px;height:9px;border-radius:50%;background:#2FE07A;flex:none}
+.admin-badge button{border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:800;cursor:pointer;min-height:32px;font-family:inherit}
+.admin-badge button:hover{background:rgba(255,255,255,.14)}
+@media(max-width:720px){.admin-badge{left:12px;bottom:12px;font-size:12px;padding:8px 8px 8px 13px}}
 .tab-used{background:#DCE9F5;color:#47617C;font-size:10px;font-weight:900;letter-spacing:.5px;line-height:1.2;padding:3px 8px;border-radius:999px;text-transform:uppercase;flex:none}
 @media(max-width:640px){.tab-used{font-size:9px;padding:2px 6px}}
 .demo-used-box{border:1px solid var(--line2);background:var(--cyan-soft);border-radius:14px;padding:16px}
@@ -2148,9 +2155,64 @@ var DEMO_KEY='metalai_demo_used_v1';
 var DEMO_BTN={post:'btnPost', inbox:'btnInbox', calendar:'btnCal', image:'btnImage', website:'btnWebsite'};
 var demoUsed={};
 try{ var _ds=localStorage.getItem(DEMO_KEY); if(_ds) demoUsed=JSON.parse(_ds)||{}; }catch(e){ demoUsed={}; }
-function isDemoUsed(tool){ return !!demoUsed[tool]; }
+
+/* ============ QUYỀN ADMIN — chủ website dùng demo KHÔNG GIỚI HẠN, vĩnh viễn trên trình duyệt đã kích hoạt ============
+   Kích hoạt 1 lần duy nhất: chủ website mở link có thêm tham số ?admin=<mã riêng của chủ website> (hoặc #admin=<mã>).
+   Trang chỉ lưu mã băm SHA-256 của mã kích hoạt để đối chiếu — mã gốc không nằm trong mã nguồn.
+   Quyền được lưu bền trong trình duyệt đó; khách thường không có mã nên vẫn bị khóa 1 lần như cũ.
+   Tắt admin: bấm nút "Tắt admin" ở huy hiệu góc trái dưới, hoặc mở link ?admin=off. */
+var ADMIN_KEY='metalai_admin_v1';
+var ADMIN_HASH='9689cd2a4809ce26ae1ce5e474fbbf2ab221346bfa4503075277926c5ff6f368';
+var _adminParam=null;
+try{
+  _adminParam=new URLSearchParams(location.search).get('admin');
+  if(_adminParam===null && location.hash){ var _hm=location.hash.match(/admin=([^&]+)/); if(_hm) _adminParam=decodeURIComponent(_hm[1]); }
+}catch(e){}
+var _justAdmin=false;
+if(_adminParam==='off'){ try{ localStorage.removeItem(ADMIN_KEY); }catch(e){} }
+if(_adminParam!==null){ try{ if(window.history && history.replaceState) history.replaceState(null,'',location.pathname); }catch(e){} }
+var IS_ADMIN=false;
+try{ IS_ADMIN=localStorage.getItem(ADMIN_KEY)==='1'; }catch(e){}
+function isAdmin(){ return IS_ADMIN; }
+function setAdmin(on){
+  try{ if(on) localStorage.setItem(ADMIN_KEY,'1'); else localStorage.removeItem(ADMIN_KEY); }catch(e){}
+  location.reload();
+}
+function _verifyAdmin(code){
+  try{
+    if(!(window.crypto && crypto.subtle && crypto.subtle.digest && window.TextEncoder)) return;
+    crypto.subtle.digest('SHA-256', new TextEncoder().encode(code)).then(function(buf){
+      var hex=Array.prototype.map.call(new Uint8Array(buf), function(b){ return ('0'+b.toString(16)).slice(-2); }).join('');
+      if(hex===ADMIN_HASH){
+        try{ localStorage.setItem(ADMIN_KEY,'1'); }catch(e){}
+        IS_ADMIN=true; _justAdmin=true;
+        unlockAllDemos(); showAdminUI();
+        toast('Đã bật quyền quản trị viên vĩnh viễn cho trình duyệt này — bạn dùng mọi demo không giới hạn');
+      }
+    }).catch(function(){});
+  }catch(e){}
+}
+function unlockAllDemos(){
+  Object.keys(DEMO_BTN).forEach(function(tool){
+    var pane=document.querySelector('.tool-pane[data-pane="'+tool+'"]');
+    if(pane){
+      pane.classList.remove('demo-locked');
+      pane.querySelectorAll('input, select, textarea, button').forEach(function(el){ el.disabled=false; });
+      var btn=document.getElementById(DEMO_BTN[tool]);
+      if(btn) btn.hidden=false;
+      var box=pane.querySelector('.demo-used-box');
+      if(box) box.hidden=true;
+    }
+    var tab=document.querySelector('.tool-tab[data-tool="'+tool+'"]');
+    if(tab){ var ub=tab.querySelector('.tab-used'); if(ub) ub.remove(); }
+  });
+  try{ imgDemoUsed=false; }catch(e){}
+}
+
+function isDemoUsed(tool){ return IS_ADMIN ? false : !!demoUsed[tool]; }
 function saveDemoUsed(){ try{ localStorage.setItem(DEMO_KEY, JSON.stringify(demoUsed)); }catch(e){} }
 function markDemoUsed(tool){
+  if(IS_ADMIN) return;
   if(demoUsed[tool]) return;
   demoUsed[tool]=true; saveDemoUsed();
   if(tool==='image') imgDemoUsed=true;
@@ -2177,6 +2239,29 @@ function applyDemoLock(tool){
 }
 Object.keys(DEMO_BTN).forEach(function(tool){ if(isDemoUsed(tool)) applyDemoLock(tool); });
 function demoUsedToast(){ toast('Bạn đã dùng hết lượt demo miễn phí của công cụ này — đăng ký gói Metal.AI hoặc nhắn An để dùng tiếp nhé'); }
+
+/* Giao diện khi trình duyệt đang có quyền admin: đổi dòng lưu ý + huy hiệu góc trái dưới kèm nút tắt */
+function showAdminUI(){
+  if(document.querySelector('.admin-badge')) return;
+  var _note=document.querySelector('.demo-once-note');
+  if(_note){
+    _note.classList.add('admin');
+    var _ns=_note.querySelector('span');
+    if(_ns) _ns.textContent='Chế độ quản trị viên đang bật trên trình duyệt này — bạn trải nghiệm mọi công cụ demo không giới hạn, không bị khóa lượt.';
+  }
+  var _badge=document.createElement('div');
+  _badge.className='admin-badge';
+  var _dot=document.createElement('span'); _dot.className='ab-dot'; _dot.setAttribute('aria-hidden','true');
+  var _lbl=document.createElement('span'); _lbl.textContent='Admin · Demo không giới hạn';
+  var _off=document.createElement('button');
+  _off.type='button'; _off.textContent='Tắt admin';
+  _off.setAttribute('aria-label','Tắt chế độ quản trị viên trên trình duyệt này');
+  _off.addEventListener('click',function(){ setAdmin(false); });
+  _badge.appendChild(_dot); _badge.appendChild(_lbl); _badge.appendChild(_off);
+  document.body.appendChild(_badge);
+}
+if(IS_ADMIN) showAdminUI();
+else if(_adminParam && _adminParam!=='off') _verifyAdmin(_adminParam);
 
 function switchTool(name){
   currentTool=name; lastVariant=0;
@@ -2895,6 +2980,7 @@ function drawDesigned(cb){
 }
 
 function lockImageDemo(){
+  if(isAdmin()) return;
   imgDemoUsed=true;
   markDemoUsed('image');
 }

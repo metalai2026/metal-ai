@@ -26,6 +26,7 @@
 - [AI agent tăng doanh thu: bài học từ Cyber Week 2026](https://metalai-tech.pages.dev/bai-viet/ai-agent-tang-doanh-thu): AI agent tăng doanh thu, bài học từ Cyber Week 2026.
 - [AI agent chăm sóc khách hàng shop một người: bài học EY 2026](https://metalai-tech.pages.dev/bai-viet/ai-agent-cham-soc-khach-hang-shop-mot-nguoi): AI agent chăm sóc khách hàng shop một người, bài học EY 2026.
 - [AI agent lên lịch content 7 ngày: bài học từ Kiro Crew](https://metalai-tech.pages.dev/bai-viet/ai-agent-len-lich-content-7-ngay): AI agent lên lịch content 7 ngày, bài học từ Kiro Crew.
+- [Phần mềm AI marketing cho chủ shop: bài học từ Miles](https://metalai-tech.pages.dev/bai-viet/phan-mem-ai-marketing-cho-chu-shop): Phần mềm AI marketing cho chủ shop gom viết bài, thiết kế ảnh, trả lời inbox và làm web vào một chỗ.
 
 ## Liên hệ
 

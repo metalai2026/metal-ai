@@ -1,0 +1,34 @@
+# Metal.AI
+
+> Trợ lý AI marketing và bán hàng cho chủ shop online và hộ kinh doanh tại Việt Nam: viết bài quảng cáo, trả lời inbox và comment, lên lịch content 7 ngày, thiết kế ảnh sản phẩm, dựng website demo. Dùng thử miễn phí ngay trên website, mua một lần dùng lâu dài, không phí tháng.
+
+## Trang chủ
+
+- [Metal.AI — Trợ lý AI Marketing & Bán hàng cho chủ shop](https://metalai-tech.pages.dev/): Trải nghiệm miễn phí 5 công cụ AI, xem 4 gói sản phẩm và đăng ký.
+
+## Sản phẩm
+
+- [Gói 1 — Marketing Skills — 599.000đ](https://metalai-tech.pages.dev/#goi-1): Khóa học AI marketing cho chủ shop: giao việc cho AI, viết bài quảng cáo đúng khách, đúng giọng văn.
+- [Gói 2 — Trợ Lý AI Marketing — 2.999.000đ](https://metalai-tech.pages.dev/#goi-2): Viết bài quảng cáo, lên lịch content 7 ngày, thiết kế ảnh sản phẩm.
+- [Gói 3 — Trợ Lý AI Bán Hàng — 2.499.000đ](https://metalai-tech.pages.dev/#goi-3): Trả lời inbox và comment 24/7, trả lời đủ từng ý khách hỏi.
+- [Gói 4 — Thiết Lập Phòng Ban Một Người — 4.999.000đ](https://metalai-tech.pages.dev/#goi-4): Đủ 5 công cụ: viết bài, trả lời inbox, lịch content 7 ngày, thiết kế ảnh, làm website demo.
+
+## Bài viết
+
+- [AI Agent Trả Lời Inbox: Shop Chốt Đơn Cả Khi Đang Ngủ](https://metalai-tech.pages.dev/bai-viet/ai-agent-tra-loi-inbox): AI agent trả lời inbox cho shop, chốt đơn cả khi chủ shop đang ngủ.
+- [AI Viết Bài Quảng Cáo: 30 Giây Có Bài Đăng Bán Hàng](https://metalai-tech.pages.dev/bai-viet/ai-viet-bai-quang-cao): AI viết bài quảng cáo trong 30 giây, có ngay bài đăng bán hàng.
+- [AI Agent Thay Phòng Ban: 1 Người Vận Hành Cả Shop Online](https://metalai-tech.pages.dev/bai-viet/ai-agent-phong-ban-mot-nguoi): AI agent thay phòng ban, 1 người vận hành cả shop online.
+- [AI Agent Marketing: Học Cách Dùng AI Làm Marketing](https://metalai-tech.pages.dev/bai-viet/ai-agent-marketing): AI agent marketing, học cách dùng AI làm marketing cho shop.
+- [Trợ lý AI marketing mùa sale: bài học từ Klaviyo 2026](https://metalai-tech.pages.dev/bai-viet/tro-ly-ai-marketing-mua-sale): Trợ lý AI marketing mùa sale, bài học từ Klaviyo 2026.
+- [AI agent bán hàng: trợ lý Dots của OpenAI làm việc 24/7](https://metalai-tech.pages.dev/bai-viet/ai-agent-ban-hang): AI agent bán hàng, trợ lý Dots của OpenAI làm việc 24/7.
+- [AI agent CRM: ChatGPTforce và bài học cho shop một người](https://metalai-tech.pages.dev/bai-viet/ai-agent-crm): AI agent CRM, ChatGPTforce và bài học cho shop một người.
+- [AI agent chạy quảng cáo: bài học từ Emergent và Google](https://metalai-tech.pages.dev/bai-viet/ai-agent-chay-quang-cao): AI agent chạy quảng cáo, bài học từ Emergent và Google.
+- [AI agent tăng doanh thu: bài học từ Cyber Week 2026](https://metalai-tech.pages.dev/bai-viet/ai-agent-tang-doanh-thu): AI agent tăng doanh thu, bài học từ Cyber Week 2026.
+- [AI agent chăm sóc khách hàng shop một người: bài học EY 2026](https://metalai-tech.pages.dev/bai-viet/ai-agent-cham-soc-khach-hang-shop-mot-nguoi): AI agent chăm sóc khách hàng shop một người, bài học EY 2026.
+- [AI agent lên lịch content 7 ngày: bài học từ Kiro Crew](https://metalai-tech.pages.dev/bai-viet/ai-agent-len-lich-content-7-ngay): AI agent lên lịch content 7 ngày, bài học từ Kiro Crew.
+
+## Liên hệ
+
+- Email: metalai.tech@gmail.com
+- Địa chỉ: Số 381 Nguyễn Khang, Cầu Giấy, Hà Nội
+- Fanpage: https://www.facebook.com/metal.ai.tech

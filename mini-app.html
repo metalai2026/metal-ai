@@ -9,6 +9,7 @@
   gtag('js', new Date());
   gtag('config', 'G-QLB0KL8M2L');
 </script>
+
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
@@ -4124,7 +4125,7 @@ function detectProduct(text){
       danh sách để đợt cập nhật nội dung mỗi ngày viết thêm câu trả lời sâu cho An vào AN_KB.
    3) AN_KB dưới đây là kiến thức An đã học lại từ những câu khách hỏi thật: mỗi mục có mẫu
       nhận diện (trên câu hỏi đã bỏ dấu), câu trả lời sâu và chip gợi ý bước tiếp theo. */
-var AN_KB_UPDATED='04/12/2026';
+var AN_KB_UPDATED='07/12/2026';
 var AN_KB=[
  {id:'pay', topic:'Thanh toán & quy trình mua', re:/thanh toan|tra tien|chuyen khoan|cach mua|mua bang cach nao|quy trinh mua|mua xong thi sao|nhan goi the nao|sau khi dang ky|dang ky xong roi/,
   ans:'Dạ, quy trình mua bên Metal.AI đi 3 bước cho chắc chắn, <b>không cần trả tiền ngay trên web</b> ạ:<br><br><b>Bước 1:</b> anh/chị để lại họ tên + số điện thoại ngay trong chat này hoặc ở form đăng ký cuối trang.<br><b>Bước 2:</b> chuyên viên người thật gọi lại tư vấn 1-1, nghe đúng nhu cầu của shop rồi mới chốt gói phù hợp — tránh mua thừa phần không dùng tới.<br><b>Bước 3:</b> khi anh/chị đã rõ và đồng ý, đội ngũ Metal.AI <b>trực tiếp thiết kế & cài đặt</b> hệ thống AI theo đúng sản phẩm, quy trình và cách vận hành của shop mình.<br><br>Cả 4 gói đều theo hình thức <b>trả một lần</b> để có trợ lý làm việc mỗi ngày, giá niêm yết rõ ngay trên trang này, từ 599.000đ ạ.',
@@ -4172,7 +4173,15 @@ var AN_KB=[
   chips:[{label:'Xem 4 sản phẩm', act:'prices'},{label:'Hướng dẫn dùng thử demo', act:'demoguide'}]},
  {id:'combo', topic:'Mua nhiều gói / trọn bộ', re:/mua nhieu goi|mua ca 4|mua het ca|combo|mua hai goi|mua 2 goi|ca bo thi sao|tron bo thi/,
   ans:'Dạ được ạ — anh/chị đăng ký nhiều sản phẩm cùng lúc được, trong form đăng ký cuối trang cứ tick chọn các gói quan tâm là <b>tổng giá trị tự cộng lại</b> và đội ngũ tư vấn theo đúng tổ hợp đó.<br><br>Nhưng An gợi ý thật: nếu anh/chị muốn có trọn bộ cả Marketing + Bán hàng + tự động hóa, thì gói <b>Thiết lập Phòng ban Một người — 4.999.000đ</b> đã gồm sẵn cả hai hệ thống trợ lý, tự động hóa n8n/Make và cả trang đích/website mini, thiết lập đồng bộ một lần — thường gọn và lợi hơn mua lẻ từng phần ạ.',
-  chips:[{label:'Xem chi tiết gói Phòng ban Một người', act:'prodinfo', val:'setup'},{label:'Xem bảng giá 4 gói', act:'prices'}]}
+  chips:[{label:'Xem chi tiết gói Phòng ban Một người', act:'prodinfo', val:'setup'},{label:'Xem bảng giá 4 gói', act:'prices'}]},
+ {id:'mkttonghop', topic:'Người làm marketing tổng hợp / làm marketing cho nhiều shop',
+  re:/mkt tong hop|marketing tong hop|lam mkt|lam marketing|marketing cho nhieu|agency|lam dich vu marketing|nhan chay quang cao|chay ads cho khach|lam marketing cho shop/,
+  ans:'Dạ, anh làm marketing tổng hợp thì Metal.AI đúng là bộ công cụ sinh ra cho việc đó ạ — vì một người phải lo nhiều việc cùng lúc: viết bài, lên lịch đăng, làm ảnh, trả lời inbox khách. Thay vì mỗi việc một công cụ rời rạc, ở đây có đủ 5 công cụ trong một chỗ: <b>Viết bài quảng cáo</b>, <b>Lịch content 7 ngày</b>, <b>Thiết kế ảnh sản phẩm</b>, <b>Trả lời inbox khách</b> và <b>Làm website demo</b> — làm một lần, dùng được cho nhiều shop/khách khác nhau.<br><br>Anh cứ thử ngay demo ở đầu trang này, miễn phí, không cần đăng nhập — mỗi công cụ 1 lần, làm thật trên đúng sản phẩm của mình cho rõ AI làm được gì.<br><br>Về gói phù hợp: anh làm marketing thì <b>Gói 2 (2.999.000đ)</b> là bộ công cụ làm việc hằng ngày — viết bài, lịch content 7 ngày, thiết kế ảnh. Còn nếu anh muốn dựng trọn hệ thống cho khách (cả marketing + bán hàng + website), thì <b>Gói 4 (4.999.000đ)</b> mới đủ.<br><br>Để An chỉ đúng demo cho anh: anh đang làm marketing cho shop của mình, hay làm cho nhiều khách ạ? Và việc nào đang tốn thời gian của anh nhất?',
+  chips:[{label:'Thử demo Viết bài quảng cáo', act:'demo', val:'post'},{label:'Xem Gói 2 — 2.999.000đ', act:'prodinfo', val:'marketing'}]},
+ {id:'dungduockhong', topic:'Có sử dụng được sản phẩm không / ai dùng được',
+  re:/co su dung duoc|dung duoc khong|em dung duoc khong|co dung duoc|dung thu duoc khong|ai dung duoc|co duoc dung khong/,
+  ans:'Dạ dùng được ạ — demo trên trang này mở cho mọi người, <b>không cần đăng nhập, không cần là chủ shop</b>: người làm marketing, người mới bắt đầu hay shop nào cũng thử được. Mỗi công cụ cho thử <b>1 lần miễn phí</b>, làm thật trên đúng sản phẩm của mình.<br><br>Còn bản đầy đủ thì theo gói, <b>trả một lần, dùng lâu dài</b>, từ 599.000đ — đội ngũ Metal.AI thiết kế & cài đặt theo đúng sản phẩm và cách làm việc của mình, chứ không phải tự mò.<br><br>An hỏi một câu để chỉ đúng chỗ thử cho anh nhé: anh đang làm marketing cho shop/ngành nào, và việc gì đang tốn thời gian của anh nhất ạ?',
+  chips:[{label:'Thử demo Viết bài quảng cáo', act:'demo', val:'post'},{label:'Xem 4 gói & giá', act:'prices'}]}
 ];
 function matchKB(t){ for(var i=0;i<AN_KB.length;i++){ if(AN_KB[i].re.test(t)) return AN_KB[i]; } return null; }
 function answerKB(kb){

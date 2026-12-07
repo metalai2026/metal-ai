@@ -29,6 +29,8 @@
 - [Phần mềm AI marketing cho chủ shop: bài học từ Miles](https://metalai-tech.pages.dev/bai-viet/phan-mem-ai-marketing-cho-chu-shop): Phần mềm AI marketing cho chủ shop gom viết bài, thiết kế ảnh, trả lời inbox và làm web vào một chỗ.
 - [AI thiết kế ảnh sản phẩm cho shop: bài học từ FLUX 3.1](https://metalai-tech.pages.dev/bai-viet/ai-thiet-ke-anh-san-pham-cho-shop): AI thiết kế ảnh sản phẩm cho shop, học từ FLUX 3.1: làm nhanh, giữ ảnh thật, khách vẫn tin.
 
+- [Trợ lý AI trả lời comment Facebook: bài học từ Meta](https://metalai-tech.pages.dev/bai-viet/tro-ly-ai-tra-loi-comment-facebook): Trợ lý AI trả lời comment Facebook giúp shop không bỏ sót khách hỏi giá dưới bài đăng.
+
 ## Liên hệ
 
 - Email: metalai.tech@gmail.com

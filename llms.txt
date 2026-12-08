@@ -32,6 +32,7 @@
 - [Trợ lý AI trả lời comment Facebook: bài học từ Meta](https://metalai-tech.pages.dev/bai-viet/tro-ly-ai-tra-loi-comment-facebook): Trợ lý AI trả lời comment Facebook giúp shop không bỏ sót khách hỏi giá dưới bài đăng.
 
 - [AI viết content bán hàng cho shop thời trang: đồng nghiệp AI](https://metalai-tech.pages.dev/bai-viet/ai-viet-content-ban-hang-shop-thoi-trang): AI viết content bán hàng cho shop thời trang giúp chủ shop ra bài đều tay, đúng giọng shop — học từ OpenWorker của Andrew Ng.
+- [Học AI marketing cho chủ shop: bài học từ Google 2027](https://metalai-tech.pages.dev/bai-viet/hoc-ai-marketing-cho-chu-shop): Học AI marketing cho chủ shop không cần biết code — lộ trình 5 bước thực hành, học từ kế hoạch Google 2027 biến Search thành trợ lý AI cá nhân.
 
 ## Liên hệ
 

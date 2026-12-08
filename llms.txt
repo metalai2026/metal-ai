@@ -31,6 +31,8 @@
 
 - [Trợ lý AI trả lời comment Facebook: bài học từ Meta](https://metalai-tech.pages.dev/bai-viet/tro-ly-ai-tra-loi-comment-facebook): Trợ lý AI trả lời comment Facebook giúp shop không bỏ sót khách hỏi giá dưới bài đăng.
 
+- [AI viết content bán hàng cho shop thời trang: đồng nghiệp AI](https://metalai-tech.pages.dev/bai-viet/ai-viet-content-ban-hang-shop-thoi-trang): AI viết content bán hàng cho shop thời trang giúp chủ shop ra bài đều tay, đúng giọng shop — học từ OpenWorker của Andrew Ng.
+
 ## Liên hệ
 
 - Email: metalai.tech@gmail.com

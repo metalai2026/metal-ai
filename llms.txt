@@ -34,6 +34,8 @@
 - [AI viết content bán hàng cho shop thời trang: đồng nghiệp AI](https://metalai-tech.pages.dev/bai-viet/ai-viet-content-ban-hang-shop-thoi-trang): AI viết content bán hàng cho shop thời trang giúp chủ doanh nghiệp ra bài đều tay, đúng giọng doanh nghiệp — học từ OpenWorker của Andrew Ng.
 - [Học AI marketing cho chủ doanh nghiệp: bài học từ Google 2027](https://metalai-tech.pages.dev/bai-viet/hoc-ai-marketing-cho-chu-doanh-nghiep): Học AI marketing cho chủ doanh nghiệp không cần biết code — lộ trình 5 bước thực hành, học từ kế hoạch Google 2027 biến Search thành trợ lý AI cá nhân.
 
+- [AI làm poster quảng cáo từ ảnh sản phẩm: 5 bước làm thật](https://metalai-tech.pages.dev/bai-viet/ai-lam-poster-quang-cao-tu-anh-san-pham): AI làm poster quảng cáo từ ảnh sản phẩm trong 5 bước, học từ Nano Banana 3 của Google.
+
 ## Liên hệ
 
 - Email: metalai.tech@gmail.com

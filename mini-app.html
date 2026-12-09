@@ -1070,6 +1070,27 @@ footer::before{background:var(--line2);box-shadow:none;height:1px}
 .about-body p{font-size:14.5px;line-height:1.65;color:var(--muted);margin:0}
 .about-link{display:inline-flex;margin-top:12px;font-weight:800;font-size:14px;color:var(--blue-d);text-decoration:none}
 .about-link:hover{text-decoration:underline}
+
+/* ================= TỐI ƯU KHOẢNG TRỐNG GIỮA CÁC SECTION =================
+   Siết nhịp dọc toàn trang: trước đây mỗi section đệm 72px trên + 72px dưới (mobile 48+48)
+   nên hai section kề nhau cách nhau tới 144px khoảng trắng. Chuẩn mới: 40px/40px (mobile 30px/30px),
+   đầu mục section cũng gọn lại (đệm trên 26→18px, cách nội dung 36→20px) — trang liền mạch hơn,
+   cuộn ngắn hơn, nội dung vẫn thoáng và phân tách rõ nhờ đường kẻ mảnh trên đầu mỗi mục. */
+section{padding:40px 0}
+.sec-head{margin-bottom:20px;padding-top:18px}
+#dang-ky .sec-head{margin-bottom:18px}
+.hero{padding-top:30px;padding-bottom:16px}
+.marquee{margin-top:14px}
+.quiz{margin-bottom:18px}
+.detail-list{gap:16px}
+footer{margin-top:0;padding-top:36px}
+@media(max-width:720px){
+  section{padding:30px 0}
+  .sec-head{margin-bottom:16px;padding-top:14px}
+  .hero{padding-top:16px;padding-bottom:12px}
+  .marquee{margin-top:12px}
+  footer{padding-top:30px}
+}
 </style>
 <script>try{if(window.matchMedia&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){document.documentElement.classList.add('js-fx');}}catch(e){}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Metal.AI","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":"vi","url":"https://metalai-tech.pages.dev/","description":"Trải nghiệm Metal.AI trực tiếp: AI viết bài quảng cáo, trả lời inbox khách, lên lịch content 7 ngày, thiết kế ảnh và dựng website demo ngay trên sản phẩm của bạn.","offers":{"@type":"AggregateOffer","lowPrice":"599000","highPrice":"4999000","priceCurrency":"VND"}}</script>

@@ -38,6 +38,8 @@
 
 - [AI tạo website demo cho doanh nghiệp: thử trước khi mua](https://metalai-tech.pages.dev/bai-viet/ai-tao-website-demo-cho-doanh-nghiep): AI tạo website demo cho doanh nghiệp trong 5 bước, học từ chuẩn Interoperable Context mới của OpenAI, Microsoft, NVIDIA và Notion.
 
+- [Metal.AI là gì? Trợ lý AI cho chủ doanh nghiệp Việt](https://metalai-tech.pages.dev/bai-viet/metal-ai-la-gi): Metal.AI là gì — nền tảng 4 trợ lý AI cho chủ doanh nghiệp Việt, học từ tin Google đưa Gemini Agent ra toàn cầu ngày 09/12/2026.
+
 ## Liên hệ
 
 - Email: metalai.tech@gmail.com

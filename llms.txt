@@ -45,3 +45,5 @@
 - Email: metalai.tech@gmail.com
 - Địa chỉ: Số 381 Nguyễn Khang, Cầu Giấy, Hà Nội
 - Fanpage: https://www.facebook.com/metal.ai.tech
+
+- [AI trả lời tin nhắn khách hỏi giá: bài học QuickBooks](https://metalai-tech.pages.dev/bai-viet/ai-tra-loi-tin-nhan-khach-hoi-gia): AI trả lời tin nhắn khách hỏi giá đúng bảng giá, đúng giọng chủ doanh nghiệp — học từ QuickBooks trong Claude (08/12/2026).

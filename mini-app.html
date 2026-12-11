@@ -344,7 +344,28 @@ section[id],.hero{scroll-margin-top:72px}
 .vid-bar{width:min(420px,100%);height:12px;border-radius:999px;background:var(--surface2);border:1px solid var(--line);overflow:hidden}
 .vid-bar i{display:block;height:100%;width:0;background:var(--grad);border-radius:999px;transition:width .15s linear}
 .vid-result{display:grid;gap:14px;justify-items:center}
-.vid-result video,.vid-result canvas.vid-canvas{width:min(320px,100%);aspect-ratio:9/16;border-radius:16px;border:1px solid var(--line);background:#062544;display:block;box-shadow:var(--shadow)}
+#vidCustomWrap[hidden]{display:none!important}
+.vid-ratios{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.vid-ratios .vid-opt{padding:11px 10px}
+.vid-shape{display:block;border:2px solid var(--blue);border-radius:4px;margin-bottom:3px;background:var(--cyan-soft)}
+.vid-shape.portrait{width:16px;height:28px}
+.vid-shape.square{width:24px;height:24px}
+.vid-shape.landscape{width:32px;height:18px}
+.vid-sound{display:grid;gap:9px}
+.field label.vid-toggle{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;border:1.5px solid var(--line2);background:var(--surface);border-radius:13px;padding:12px 13px;cursor:pointer;min-height:44px;font-size:var(--fs-body);font-weight:400;color:var(--ink)}
+.field label.vid-toggle:hover{border-color:var(--blue)}
+.vid-toggle-text{display:flex;flex-direction:column;gap:2px}
+.vid-toggle-text strong{font-size:var(--fs-body);font-weight:800;color:var(--ink)}
+.vid-toggle-text span{font-size:var(--fs-small);line-height:1.5;color:var(--muted);font-weight:400}
+.field .vid-toggle input{position:absolute;opacity:0;width:1px;height:1px;padding:0;border:0;margin:0}
+.vid-switch{flex:none;width:52px;height:30px;border-radius:999px;background:#B9CFE4;position:relative;transition:background .2s}
+.vid-switch:before{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(11,27,51,.28);transition:transform .2s}
+.vid-toggle input:checked+.vid-switch{background:var(--blue)}
+.vid-toggle input:checked+.vid-switch:before{transform:translateX(22px)}
+.vid-toggle input:focus-visible+.vid-switch{outline:3px solid rgba(8,119,216,.4);outline-offset:2px}
+.vid-result video,.vid-result canvas.vid-canvas{width:min(320px,100%);height:auto;aspect-ratio:9/16;border-radius:16px;border:1px solid var(--line);background:#062544;display:block;box-shadow:var(--shadow)}
+.vid-result.ratio-square video,.vid-result.ratio-square canvas.vid-canvas{width:min(430px,100%);aspect-ratio:1/1}
+.vid-result.ratio-landscape video,.vid-result.ratio-landscape canvas.vid-canvas{width:min(580px,100%);aspect-ratio:16/9}
 .vid-actions{display:flex;gap:10px;flex-wrap:wrap;width:100%}
 .vid-actions .btn{flex:1;min-width:160px;text-align:center}
 .vid-note{font-size:var(--fs-small);color:var(--muted);margin:0;text-align:center}
@@ -1824,7 +1845,7 @@ footer{margin-top:0;padding-top:36px}
             <!-- VIDEO THEO CHỦ ĐỀ FORM -->
             <div class="tool-pane" data-pane="video" hidden>
               <h3>Làm video theo chủ đề</h3>
-              <p class="hint"><strong>Ném ảnh vào, chọn kiểu video, video tự làm ngay</strong> — video dọc 1080×1920 dài 8 giây, dựng ngay trên trình duyệt của bạn, tải về đăng Facebook, TikTok, Zalo. <span class="demo-badge">Dùng bằng Trợ Lý AI Marketing · Gói 2 · 2.999.000đ</span></p>
+              <p class="hint"><strong>Ném ảnh vào, chọn tỉ lệ và kiểu video, video tự làm ngay</strong> — video dài 8 giây (dọc 9:16, vuông 1:1 hoặc ngang 16:9), dựng ngay trên trình duyệt của bạn, tải về đăng Facebook, TikTok, Zalo. <span class="demo-badge">Dùng bằng Trợ Lý AI Marketing · Gói 2 · 2.999.000đ</span></p>
               <div class="field">
                 <label for="vidFile">Ảnh của bạn *</label>
                 <label class="upload-zone" for="vidFile" id="vidDrop">
@@ -1835,6 +1856,14 @@ footer{margin-top:0;padding-top:36px}
                 <div class="vid-preview" id="vidPreviewWrap">
                   <img id="vidPreview" alt="Ảnh bạn vừa tải lên để làm video theo chủ đề">
                   <button class="btn ghost small" type="button" id="vidChange">Đổi ảnh khác</button>
+                </div>
+              </div>
+              <div class="field">
+                <label>Chọn tỉ lệ khung hình</label>
+                <div class="vid-ratios" id="vidRatios" role="group" aria-label="Chọn tỉ lệ khung hình">
+                  <button type="button" class="vid-opt active" data-vid-ratio="portrait" aria-pressed="true"><span class="vid-shape portrait" aria-hidden="true"></span><strong>Dọc 9:16</strong><span>Reels, TikTok, Shorts</span></button>
+                  <button type="button" class="vid-opt" data-vid-ratio="square" aria-pressed="false"><span class="vid-shape square" aria-hidden="true"></span><strong>Vuông 1:1</strong><span>Facebook, Instagram</span></button>
+                  <button type="button" class="vid-opt" data-vid-ratio="landscape" aria-pressed="false"><span class="vid-shape landscape" aria-hidden="true"></span><strong>Ngang 16:9</strong><span>YouTube, Facebook</span></button>
                 </div>
               </div>
               <div class="field">
@@ -1854,8 +1883,16 @@ footer{margin-top:0;padding-top:36px}
                 <label for="vidDesc">Mô tả nội dung video <span class="opt">(không bắt buộc — để trống video chạy không có chữ mô tả)</span></label>
                 <textarea id="vidDesc" placeholder="Ví dụ: Giới thiệu serum dưỡng da cho spa, nhấn mạnh da sáng mịn sau 7 ngày sử dụng..."></textarea>
               </div>
+              <div class="field">
+                <label>Âm thanh</label>
+                <div class="vid-sound">
+                  <label class="vid-toggle" for="vidVoice"><span class="vid-toggle-text"><strong>Giọng đọc mô tả</strong><span>Giọng đọc phát khi xem video</span></span><input type="checkbox" id="vidVoice" checked><span class="vid-switch" aria-hidden="true"></span></label>
+                  <label class="vid-toggle" for="vidMusic"><span class="vid-toggle-text"><strong>Nhạc nền</strong><span>Nhạc nhẹ có sẵn trong file video tải về</span></span><input type="checkbox" id="vidMusic" checked><span class="vid-switch" aria-hidden="true"></span></label>
+                </div>
+              </div>
               <button class="btn block" type="button" id="btnVideo" disabled>Tạo video ngay</button>
               <p class="vid-hint" id="vidHint">Hãy tải ảnh lên trước</p>
+              <p class="vid-hint">Giọng đọc phát khi xem trực tiếp; file tải về có nhạc nền. Giọng đọc nhúng trong file sẽ cần thêm bước tạo giọng ở máy chủ.</p>
               <div class="demo-used-box" hidden>
                 <p>Bạn đã dùng hết lượt demo miễn phí của công cụ này. Để dùng tiếp không giới hạn, đăng ký gói Metal.AI hoặc nhắn An để được mở thêm lượt.</p>
                 <div class="demo-used-actions">
@@ -4539,13 +4576,21 @@ if(webFsEl){
 
 
 /* ================= TOOL 6: LÀM VIDEO THEO CHỦ ĐỀ (DEMO 1 LẦN) =================
-   Khách ném ảnh vào, chọn kiểu video (tĩnh / động / kể chuyện / tùy chọn) và mô tả nội dung —
-   video dọc 1080x1920 dài 8 giây được dựng + ghi hình ngay trong trình duyệt bằng canvas + MediaRecorder,
-   không gọi API ngoài, không tải ảnh lên máy chủ. Trình duyệt không hỗ trợ ghi hình thì hiện bản xem trước chuyển động. */
-var vidImg=null, vidType='static', vidBusy=false;
+   Khách ném ảnh vào, chọn tỉ lệ khung hình (dọc 9:16 / vuông 1:1 / ngang 16:9), kiểu video
+   (tĩnh / động / kể chuyện / tùy chọn) và mô tả nội dung — video dài 8 giây được dựng + ghi hình
+   ngay trong trình duyệt bằng canvas + MediaRecorder, không gọi API ngoài, không tải ảnh lên máy chủ.
+   Giọng đọc mô tả phát trực tiếp bằng speechSynthesis khi xem; nhạc nền tạo bằng Web Audio API và
+   trộn vào file ghi hình qua MediaStreamDestination nên file tải về có tiếng nhạc.
+   Trình duyệt không hỗ trợ ghi hình thì hiện bản xem trước chuyển động. */
+var vidImg=null, vidType='static', vidRatio='portrait', vidBusy=false;
 var vidFileEl=document.getElementById('vidFile'), vidDropEl=document.getElementById('vidDrop'),
     vidBtn=document.getElementById('btnVideo'), vidHintEl=document.getElementById('vidHint');
-var VID_W=1080, VID_H=1920, VID_MS=8000;
+var VID_MS=8000;
+var VID_RATIOS={
+  portrait:{w:1080,h:1920,label:'Dọc 9:16'},
+  square:{w:1080,h:1080,label:'Vuông 1:1'},
+  landscape:{w:1920,h:1080,label:'Ngang 16:9'}
+};
 var VID_TYPE_NAMES={static:'Video tĩnh từ ảnh', dynamic:'Video động từ ảnh có sẵn', story:'Video kể chuyện', custom:'Tùy chọn'};
 
 function vidSetImage(file){
@@ -4582,6 +4627,13 @@ if(vidFileEl){
       if(vidType==='custom') document.getElementById('vidCustomType').focus();
     });
   });
+  document.querySelectorAll('#vidRatios .vid-opt').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('#vidRatios .vid-opt').forEach(function(x){ x.classList.remove('active'); x.setAttribute('aria-pressed','false'); });
+      b.classList.add('active'); b.setAttribute('aria-pressed','true');
+      vidRatio=b.getAttribute('data-vid-ratio');
+    });
+  });
   vidBtn.addEventListener('click',runVideo);
 }
 
@@ -4602,18 +4654,19 @@ function vidWrap(ctx,text,maxW,maxLines){
 }
 /* Vẽ 1 khung hình tại thời điểm elapsed (ms): ảnh cover toàn khung + chuyển động camera theo kiểu đã chọn + chữ phụ đề trắng đậm trên nền đen mờ */
 function vidDrawFrame(ctx,img,elapsed,opts){
+  var W=opts.w||1080, H=opts.h||1920;
   var t=Math.min(Math.max(elapsed/VID_MS,0),1);
   var iw=img.naturalWidth||img.width, ih=img.naturalHeight||img.height;
   var zoom, panX=0;
   if(opts.type==='dynamic' || opts.type==='custom') zoom=1.15+0.13*t;
   else zoom=1.0+0.08*t;
-  var sc=Math.max(VID_W/iw,VID_H/ih)*zoom, dw=iw*sc, dh=ih*sc;
+  var sc=Math.max(W/iw,H/ih)*zoom, dw=iw*sc, dh=ih*sc;
   if(opts.type==='dynamic' || opts.type==='custom'){
-    var maxPan=Math.max((dw-VID_W)/2,0)*0.85;
+    var maxPan=Math.max((dw-W)/2,0)*0.85;
     panX=-maxPan+2*maxPan*t;
   }
-  ctx.fillStyle='#062544'; ctx.fillRect(0,0,VID_W,VID_H);
-  ctx.drawImage(img,(VID_W-dw)/2+panX,(VID_H-dh)/2,dw,dh);
+  ctx.fillStyle='#062544'; ctx.fillRect(0,0,W,H);
+  ctx.drawImage(img,(W-dw)/2+panX,(H-dh)/2,dw,dh);
 
   var subText='', alpha=1;
   if(opts.type==='story'){
@@ -4628,17 +4681,18 @@ function vidDrawFrame(ctx,img,elapsed,opts){
     subText=opts.desc;
   }
   if(!subText) return;
-  ctx.font='800 54px "Be Vietnam Pro", Arial, sans-serif';
+  var fs=W>H?72:54;
+  ctx.font='800 '+fs+'px "Be Vietnam Pro", Arial, sans-serif';
   var lines=[];
-  subText.split('\n').forEach(function(seg){ lines=lines.concat(vidWrap(ctx,seg,VID_W-220,3)); });
+  subText.split('\n').forEach(function(seg){ lines=lines.concat(vidWrap(ctx,seg,W-Math.round(fs*4),3)); });
   lines=lines.slice(0,4);
   if(!lines.length) return;
-  var lineH=72, padX=44, padY=34;
+  var lineH=Math.round(fs*1.34), padX=Math.round(fs*0.82), padY=Math.round(fs*0.63);
   var boxW=0;
   lines.forEach(function(l){ boxW=Math.max(boxW,ctx.measureText(l).width); });
-  boxW=Math.min(boxW+padX*2,VID_W-96);
-  var boxH=lines.length*lineH+padY*2-16;
-  var boxX=(VID_W-boxW)/2, boxY=VID_H-150-boxH;
+  boxW=Math.min(boxW+padX*2,W-Math.round(fs*1.78));
+  var boxH=lines.length*lineH+padY*2-Math.round(fs*0.3);
+  var boxX=(W-boxW)/2, boxY=H-Math.round(H*0.078)-boxH;
   ctx.save();
   ctx.globalAlpha=Math.max(alpha,0);
   ctx.fillStyle='rgba(0,0,0,.55)';
@@ -4646,16 +4700,97 @@ function vidDrawFrame(ctx,img,elapsed,opts){
   if(ctx.roundRect) ctx.roundRect(boxX,boxY,boxW,boxH,28); else ctx.rect(boxX,boxY,boxW,boxH);
   ctx.fill();
   ctx.fillStyle='#ffffff'; ctx.textAlign='center'; ctx.textBaseline='middle';
-  lines.forEach(function(l,i){ ctx.fillText(l,VID_W/2,boxY+padY+lineH/2-8+i*lineH,boxW-padX*2); });
+  lines.forEach(function(l,i){ ctx.fillText(l,W/2,boxY+padY+lineH/2-Math.round(fs*0.15)+i*lineH,boxW-padX*2); });
   ctx.restore();
   ctx.textAlign='left'; ctx.textBaseline='alphabetic';
+}
+/* Giọng đọc mô tả: speechSynthesis tiếng Việt, đọc đúng nhịp chữ hiện lên.
+   Kể chuyện: đọc từng câu khi câu đó hiện (mỗi câu 2,5 giây như khung hình); kiểu còn lại: đọc toàn bộ mô tả lúc bắt đầu. */
+var vidVoiceTimers=[];
+function vidStopVoice(){
+  vidVoiceTimers.forEach(function(id){ clearTimeout(id); });
+  vidVoiceTimers=[];
+  if(window.speechSynthesis){ try{ window.speechSynthesis.cancel(); }catch(e){} }
+}
+function vidSpeak(text){
+  if(!text || !window.speechSynthesis || !window.SpeechSynthesisUtterance) return;
+  var u=new SpeechSynthesisUtterance(text);
+  u.lang='vi-VN'; u.rate=1.1;
+  var voices=[];
+  try{ voices=window.speechSynthesis.getVoices()||[]; }catch(e){}
+  var vi=null;
+  for(var i=0;i<voices.length;i++){
+    if(/^vi/i.test(voices[i].lang||'')){ vi=voices[i]; break; }
+    if(!vi && /viet/i.test(voices[i].name||'')) vi=voices[i];
+  }
+  if(vi) u.voice=vi;
+  try{ window.speechSynthesis.speak(u); }catch(e){}
+}
+function vidStartVoice(opts,offsetMs){
+  vidStopVoice();
+  if(!opts.voiceOn) return;
+  var offset=offsetMs||0;
+  if(opts.type==='story' && opts.sentences.length){
+    opts.sentences.slice(0,4).forEach(function(sentence,idx){
+      var at=idx*2500-offset;
+      if(at<-1200) return;
+      if(at<=0) vidSpeak(sentence);
+      else vidVoiceTimers.push(setTimeout(function(){ vidSpeak(sentence); },at));
+    });
+  } else if(offset<1000) {
+    vidSpeak(opts.desc || opts.customType || '');
+  }
+}
+/* Nhạc nền nhẹ tạo sẵn bằng Web Audio API (hợp âm êm + giai điệu ngũ cung, âm lượng nhỏ, mờ dần ở cuối).
+   Trả về stream để trộn vào file ghi hình; đồng thời phát ra loa để khách nghe ngay khi dựng/xem trước. */
+function vidStartMusic(){
+  try{
+    var AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC) return null;
+    var ac=new AC();
+    if(ac.state==='suspended' && ac.resume) ac.resume();
+    var master=ac.createGain();
+    var dest=ac.createMediaStreamDestination();
+    master.connect(dest);
+    master.connect(ac.destination);
+    var t0=ac.currentTime+0.05;
+    master.gain.setValueAtTime(0,t0);
+    master.gain.linearRampToValueAtTime(0.14,t0+0.6);
+    master.gain.setValueAtTime(0.14,t0+7.2);
+    master.gain.linearRampToValueAtTime(0.0001,t0+7.95);
+    function tone(freq,at,dur,type,vol){
+      var o=ac.createOscillator(), g=ac.createGain();
+      o.type=type; o.frequency.value=freq;
+      g.gain.setValueAtTime(0,at);
+      g.gain.linearRampToValueAtTime(vol,at+Math.min(0.25,dur*0.3));
+      g.gain.setValueAtTime(vol,at+Math.max(dur-0.35,0.3));
+      g.gain.linearRampToValueAtTime(0.0001,at+dur);
+      o.connect(g); g.connect(master);
+      o.start(at); o.stop(at+dur+0.05);
+    }
+    var chords=[[261.63,329.63,392.00],[220.00,261.63,329.63],[174.61,220.00,261.63],[196.00,246.94,293.66]];
+    chords.forEach(function(chord,i){
+      var at=t0+i*2;
+      tone(chord[0]/2,at,2.1,'sine',0.5);
+      chord.forEach(function(f){ tone(f,at,2.1,'triangle',0.16); });
+    });
+    var melody=[523.25,587.33,659.25,783.99,880.00,783.99,659.25,587.33];
+    melody.forEach(function(f,i){ tone(f,t0+i*1,1.05,'sine',0.42); });
+    return {stream:dest.stream,stop:function(){
+      try{
+        master.gain.cancelScheduledValues(ac.currentTime);
+        master.gain.setTargetAtTime(0,ac.currentTime,0.08);
+      }catch(e){}
+      setTimeout(function(){ try{ ac.close(); }catch(e){} },400);
+    }};
+  }catch(e){ return null; }
 }
 function vidDoneHTML(){
   return '<div class="demo-done"><h4>Bạn vừa dùng xong lượt demo làm video</h4><p>Muốn làm video không giới hạn theo đúng sản phẩm và phong cách của doanh nghiệp, bạn xem các gói bên dưới — hoặc để lại thông tin đăng ký, đội ngũ Metal.AI demo tiếp trực tiếp trên sản phẩm của bạn.</p><div class="row"><a class="btn" href="#san-pham">Xem sản phẩm & giá →</a><a class="btn ghost" href="#dang-ky">Đăng ký tư vấn miễn phí</a><button type="button" class="btn ghost" data-open-chat>Chat với An</button></div></div>';
 }
-function vidFinishMeta(typeName){
+function vidFinishMeta(typeName,opts){
   btnCopy.hidden=true; btnVariant.hidden=true;
-  outCount.textContent='1 video dọc 1080×1920 · 8 giây · '+typeName;
+  outCount.textContent='1 video '+opts.ratioLabel+' '+opts.w+'×'+opts.h+' · 8 giây · '+typeName;
   outTime.textContent='Tạo lúc '+new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'});
   publishPanel.className='publish'; linkedPack.className='linked-pack'; linkedPack.innerHTML='';
 }
@@ -4666,15 +4801,19 @@ function runVideo(){
   var desc=document.getElementById('vidDesc').value.trim();
   var customType=document.getElementById('vidCustomType').value.trim();
   if(vidType==='custom' && !customType){ toast('Bạn mô tả kiểu video mình muốn vào ô vừa hiện nhé'); document.getElementById('vidCustomType').focus(); return; }
-  var opts={type:vidType, desc:desc, customType:customType, sentences:vidSentences(desc)};
+  var ratio=VID_RATIOS[vidRatio]||VID_RATIOS.portrait;
+  var voiceEl=document.getElementById('vidVoice'), musicEl=document.getElementById('vidMusic');
+  var opts={type:vidType, desc:desc, customType:customType, sentences:vidSentences(desc),
+    ratio:vidRatio, ratioLabel:ratio.label, w:ratio.w, h:ratio.h,
+    voiceOn:!voiceEl || voiceEl.checked, musicOn:!musicEl || musicEl.checked};
   var img=vidImg;
-  var canvas=document.createElement('canvas'); canvas.width=VID_W; canvas.height=VID_H;
+  var canvas=document.createElement('canvas'); canvas.width=opts.w; canvas.height=opts.h;
   var ctx=canvas.getContext('2d');
 
   var mime='';
   var canRecord=!!(canvas.captureStream && window.MediaRecorder);
   if(canRecord){
-    var candidates=['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp9','video/webm'];
+    var candidates=['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'];
     for(var i=0;i<candidates.length;i++){
       if(MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(candidates[i])){ mime=candidates[i]; break; }
     }
@@ -4689,18 +4828,31 @@ function runVideo(){
   if(!canRecord){
     /* Trình duyệt không hỗ trợ ghi hình: hiện bản xem trước chuyển động bằng ảnh + chữ, báo rõ không tải được file */
     outBox.className='out-box'; outBox.innerHTML='';
-    var wrapP=document.createElement('div'); wrapP.className='vid-result';
+    var wrapP=document.createElement('div'); wrapP.className='vid-result ratio-'+opts.ratio;
     canvas.className='vid-canvas';
     canvas.setAttribute('aria-label','Bản xem trước chuyển động của video theo chủ đề từ ảnh của bạn');
     wrapP.innerHTML='<p class="vid-note"><strong>Trình duyệt này chưa hỗ trợ ghi hình nên chưa tải được file video.</strong> Đây là bản xem trước chuyển động — bạn mở trang bằng Chrome hoặc Safari bản mới để tạo và tải video về nhé.</p>'+vidDoneHTML();
     wrapP.insertBefore(canvas,wrapP.firstChild);
     outBox.appendChild(wrapP);
     bindChatOpeners(wrapP);
-    vidFinishMeta(VID_TYPE_NAMES[opts.type]+' · bản xem trước');
-    var t0=performance.now();
+    vidFinishMeta(VID_TYPE_NAMES[opts.type]+' · bản xem trước',opts);
+    var musicP=opts.musicOn?vidStartMusic():null;
+    vidStartVoice(opts,0);
+    var t0=performance.now(), prevElapsed=0;
     var timer=setInterval(function(){
-      if(!document.body.contains(canvas)){ clearInterval(timer); return; }
-      vidDrawFrame(ctx,img,(performance.now()-t0)%VID_MS,opts);
+      if(!document.body.contains(canvas)){
+        clearInterval(timer); vidStopVoice();
+        if(musicP) musicP.stop();
+        return;
+      }
+      var elapsed=(performance.now()-t0)%VID_MS;
+      if(elapsed<prevElapsed){
+        if(musicP) musicP.stop();
+        musicP=opts.musicOn?vidStartMusic():null;
+        vidStartVoice(opts,0);
+      }
+      prevElapsed=elapsed;
+      vidDrawFrame(ctx,img,elapsed,opts);
     },1000/30);
     vidDrawFrame(ctx,img,0,opts);
     vidBusy=false;
@@ -4713,16 +4865,26 @@ function runVideo(){
   outBox.innerHTML='<div class="vid-progress"><p id="vidProgText">Đang dựng video... 0%</p><div class="vid-bar"><i id="vidProgBar"></i></div><p class="vid-note">Video dựng ngay trên trình duyệt của bạn, ảnh không tải lên máy chủ.</p></div>';
   var progText=document.getElementById('vidProgText'), progBar=document.getElementById('vidProgBar');
 
-  var chunks=[], rec;
+  var chunks=[], rec, music=null;
   try{
-    rec=new MediaRecorder(canvas.captureStream(30), mime?{mimeType:mime,videoBitsPerSecond:8000000}:{videoBitsPerSecond:8000000});
+    var stream=canvas.captureStream(30);
+    music=opts.musicOn?vidStartMusic():null;
+    if(music && music.stream){
+      music.stream.getAudioTracks().forEach(function(track){ stream.addTrack(track); });
+    }
+    var recOpts={videoBitsPerSecond:8000000,audioBitsPerSecond:128000};
+    if(mime) recOpts.mimeType=mime;
+    rec=new MediaRecorder(stream,recOpts);
   }catch(e){
+    if(music) music.stop();
     vidBusy=false; vidBtn.disabled=false;
     toast('Trình duyệt này chưa ghi hình được — bạn thử mở trang bằng Chrome bản mới nhé');
     resetOut(); return;
   }
   rec.ondataavailable=function(e){ if(e.data && e.data.size) chunks.push(e.data); };
   rec.onerror=function(){
+    if(music) music.stop();
+    vidStopVoice();
     vidBusy=false; vidBtn.disabled=false;
     toast('Dựng video chưa thành công — bạn bấm Tạo video ngay để thử lại nhé');
     resetOut();
@@ -4735,21 +4897,31 @@ function runVideo(){
     var url=URL.createObjectURL(blob);
     if(currentTool!=='video'){ markDemoUsed('video'); return; }
     outBox.className='out-box'; outBox.innerHTML='';
-    var wrap=document.createElement('div'); wrap.className='vid-result';
+    var wrap=document.createElement('div'); wrap.className='vid-result ratio-'+opts.ratio;
     wrap.innerHTML='<video controls playsinline preload="auto" aria-label="Video theo chủ đề Metal.AI vừa dựng từ ảnh của bạn"></video>'+
       '<div class="vid-actions"><a class="btn" download="metal-ai-video-theo-chu-de.'+ext+'">Tải video về</a></div>'+
-      '<p class="vid-note">Video được làm ngay trên trình duyệt của bạn, ảnh không tải lên máy chủ.</p>'+vidDoneHTML();
-    wrap.querySelector('video').src=url;
+      '<p class="vid-note">Video được làm ngay trên trình duyệt của bạn, ảnh không tải lên máy chủ.'+(opts.voiceOn?' Bấm phát để nghe giọng đọc mô tả.':'')+(opts.musicOn?' File tải về có sẵn nhạc nền.':'')+'</p>'+vidDoneHTML();
+    var videoEl=wrap.querySelector('video');
+    videoEl.src=url;
+    videoEl.addEventListener('play',function(){
+      var voiceNow=document.getElementById('vidVoice');
+      var playOpts={type:opts.type,desc:opts.desc,customType:opts.customType,sentences:opts.sentences,
+        voiceOn:!voiceNow || voiceNow.checked};
+      vidStartVoice(playOpts,Math.round((videoEl.currentTime||0)*1000));
+    });
+    videoEl.addEventListener('pause',vidStopVoice);
+    videoEl.addEventListener('ended',vidStopVoice);
     wrap.querySelector('a.btn').href=url;
     outBox.appendChild(wrap);
     bindChatOpeners(wrap);
-    vidFinishMeta(VID_TYPE_NAMES[opts.type]);
+    vidFinishMeta(VID_TYPE_NAMES[opts.type],opts);
     markDemoUsed('video');
     toast('Dựng video xong! Bấm Tải video về để đăng lên Facebook, TikTok, Zalo nhé');
   };
 
   vidDrawFrame(ctx,img,0,opts);
   rec.start(250);
+  vidStartVoice(opts,0);
   var start=performance.now();
   var tick=setInterval(function(){
     var elapsed=performance.now()-start;
@@ -4759,6 +4931,7 @@ function runVideo(){
     if(progBar) progBar.style.width=pct+'%';
     if(elapsed>=VID_MS){
       clearInterval(tick);
+      if(music) music.stop();
       try{ rec.stop(); }catch(e){ vidBusy=false; vidBtn.disabled=false; }
     }
   },1000/30);

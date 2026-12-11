@@ -1167,6 +1167,83 @@ footer{margin-top:0;padding-top:36px}
 .step-card.core .step-no{background:linear-gradient(115deg,#F59E0B,#F97316);box-shadow:0 8px 18px rgba(249,115,22,.4)}
 .step-core-tag{position:absolute;top:-11px;right:16px;background:linear-gradient(115deg,#F59E0B,#F97316);color:#fff;font-size:10.5px;font-weight:900;letter-spacing:.8px;text-transform:uppercase;border-radius:999px;padding:5px 11px;box-shadow:0 6px 16px rgba(249,115,22,.4)}
 @media(max-width:600px){.step-card{padding:15px}.step-no{width:40px;height:40px;font-size:16px;border-radius:12px}.step-card h3{font-size:14.5px}.step-card p{font-size:13px}}
+
+/* ================= PHÒNG BAN AI MỘT NGƯỜI (section 07) =================
+   Ảnh văn phòng AI zoom chậm liên tục; 5 nhãn trạm nổi quanh ảnh với chấm sáng
+   nhấp nháy. Điện thoại: ảnh thành banner, 5 nhãn xếp dọc đọc rõ, không tràn ngang. */
+#phong-ban-ai{background:radial-gradient(720px 420px at 12% 0%,rgba(10,176,214,.14),transparent 62%),radial-gradient(760px 460px at 92% 100%,rgba(36,86,214,.12),transparent 62%),rgba(255,255,255,.55)}
+.pbai-stage{position:relative;border-radius:26px;overflow:hidden;border:1px solid var(--line2);box-shadow:var(--shadow-lg);background:#DFF0FD;min-height:700px}
+.pbai-bgwrap{position:absolute;inset:0;overflow:hidden}
+.pbai-bgwrap img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;color:transparent;transform:scale(1.03);animation:pbaiZoom 22s ease-in-out infinite alternate;will-change:transform}
+.pbai-bgwrap::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(234,244,254,.10),transparent 34%,transparent 66%,rgba(11,27,51,.16));pointer-events:none}
+@keyframes pbaiZoom{from{transform:scale(1.03) translateY(0)}to{transform:scale(1.11) translateY(-1.2%)}}
+.pbai-stations{position:absolute;inset:0;z-index:2}
+.pbai-card{--tx:0px;position:absolute;width:min(332px,33%);background:rgba(255,255,255,.93);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(156,198,234,.9);border-radius:18px;box-shadow:0 18px 42px rgba(13,71,130,.20),inset 0 1px 0 rgba(255,255,255,.85);padding:15px 17px 16px;animation:pbaiFloat 5.6s ease-in-out infinite;will-change:transform}
+.pbai-card.pos-1{left:22px;top:22px}
+.pbai-card.pos-2{right:22px;top:22px;animation-delay:-1.4s}
+.pbai-card.pos-3{left:22px;top:41%;animation-delay:-2.6s}
+.pbai-card.pos-4{right:22px;top:41%;animation-delay:-3.8s}
+.pbai-card.pos-5{--tx:-50%;left:50%;bottom:22px;width:min(560px,58%);animation-delay:-.8s}
+@keyframes pbaiFloat{0%,100%{transform:translate(var(--tx),0)}50%{transform:translate(var(--tx),-9px)}}
+.pbai-card-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.pbai-no{flex:none;width:38px;height:38px;border-radius:12px;background:var(--grad);color:#fff;font-size:15px;font-weight:900;display:grid;place-items:center;box-shadow:0 8px 18px rgba(8,119,216,.32)}
+.pbai-card h3{flex:1;min-width:0;font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:-.1px;line-height:1.3;margin:0;text-wrap:balance}
+.pbai-dot{position:relative;flex:none;width:11px;height:11px;border-radius:50%;background:#12B76A;box-shadow:0 0 0 4px rgba(18,183,106,.18)}
+.pbai-dot::after{content:'';position:absolute;inset:-7px;border-radius:50%;border:2px solid rgba(18,183,106,.55);animation:pbaiPing 1.9s ease-out infinite}
+@keyframes pbaiPing{0%{transform:scale(.45);opacity:1}80%,100%{transform:scale(1.25);opacity:0}}
+.pbai-card p{margin:0;font-size:13.5px;line-height:1.58;color:var(--ink2);text-wrap:pretty}
+.pbai-card p strong{color:var(--navy);font-weight:800}
+.pbai-voice{margin-top:16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;border-radius:var(--card-r);border:1px solid var(--line2);background:linear-gradient(180deg,#ffffff,#EFF6FD);box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.8);padding:16px 18px}
+.pbai-voice-btn{display:inline-flex;align-items:center;gap:13px;border:0;border-radius:999px;padding:10px 22px 10px 10px;background:var(--grad);color:#fff;font-weight:900;font-size:15.5px;cursor:pointer;box-shadow:0 12px 28px rgba(8,119,216,.34);min-height:58px;text-align:left;transition:transform .18s var(--ease),box-shadow .18s var(--ease)}
+.pbai-voice-btn:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(8,119,216,.42)}
+.pbai-voice-btn:focus-visible{outline:3px solid var(--blue-d);outline-offset:3px}
+.pbai-voice-ic{flex:none;width:42px;height:42px;border-radius:50%;background:#fff;color:var(--blue-d);display:grid;place-items:center;box-shadow:0 6px 16px rgba(4,32,64,.22)}
+.pbai-voice-ic .ic-pause{display:none}
+.pbai-voice.playing .pbai-voice-ic .ic-play{display:none}
+.pbai-voice.playing .pbai-voice-ic .ic-pause{display:block}
+.pbai-eq{display:inline-flex;align-items:flex-end;gap:3px;height:20px;flex:none}
+.pbai-eq i{width:4px;border-radius:3px;background:#fff;height:7px;opacity:.85}
+.pbai-voice.playing .pbai-eq i{animation:pbaiEq .9s ease-in-out infinite}
+.pbai-voice.playing .pbai-eq i:nth-child(2){animation-delay:-.25s}
+.pbai-voice.playing .pbai-eq i:nth-child(3){animation-delay:-.5s}
+.pbai-voice.playing .pbai-eq i:nth-child(4){animation-delay:-.12s}
+@keyframes pbaiEq{0%,100%{height:6px}50%{height:19px}}
+.pbai-voice-meta{flex:1 1 240px;min-width:0}
+.pbai-voice-status{margin:0;font-size:14px;font-weight:800;color:var(--navy);line-height:1.45}
+.pbai-voice-sub{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.5}
+.pbai-progress{height:7px;border-radius:999px;background:var(--line);overflow:hidden;margin-top:10px}
+.pbai-progress span{display:block;height:100%;width:0;border-radius:999px;background:var(--grad);transition:width .25s linear}
+.pbai-dur{flex:none;font-size:14px;font-weight:900;color:var(--blue-d);background:var(--cyan-soft);border:1px solid var(--line2);border-radius:999px;padding:7px 14px;letter-spacing:.4px}
+.pbai-actions{margin-top:18px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.pbai-actions .btn{font-size:15px;padding:15px 24px;border-radius:14px}
+@media(max-width:1024px){
+  .pbai-stage{min-height:760px}
+  .pbai-card{width:min(300px,40%)}
+  .pbai-card.pos-5{width:min(540px,72%)}
+}
+@media(max-width:860px){
+  .pbai-stage{min-height:0;display:flex;flex-direction:column}
+  .pbai-bgwrap{position:relative;inset:auto;height:300px;flex:none}
+  .pbai-stations{position:static;display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:16px;background:linear-gradient(180deg,#EAF4FE,#F6FAFF)}
+  .pbai-card{position:static;width:auto;animation:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+  .pbai-card.pos-5{width:auto;grid-column:1/-1}
+  .pbai-voice-btn{width:100%;justify-content:center}
+  .pbai-dur{margin-left:auto}
+}
+@media(max-width:600px){
+  .pbai-bgwrap{height:220px}
+  .pbai-stations{grid-template-columns:1fr;padding:14px}
+  .pbai-card{padding:14px 15px}
+  .pbai-voice{padding:14px}
+  .pbai-voice-btn{font-size:14.5px;line-height:1.3;gap:10px;padding-right:16px;justify-content:flex-start}
+  .pbai-voice-btn #pbaiVoiceLabel{flex:1;text-align:left;text-wrap:balance}
+  .pbai-eq{display:none}
+  .pbai-actions .btn{flex:1 1 100%}
+}
+@media(prefers-reduced-motion:reduce){
+  .pbai-bgwrap img,.pbai-card,.pbai-dot::after,.pbai-voice.playing .pbai-eq i{animation:none}
+  .pbai-voice-btn,.pbai-progress span{transition:none}
+}
 </style>
 <script>try{if(window.matchMedia&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){document.documentElement.classList.add('js-fx');}}catch(e){}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Metal.AI","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":"vi","url":"https://metalai-tech.pages.dev/","description":"Trải nghiệm Metal.AI trực tiếp: AI viết bài quảng cáo, trả lời inbox khách, lên lịch content 7 ngày, thiết kế ảnh và dựng website demo ngay trên sản phẩm của bạn.","offers":{"@type":"AggregateOffer","lowPrice":"599000","highPrice":"4999000","priceCurrency":"VND"}}</script>
@@ -2050,11 +2127,74 @@ footer{margin-top:0;padding-top:36px}
     </div>
   </section>
 
+
+  <!-- PHÒNG BAN AI MỘT NGƯỜI -->
+  <section id="phong-ban-ai">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-top"><span class="sec-num" aria-hidden="true">07</span><span class="sec-kicker">Phòng ban AI · Vận hành thay cả đội ngũ</span></div>
+        <h2>Phòng ban AI <span class="kw">một người</span> làm việc thay cả đội ngũ của bạn</h2>
+        <p>Năm trạm làm việc quanh một văn phòng AI duy nhất cho chủ doanh nghiệp Việt — từ viết bài, trả lời khách đến nối lead về một chỗ, để một người vẫn vận hành được cả doanh nghiệp.</p>
+      </div>
+
+      <div class="pbai-stage reveal">
+        <div class="pbai-bgwrap">
+          <img src="https://metalai-tech.pages.dev/video-mau/phong-ban-ai.jpg" alt="Văn phòng AI isometric tông xanh baby-blue với các trạm làm việc của trợ lý AI Metal.AI" width="1600" height="900" loading="lazy">
+        </div>
+        <div class="pbai-stations">
+          <article class="pbai-card pos-1">
+            <div class="pbai-card-head"><span class="pbai-no" aria-hidden="true">01</span><h3>AI Agent làm gì</h3><span class="pbai-dot" aria-hidden="true"></span></div>
+            <p><strong>Trợ lý AI Marketing</strong> viết bài quảng cáo, lên lịch content 7 ngày, thiết kế ảnh sản phẩm. <strong>Trợ lý AI Bán Hàng</strong> trả lời inbox, chốt đơn cả lúc nửa đêm.</p>
+          </article>
+          <article class="pbai-card pos-2">
+            <div class="pbai-card-head"><span class="pbai-no" aria-hidden="true">02</span><h3>Kết nối với những gì</h3><span class="pbai-dot" aria-hidden="true"></span></div>
+            <p><strong>Facebook, website và Google Sheet</strong> nối về một chỗ: lead mới về thẳng bảng tính và email của bạn.</p>
+          </article>
+          <article class="pbai-card pos-3">
+            <div class="pbai-card-head"><span class="pbai-no" aria-hidden="true">03</span><h3>Quản lý ra sao</h3><span class="pbai-dot" aria-hidden="true"></span></div>
+            <p>Dùng thử ngay trên website, <strong>chat với An</strong> để được hướng dẫn từng bước, không cần biết kỹ thuật.</p>
+          </article>
+          <article class="pbai-card pos-4">
+            <div class="pbai-card-head"><span class="pbai-no" aria-hidden="true">04</span><h3>Ngành nào dùng được</h3><span class="pbai-dot" aria-hidden="true"></span></div>
+            <p><strong>Mỹ phẩm – spa, thời trang, ẩm thực, bất động sản…</strong> gần như mọi ngành đều dùng được.</p>
+          </article>
+          <article class="pbai-card pos-5">
+            <div class="pbai-card-head"><span class="pbai-no" aria-hidden="true">05</span><h3>Thay con người ở khâu nào</h3><span class="pbai-dot" aria-hidden="true"></span></div>
+            <p>Các khâu lặp đi lặp lại: viết bài, trả lời khách, lên lịch, làm ảnh, dựng web demo. Con người giữ lại việc quan trọng nhất: <strong>quyết định, chăm khách thân thiết và phát triển thương hiệu</strong>.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="pbai-voice reveal" id="pbaiVoice">
+        <button type="button" class="pbai-voice-btn" id="pbaiVoiceBtn" aria-pressed="false" aria-label="Nghe giới thiệu bằng giọng nói, thời lượng 47 giây">
+          <span class="pbai-voice-ic" aria-hidden="true">
+            <svg class="ic-play" width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="ic-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>
+          </span>
+          <span id="pbaiVoiceLabel">Nghe giới thiệu bằng giọng nói</span>
+          <span class="pbai-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        </button>
+        <div class="pbai-voice-meta">
+          <p class="pbai-voice-status" id="pbaiVoiceStatus" role="status" aria-live="polite">Sẵn sàng phát · bấm nút để nghe 5 ý chính của phòng ban AI</p>
+          <p class="pbai-voice-sub">AI agent làm gì, kết nối với những gì, quản lý ra sao, ngành nào dùng được và thay con người ở khâu nào.</p>
+          <div class="pbai-progress" aria-hidden="true"><span id="pbaiProgressBar"></span></div>
+        </div>
+        <span class="pbai-dur" id="pbaiDur">0:47</span>
+        <audio id="pbaiAudio" src="https://metalai-tech.pages.dev/video-mau/narr-phong-ban-ai.mp3" preload="metadata"></audio>
+      </div>
+
+      <div class="pbai-actions reveal">
+        <a class="btn" href="#goi-4">Xem Gói 4 — Thiết Lập Phòng Ban Một Người · 4.999.000đ</a>
+        <a class="btn ghost" href="#trai-nghiem">Dùng thử miễn phí</a>
+      </div>
+    </div>
+  </section>
+
   <!-- PRODUCTS -->
   <section id="san-pham">
     <div class="wrap">
       <div class="sec-head reveal">
-        <div class="sec-top"><span class="sec-num" aria-hidden="true">07</span><span class="sec-kicker">Bảng giá · Chọn gói theo nhu cầu</span></div>
+        <div class="sec-top"><span class="sec-num" aria-hidden="true">08</span><span class="sec-kicker">Bảng giá · Chọn gói theo nhu cầu</span></div>
         <h2>4 sản phẩm <span class="kw">Metal.AI</span></h2>
         <p>Bốn gói theo bốn cấp độ, từ nền tảng kỹ năng đến hệ thống phòng ban AI một người. Mô tả đầy đủ của từng gói nằm ở mục Chi tiết 4 gói ngay bên dưới.</p>
       </div>
@@ -2079,7 +2219,7 @@ footer{margin-top:0;padding-top:36px}
   <section id="chi-tiet-san-pham">
     <div class="wrap">
       <div class="sec-head reveal">
-        <div class="sec-top"><span class="sec-num" aria-hidden="true">08</span><span class="sec-kicker">Đi sâu vào từng gói</span></div>
+        <div class="sec-top"><span class="sec-num" aria-hidden="true">09</span><span class="sec-kicker">Đi sâu vào từng gói</span></div>
         <h2>Mô tả chi tiết <span class="kw">4 sản phẩm Metal.AI</span></h2>
         <p>Mỗi gói dưới đây đang thu gọn toàn bộ phần chi tiết — bấm <strong>“Xem&nbsp;thêm&nbsp;chi&nbsp;tiết”</strong> ở từng gói để xem đầy đủ: gói dành cho ai, bạn nhận được gì, ảnh chụp thật từ công cụ và phản hồi thực tế của khách đang dùng.</p>
       </div>
@@ -2337,7 +2477,7 @@ footer{margin-top:0;padding-top:36px}
   <section id="feedback">
     <div class="wrap">
       <div class="sec-head reveal">
-        <div class="sec-top"><span class="sec-num" aria-hidden="true">09</span><span class="sec-kicker">Phản hồi từ người dùng</span></div>
+        <div class="sec-top"><span class="sec-num" aria-hidden="true">10</span><span class="sec-kicker">Phản hồi từ người dùng</span></div>
         <h2>Feedback của <span class="kw">người dùng</span></h2>
         <p>Ảnh chụp phản hồi thật từ khách hàng đã trải nghiệm Metal.AI. Bấm vào từng ảnh để phóng to xem cho rõ.</p>
       </div>
@@ -2365,7 +2505,7 @@ footer{margin-top:0;padding-top:36px}
   <section id="dang-ky">
     <div class="wrap">
       <div class="sec-head reveal">
-        <div class="sec-top"><span class="sec-num" aria-hidden="true">10</span><span class="sec-kicker">Tư vấn 1-1 · Miễn phí</span></div>
+        <div class="sec-top"><span class="sec-num" aria-hidden="true">11</span><span class="sec-kicker">Tư vấn 1-1 · Miễn phí</span></div>
         <h2>Đăng ký <span class="kw">tư vấn & nhận demo</span></h2>
         <p class="intro">Để lại thông tin, đội ngũ Metal.AI liên hệ tư&nbsp;vấn&nbsp;1-1 và demo trực tiếp trên sản phẩm của bạn — miễn phí, không&nbsp;ràng&nbsp;buộc.</p>
       </div>
@@ -2414,7 +2554,7 @@ footer{margin-top:0;padding-top:36px}
   <section id="faq">
     <div class="wrap">
       <div class="sec-head reveal">
-        <div class="sec-top"><span class="sec-num" aria-hidden="true">11</span><span class="sec-kicker">Giải đáp thắc mắc</span></div>
+        <div class="sec-top"><span class="sec-num" aria-hidden="true">12</span><span class="sec-kicker">Giải đáp thắc mắc</span></div>
         <h2>Câu hỏi <span class="kw">thường gặp</span></h2>
       </div>
       <div class="faq reveal">
@@ -5294,6 +5434,83 @@ if('IntersectionObserver' in window){
       card.addEventListener('click',onMediaClick);
     }
   });
+})();
+</script>
+
+
+<script>
+/* Phòng ban AI (section 07): nút nghe giới thiệu bằng giọng nói — bấm phát/dừng,
+   hiện trạng thái + tiến trình 0:47; không tự phát; phát voice thì dừng video mẫu và ngược lại. */
+(function(){
+  var box=document.getElementById('pbaiVoice');
+  var btn=document.getElementById('pbaiVoiceBtn');
+  var audio=document.getElementById('pbaiAudio');
+  var label=document.getElementById('pbaiVoiceLabel');
+  var status=document.getElementById('pbaiVoiceStatus');
+  var bar=document.getElementById('pbaiProgressBar');
+  var dur=document.getElementById('pbaiDur');
+  if(!box||!btn||!audio) return;
+  var TOTAL=47;
+  function fmt(t){
+    t=Math.max(0,Math.floor(t||0));
+    return Math.floor(t/60)+':'+('0'+(t%60)).slice(-2);
+  }
+  function total(){
+    return (audio.duration&&isFinite(audio.duration)&&audio.duration>0)?audio.duration:TOTAL;
+  }
+  function render(state){
+    var cur=audio.currentTime||0, tot=total();
+    if(bar) bar.style.width=Math.min(100,(cur/tot)*100)+'%';
+    if(dur) dur.textContent=fmt(cur)+' / '+fmt(tot);
+    if(state==='playing'){
+      box.classList.add('playing');
+      btn.setAttribute('aria-pressed','true');
+      label.textContent='Đang phát — bấm để tạm dừng';
+      status.textContent='Đang phát giới thiệu phòng ban AI · '+fmt(cur)+' / '+fmt(tot);
+    }else if(state==='paused'){
+      box.classList.remove('playing');
+      btn.setAttribute('aria-pressed','false');
+      label.textContent='Nghe tiếp giới thiệu bằng giọng nói';
+      status.textContent='Đã tạm dừng ở '+fmt(cur)+' / '+fmt(tot)+' · bấm nút để nghe tiếp';
+    }else if(state==='ended'){
+      box.classList.remove('playing');
+      btn.setAttribute('aria-pressed','false');
+      label.textContent='Nghe lại giới thiệu bằng giọng nói';
+      status.textContent='Đã phát xong · bấm nút để nghe lại từ đầu';
+      if(bar) bar.style.width='100%';
+    }else if(state==='error'){
+      box.classList.remove('playing');
+      btn.setAttribute('aria-pressed','false');
+      label.textContent='Nghe giới thiệu bằng giọng nói';
+      status.textContent='Chưa tải được file thuyết minh, anh/chị thử lại sau ít phút.';
+    }else{
+      box.classList.remove('playing');
+      btn.setAttribute('aria-pressed','false');
+      label.textContent='Nghe giới thiệu bằng giọng nói';
+      status.textContent='Sẵn sàng phát · bấm nút để nghe 5 ý chính của phòng ban AI';
+      if(dur) dur.textContent='0:47';
+      if(bar) bar.style.width='0%';
+    }
+  }
+  btn.addEventListener('click',function(){
+    if(audio.paused||audio.ended){
+      if(audio.ended) audio.currentTime=0;
+      document.querySelectorAll('video').forEach(function(v){ if(!v.paused) v.pause(); });
+      var p=audio.play();
+      if(p&&p.catch) p.catch(function(){ render('error'); });
+    }else{
+      audio.pause();
+    }
+  });
+  audio.addEventListener('play',function(){ render('playing'); });
+  audio.addEventListener('pause',function(){ if(!audio.ended) render(audio.currentTime>0?'paused':'ready'); });
+  audio.addEventListener('timeupdate',function(){ if(!audio.paused) render('playing'); });
+  audio.addEventListener('ended',function(){ render('ended'); });
+  audio.addEventListener('error',function(){ render('error'); });
+  document.addEventListener('play',function(e){
+    if(e.target&&e.target.tagName==='VIDEO'&&!audio.paused) audio.pause();
+  },true);
+  render('ready');
 })();
 </script>
 

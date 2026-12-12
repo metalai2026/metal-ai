@@ -5107,6 +5107,7 @@ regForm.addEventListener('submit',function(e){
       formStatus.innerHTML='✓ <b>Đã gửi thành công!</b> Cảm ơn '+esc(name)+', đội ngũ Metal.AI sẽ liên hệ số '+esc(phone)+' để tư vấn và demo trực tiếp trên sản phẩm của bạn.';
       var sentName=name, sentPhone=phone, sentProducts=chosen.join(', ');
       regForm.reset(); updateTotal();
+      if(typeof fbq === 'function'){ fbq('track', 'Lead'); }
       openSuccessPopup({name:sentName, phone:sentPhone, products:sentProducts});
     })
     .catch(function(){

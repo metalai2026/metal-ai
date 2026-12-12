@@ -45,6 +45,8 @@
 
 - [Metal.AI giá bao nhiêu? Bảng giá 4 gói cho chủ doanh nghiệp](https://metalai-tech.pages.dev/bai-viet/metal-ai-gia-bao-nhieu): Metal.AI giá bao nhiêu — bảng giá thật 4 gói từ 599.000đ đến 4.999.000đ, mua một lần không phí tháng, học từ Salesforce và Klaviyo chuyển AI sang tính tiền theo lượt (10/12/2026).
 
+- [Tạo website demo bằng AI cho doanh nghiệp nhỏ: 5 bước thật](https://metalai-tech.pages.dev/bai-viet/tao-website-demo-bang-ai-cho-doanh-nghiep-nho): Tạo website demo bằng AI cho doanh nghiệp nhỏ trong một buổi chiều — mô tả 4 ý, bấm thử, sửa ngay, học từ Hercules gọi 41 triệu đô la (10/12/2026).
+
 ## Liên hệ
 
 - Email: metalai.tech@gmail.com

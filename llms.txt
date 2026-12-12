@@ -43,6 +43,8 @@
 - [Metal.AI cho chủ doanh nghiệp: chọn gói AI đúng việc](https://metalai-tech.pages.dev/bai-viet/metal-ai-cho-chu-doanh-nghiep): Metal.AI cho chủ doanh nghiệp gồm 4 trợ lý AI viết bài, trả lời inbox, thiết kế ảnh và làm website demo — học từ Perplexity Teammates multiplayer (09/12/2026).
 - [AI viết bài quảng cáo mỹ phẩm: bài học từ Optimizely](https://metalai-tech.pages.dev/bai-viet/ai-viet-bai-quang-cao-my-pham): AI viết bài quảng cáo mỹ phẩm mà vẫn đúng chất thương hiệu — học từ Optimizely, AI viết quảng cáo rẻ hơn 15 lần (09/12/2026).
 
+- [Metal.AI giá bao nhiêu? Bảng giá 4 gói cho chủ doanh nghiệp](https://metalai-tech.pages.dev/bai-viet/metal-ai-gia-bao-nhieu): Metal.AI giá bao nhiêu — bảng giá thật 4 gói từ 599.000đ đến 4.999.000đ, mua một lần không phí tháng, học từ Salesforce và Klaviyo chuyển AI sang tính tiền theo lượt (10/12/2026).
+
 ## Liên hệ
 
 - Email: metalai.tech@gmail.com

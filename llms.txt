@@ -49,6 +49,8 @@
 
 - [Trợ lý AI marketing cho chủ doanh nghiệp: bài học 150 agent](https://metalai-tech.pages.dev/bai-viet/tro-ly-ai-marketing-cho-chu-doanh-nghiep): Trợ lý AI marketing cho chủ doanh nghiệp Việt — một trợ lý viết bài, làm ảnh, lịch content 7 ngày, học từ Maverick tung hơn 150 agent trên 22 kênh (12/12/2026).
 
+- [AI marketing cho doanh nghiệp Việt Nam: bắt đầu từ đâu?](https://metalai-tech.pages.dev/bai-viet/ai-marketing-cho-doanh-nghiep-viet-nam): AI marketing cho doanh nghiệp Việt Nam bắt đầu từ một sản phẩm, lịch 7 ngày và bài viết rõ giá, học từ Musqet Agent Readiness ra mắt 13/12/2026.
+
 ## Liên hệ
 
 - Email: metalai.tech@gmail.com

@@ -47,6 +47,8 @@
 
 - [Tạo website demo bằng AI cho doanh nghiệp nhỏ: 5 bước thật](https://metalai-tech.pages.dev/bai-viet/tao-website-demo-bang-ai-cho-doanh-nghiep-nho): Tạo website demo bằng AI cho doanh nghiệp nhỏ trong một buổi chiều — mô tả 4 ý, bấm thử, sửa ngay, học từ Hercules gọi 41 triệu đô la (10/12/2026).
 
+- [Trợ lý AI marketing cho chủ doanh nghiệp: bài học 150 agent](https://metalai-tech.pages.dev/bai-viet/tro-ly-ai-marketing-cho-chu-doanh-nghiep): Trợ lý AI marketing cho chủ doanh nghiệp Việt — một trợ lý viết bài, làm ảnh, lịch content 7 ngày, học từ Maverick tung hơn 150 agent trên 22 kênh (12/12/2026).
+
 ## Liên hệ
 
 - Email: metalai.tech@gmail.com

@@ -51,6 +51,8 @@
 
 - [AI marketing cho doanh nghiệp Việt Nam: bắt đầu từ đâu?](https://metalai-tech.pages.dev/bai-viet/ai-marketing-cho-doanh-nghiep-viet-nam): AI marketing cho doanh nghiệp Việt Nam bắt đầu từ một sản phẩm, lịch 7 ngày và bài viết rõ giá, học từ Musqet Agent Readiness ra mắt 13/12/2026.
 
+- [AI viết bài quảng cáo tiếng Việt cho chủ doanh nghiệp](https://metalai-tech.pages.dev/bai-viet/ai-viet-bai-quang-cao-tieng-viet): AI viết bài quảng cáo tiếng Việt rõ giá, đúng giọng doanh nghiệp, học từ Naver thử thẻ quảng cáo trong câu trả lời AI ngày 14/12/2026.
+
 ## Liên hệ
 
 - Email: metalai.tech@gmail.com

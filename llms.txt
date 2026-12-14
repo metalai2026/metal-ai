@@ -53,6 +53,8 @@
 
 - [AI viết bài quảng cáo tiếng Việt cho chủ doanh nghiệp](https://metalai-tech.pages.dev/bai-viet/ai-viet-bai-quang-cao-tieng-viet): AI viết bài quảng cáo tiếng Việt rõ giá, đúng giọng doanh nghiệp, học từ Naver thử thẻ quảng cáo trong câu trả lời AI ngày 14/12/2026.
 
+- [Trợ lý AI bán hàng tiếng Việt cho chủ doanh nghiệp](https://metalai-tech.pages.dev/bai-viet/tro-ly-ai-ban-hang-tieng-viet): Trợ lý AI bán hàng tiếng Việt trả lời giá, phí giao hàng, đổi trả theo thông tin thật, học từ Genesys ra AI agent độc lập ngày 14/12/2026.
+
 ## Liên hệ
 
 - Email: metalai.tech@gmail.com

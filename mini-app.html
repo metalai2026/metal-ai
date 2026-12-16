@@ -551,8 +551,8 @@ section[id],.hero{scroll-margin-top:72px}
 .cursor-glow.on{opacity:1}
 @media (hover:none),(pointer:coarse){.cursor-glow{display:none}}
 .detail-card,.hero-card,.quiz{position:relative}
-.prod::after,.detail-card::after,.hero-card::after,.quiz::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(430px circle at var(--mx,50%) var(--my,50%),rgba(13,168,199,.17),transparent 65%);opacity:0;transition:opacity .3s ease;z-index:1}
-.prod:hover::after,.detail-card:hover::after,.hero-card:hover::after,.quiz:hover::after{opacity:1}
+.prod::after,.hero-card::after,.quiz::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(430px circle at var(--mx,50%) var(--my,50%),rgba(13,168,199,.17),transparent 65%);opacity:0;transition:opacity .3s ease;z-index:1}
+.prod:hover::after,.hero-card:hover::after,.quiz:hover::after{opacity:1}
 
 /* ---------- Chat An ---------- */
 .chat-shell{display:grid;grid-template-columns:.8fr 1.2fr;gap:22px;align-items:start}
@@ -767,7 +767,7 @@ footer{position:relative;z-index:1}
 @keyframes orbB{from{transform:translate(0,0) scale(1.08)}to{transform:translate(-5vw,-4vh) scale(.94)}}
 @keyframes orbC{from{transform:translate(0,0) scale(.95)}to{transform:translate(-4vw,-6vh) scale(1.1)}}
 @media(max-width:720px){.bg-orb{opacity:.5}.bg-orb.o3{display:none}}
-/* Điện thoại: nén hero để huy hiệu "Ví dụ demo" và hàng tab ngành nằm trọn phía trên vùng nút chat nổi + thanh điều hướng đáy ngay từ màn hình đầu */
+/* Điện thoại: nén hero để form đăng ký trên đầu trang gọn, nằm trọn phía trên vùng nút chat nổi + thanh điều hướng đáy ngay từ màn hình đầu */
 @media(max-width:720px){
   .hero{padding-top:10px}
   .hero .sec-kicker{margin-bottom:10px;padding:5px 12px}
@@ -879,6 +879,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[role="tab"]:focus-vi
 .js-fx #trai-nghiem .reveal.visible{animation:none}
 #trai-nghiem .tilt,#trai-nghiem .playground,#trai-nghiem .web-callout,#trai-nghiem .out-box{transform:none!important}
 #trai-nghiem .tilt.tap-pop{animation:none}
+/* Section 09 Chi tiết sản phẩm (#chi-tiet-san-pham): tĩnh hoàn toàn — không xoay 3D khi cuộn tới, thẻ chi tiết/tác vụ đứng phẳng, không nghiêng theo chuột hay chạm */
+.js-fx #chi-tiet-san-pham .reveal.visible{animation:none}
+#chi-tiet-san-pham .detail-card,#chi-tiet-san-pham .compare-strip{transform:none!important}
+#chi-tiet-san-pham .detail-card.tap-pop{animation:none}
 
 /* --- Thẻ nghiêng 3D theo chuột (JS gắn transform) + nảy 1 nhịp khi chạm trên màn cảm ứng --- */
 .tilt{transform-style:preserve-3d;transition:transform .3s cubic-bezier(.22,.8,.3,1),box-shadow .3s ease,border-color .25s ease}
@@ -975,7 +979,7 @@ section{padding:72px 0}
 .hero{padding-top:52px;padding-bottom:36px}
 .hero-claim{font-family:var(--font);font-style:italic;font-weight:500;font-size:var(--fs-lead-lg);line-height:1.5;color:var(--blue-d);max-width:560px;margin:0 0 20px}
 @media(max-width:720px){.hero-claim{font-size:var(--fs-lead);margin-bottom:14px}}
-/* Điện thoại: nén hero để hàng tab ngành nằm trọn trên thanh điều hướng đáy ngay từ màn hình đầu */
+/* Điện thoại: nén hero để form đăng ký trên đầu trang gọn trên thanh điều hướng đáy ngay từ màn hình đầu */
 @media(max-width:720px){
   .hero{padding-bottom:24px}
   .hero .sec-kicker{font-size:var(--fs-lead);margin-bottom:10px}
@@ -1367,6 +1371,31 @@ footer{margin-top:0;padding-top:36px}
   .pbai-bgwrap img,.pbai-card,.pbai-dot::after,.pbai-voice.playing .pbai-eq i{animation:none}
   .pbai-voice-btn,.pbai-progress span{transition:none}
 }
+
+/* ---------- Form đăng ký ngay trên đầu trang (hero), thay thẻ ví dụ demo ----------
+   Cùng ngôn ngữ thẻ/khung đăng ký của trang; đứng phẳng tĩnh, không nghiêng 3D
+   theo chuột/chạm để khách nhập liệu ổn định. */
+.hero-reg{position:relative;border-radius:var(--card-r);border:1px solid var(--line);background:linear-gradient(180deg,#ffffff,#F6FAFF);box-shadow:var(--shadow-lg),inset 0 1px 0 rgba(255,255,255,.7);padding:20px}
+.hero-reg::before{content:'';position:absolute;top:-1px;left:24px;right:24px;height:3px;border-radius:99px;background:var(--grad)}
+.hero-reg .hc-head{margin-bottom:6px}
+.hero-reg h3{flex:1;min-width:0;font-size:var(--fs-title);font-weight:900;text-transform:uppercase;letter-spacing:-.3px;line-height:1.22;color:var(--navy);margin:0;text-wrap:balance}
+.hero-reg .hero-reg-intro{color:var(--muted);font-size:var(--fs-body);line-height:1.55;margin:0 0 14px;text-wrap:pretty}
+.hero-reg .hero-reg-intro strong{color:var(--navy)}
+.hero-reg .form-grid{gap:10px}
+.hero-reg .prod-opts{gap:8px}
+.hero-reg .prod-opt{padding:10px 12px;min-height:48px}
+.hero-reg .total-row{margin:12px 0;padding:12px 14px}
+.hero-reg .total-row strong{font-size:var(--fs-title)}
+.hero-reg .form-status{margin-bottom:12px}
+@media(max-width:720px){
+  .hero-reg{padding:16px 14px}
+  .hero-reg h3{font-size:var(--fs-sub)}
+}
+/* Điện thoại: họ tên/SĐT và 2 ô sản phẩm vẫn nằm 2 cột cho form gọn trên đầu trang */
+@media(max-width:640px){
+  .hero-reg .form-grid{grid-template-columns:1fr 1fr}
+  .hero-reg .prod-opts{grid-template-columns:1fr 1fr}
+}
 </style>
 <script>try{if(window.matchMedia&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){document.documentElement.classList.add('js-fx');}}catch(e){}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Metal.AI","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":"vi","url":"https://metalai-tech.pages.dev/","description":"Trải nghiệm Metal.AI trực tiếp: AI viết bài quảng cáo, trả lời inbox khách, lên lịch content 7 ngày, thiết kế ảnh và dựng website demo ngay trên sản phẩm của bạn. Skills 399.000đ; 1 AI Agent làm mọi tác vụ marketing, bán hàng và văn phòng AI 899.000đ.","offers":{"@type":"AggregateOffer","lowPrice":"399000","highPrice":"899000","priceCurrency":"VND"}}</script>
@@ -1408,47 +1437,48 @@ footer{margin-top:0;padding-top:36px}
           <span class="step"><b>3</b> Chép & đăng lên Facebook của bạn</span>
         </div>
       </div>
-      <div class="hero-card" aria-label="Ví dụ kết quả AI tạo ra">
+      <div class="hero-reg" aria-label="Form đăng ký tư vấn Metal.AI">
         <div class="hc-head">
-          <h3>Ví dụ: AI viết bài cho 3 ngành khác nhau</h3>
-          <span class="hc-badge">Ví dụ demo</span>
+          <h3>Đăng ký tư vấn &amp; nhận demo</h3>
+          <span class="hc-badge">Tư vấn 1-1 · Miễn phí</span>
         </div>
-        <div class="show-tabs" role="tablist" aria-label="Chọn ngành để xem ví dụ">
-          <button type="button" class="show-tab active" data-show="bedding" role="tab" aria-selected="true">Chăn ga gối đệm</button>
-          <button type="button" class="show-tab" data-show="fashion" role="tab" aria-selected="false">Thời trang</button>
-          <button type="button" class="show-tab" data-show="spa" role="tab" aria-selected="false">Spa &amp; Mỹ phẩm</button>
-        </div>
-        <div class="show-pane" data-show-pane="bedding" role="tabpanel">
-          <div class="mini-demo">
-            <div class="who">Khách nhập</div>
-            “Bộ chăn ga cotton — giảm 20%, freeship” · ngành Chăn ga gối đệm · giọng Thân thiện
+        <p class="hero-reg-intro">Để lại thông tin, đội ngũ Metal.AI liên hệ tư vấn 1-1 và demo trực tiếp trên chính sản phẩm của bạn. <strong>Mua bất kỳ sản phẩm nào cũng được tặng tài khoản AI miễn phí + 1 tỷ token.</strong></p>
+        <div class="form-status" id="heroFormStatus" role="status"></div>
+        <form id="heroRegForm" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="hName">Họ và tên *</label>
+              <input id="hName" name="name" type="text" placeholder="Nhập họ và tên" autocomplete="name">
+            </div>
+            <div class="field">
+              <label for="hPhone">Số điện thoại *</label>
+              <input id="hPhone" name="phone" type="tel" placeholder="Nhập số điện thoại" autocomplete="tel" inputmode="tel">
+            </div>
+            <div class="field full">
+              <label for="hEmail">Email</label>
+              <input id="hEmail" name="email" type="email" placeholder="Nhập địa chỉ email" autocomplete="email">
+            </div>
+            <div class="field full">
+              <label>Sản phẩm bạn quan tâm *</label>
+              <div class="prod-opts" id="heroProdOpts"></div>
+            </div>
+            <div class="field full">
+              <label for="hNeed">Nhu cầu của bạn</label>
+              <select id="hNeed" name="need">
+                <option value="">Chọn nhu cầu</option>
+                <option>Tác vụ marketing của AI Agent</option>
+                <option>Tác vụ bán hàng của AI Agent</option>
+                <option>Xây dựng AI Agent cho doanh nghiệp</option>
+                <option>Tác vụ văn phòng AI của AI Agent</option>
+                <option>Làm website / trang đích cho doanh nghiệp</option>
+                <option>Tìm hiểu Skills &amp; AI Agent</option>
+              </select>
+            </div>
           </div>
-          <div class="mini-demo">
-            <div class="who">Metal.AI trả ra</div>
-            “Đêm nào cũng trằn trọc vì nóng lưng, thử đổi sang chăn ga cotton xem sao 🌙 Chất cotton mềm mát, thấm hút tốt, nằm êm cả đêm không bí bách. Đợt này giảm 20% + freeship toàn quốc — comment size giường (1m6, 1m8 hay 2m) để shop tư vấn đúng bộ cho nhà mình nhé!”
-          </div>
-        </div>
-        <div class="show-pane" data-show-pane="fashion" role="tabpanel" hidden>
-          <div class="mini-demo">
-            <div class="who">Khách nhập</div>
-            “Đầm suông linen mùa hè — giảm 15%, freeship đơn từ 399K” · ngành Thời trang · giọng Thân thiện
-          </div>
-          <div class="mini-demo">
-            <div class="who">Metal.AI trả ra</div>
-            “Nắng lên rồi, tủ đồ cần một chiếc đầm linen mặc mát cả ngày 🌿 Form suông che khuyết điểm, chất linen thoáng nhẹ không nhăn nhàu — đi làm hay đi chơi đều xinh. Tuần này giảm 15% + freeship đơn từ 399K, comment chiều cao &amp; cân nặng để shop tư vấn size chuẩn cho bạn nhé!”
-          </div>
-        </div>
-        <div class="show-pane" data-show-pane="spa" role="tabpanel" hidden>
-          <div class="mini-demo">
-            <div class="who">Khách nhập</div>
-            “Serum vitamin C dưỡng sáng da — mua 1 tặng 1, freeship” · ngành Spa &amp; Mỹ phẩm · giọng Sang trọng
-          </div>
-          <div class="mini-demo">
-            <div class="who">Metal.AI trả ra</div>
-            “Làn da xỉn màu sau những ngày nắng gắt cần được nâng niu đúng cách ✨ Serum vitamin C cô đặc giúp da sáng khỏe, đều màu và căng bóng sau mỗi lần dùng. Ưu đãi mua 1 tặng 1 kèm freeship — inbox để được tư vấn liệu trình hợp với làn da của bạn.”
-          </div>
-        </div>
-        <a class="btn go" href="#trai-nghiem">Thử với sản phẩm của tôi ↓</a>
+          <div class="total-row"><span>TỔNG GIÁ TRỊ SẢN PHẨM ĐÃ CHỌN</span><strong id="heroTotalPrice">0đ</strong></div>
+          <button class="btn block" type="submit" id="heroRegSubmit" style="font-size:var(--fs-lead)">Gửi thông tin đăng ký</button>
+          <p class="form-note">Thông tin gửi thẳng về hệ thống Metal.AI để đội ngũ liên hệ tư vấn. Không chia sẻ cho bên thứ ba.</p>
+        </form>
       </div>
     </div>
   </div>
@@ -3251,18 +3281,6 @@ function resetOut(){
 }
 document.querySelectorAll('.tool-tab').forEach(function(t){ t.addEventListener('click',function(){ switchTool(t.getAttribute('data-tool')); }); });
 
-/* ---------- Showcase ví dụ 3 ngành ở hero ---------- */
-document.querySelectorAll('.show-tab').forEach(function(t){
-  t.addEventListener('click',function(){
-    var key=t.getAttribute('data-show');
-    document.querySelectorAll('.show-tab').forEach(function(x){
-      var on=x===t; x.classList.toggle('active',on); x.setAttribute('aria-selected',on?'true':'false');
-    });
-    document.querySelectorAll('.show-pane').forEach(function(p){
-      p.hidden = p.getAttribute('data-show-pane')!==key;
-    });
-  });
-});
 var gotoVid=document.getElementById('gotoVideoDemo');
 if(gotoVid){ gotoVid.addEventListener('click',function(){ switchTool('video'); var pg=document.querySelector('.playground'); if(pg) pg.scrollIntoView({behavior:reduce?'auto':'smooth'}); }); }
 
@@ -5069,22 +5087,45 @@ document.querySelectorAll('#quizPills .pill').forEach(function(p){
   });
 });
 
-/* ================= REGISTER FORM ================= */
+/* ================= REGISTER FORM (form trên đầu trang + form cuối trang dùng chung) =================
+   Cả hai form cùng danh sách sản phẩm/giá lấy từ PRODUCTS, cùng cách tính tổng tiền,
+   cùng endpoint Apps Script/Sheet qua sendLead(), cùng popup chúc mừng và sự kiện
+   Lead của Pixel — chỉ hiện/bắn sau khi gửi thành công. */
 var prodOpts=document.getElementById('prodOpts');
-PRODUCTS.forEach(function(p,pi){
-  var l=document.createElement('label'); l.className='prod-opt acc acc-'+(pi+1);
-  l.innerHTML='<input type="checkbox" name="products" value="'+esc(p.name)+'" data-id="'+p.id+'" data-price="'+p.price+'"><span><strong>'+esc(p.name)+'</strong><small>'+money(p.price)+'</small></span>';
-  prodOpts.appendChild(l);
-});
-var totalEl=document.getElementById('totalPrice');
-function updateTotal(){
-  var n=0; prodOpts.querySelectorAll('input:checked').forEach(function(c){ n+=Number(c.getAttribute('data-price')||0); });
-  totalEl.textContent=money(n); return n;
+var heroProdOpts=document.getElementById('heroProdOpts');
+function renderProdOpts(box){
+  if(!box) return;
+  PRODUCTS.forEach(function(p,pi){
+    var l=document.createElement('label'); l.className='prod-opt acc acc-'+(pi+1);
+    l.innerHTML='<input type="checkbox" name="products" value="'+esc(p.name)+'" data-id="'+p.id+'" data-price="'+p.price+'"><span><strong>'+esc(p.name)+'</strong><small>'+money(p.price)+'</small></span>';
+    box.appendChild(l);
+  });
 }
-prodOpts.addEventListener('change',updateTotal);
+renderProdOpts(prodOpts);
+renderProdOpts(heroProdOpts);
+var totalEl=document.getElementById('totalPrice');
+var heroTotalEl=document.getElementById('heroTotalPrice');
+function calcTotal(box){
+  var n=0; if(box) box.querySelectorAll('input:checked').forEach(function(c){ n+=Number(c.getAttribute('data-price')||0); });
+  return n;
+}
+function updateTotal(){
+  var n=calcTotal(prodOpts);
+  if(totalEl) totalEl.textContent=money(n);
+  return n;
+}
+function updateHeroTotal(){
+  var n=calcTotal(heroProdOpts);
+  if(heroTotalEl) heroTotalEl.textContent=money(n);
+  return n;
+}
+if(prodOpts) prodOpts.addEventListener('change',updateTotal);
+if(heroProdOpts) heroProdOpts.addEventListener('change',updateHeroTotal);
 function preselectProduct(id){
-  prodOpts.querySelectorAll('input').forEach(function(c){ if(c.getAttribute('data-id')===id) c.checked=true; });
-  updateTotal();
+  [prodOpts,heroProdOpts].forEach(function(box){
+    if(box) box.querySelectorAll('input').forEach(function(c){ if(c.getAttribute('data-id')===id) c.checked=true; });
+  });
+  updateTotal(); updateHeroTotal();
 }
 function validPhone(v){ var d=(''+v).replace(/\D/g,''); return /^0\d{9}$/.test(d)||/^0\d{8}$/.test(d); }
 
@@ -5140,36 +5181,43 @@ document.getElementById('successChat').addEventListener('click', function(){
   }
 });
 
-var regForm=document.getElementById('regForm'), formStatus=document.getElementById('formStatus');
-regForm.addEventListener('submit',function(e){
-  e.preventDefault();
-  var name=document.getElementById('fName').value.trim();
-  var phone=document.getElementById('fPhone').value.trim();
-  var email=document.getElementById('fEmail').value.trim();
-  var need=document.getElementById('fNeed').value;
-  var chosen=[]; prodOpts.querySelectorAll('input:checked').forEach(function(c){ chosen.push(c.value); });
-  formStatus.className='form-status';
-  function err(m){ formStatus.className='form-status err'; formStatus.textContent=m; formStatus.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'}); }
-  if(!name) return err('Bạn cho Metal.AI xin họ tên nhé.');
-  if(!validPhone(phone)) return err('Số điện thoại chưa đúng định dạng (10 số, bắt đầu bằng 0). Bạn kiểm tra lại giúp nhé.');
-  if(!chosen.length) return err('Bạn chọn ít nhất một sản phẩm quan tâm nhé.');
-  var total=updateTotal();
-  var btn=document.getElementById('regSubmit'); btn.disabled=true; btn.textContent='Đang gửi thông tin…';
-  sendLead({name:name, phone:phone, email:email, products:chosen.join(', '), need:need, total:total})
-    .then(function(){
-      formStatus.className='form-status ok';
-      formStatus.innerHTML='✓ <b>Đã gửi thành công!</b> Cảm ơn '+esc(name)+', đội ngũ Metal.AI sẽ liên hệ số '+esc(phone)+' để tư vấn và demo trực tiếp trên sản phẩm của bạn.';
-      var sentName=name, sentPhone=phone, sentProducts=chosen.join(', ');
-      regForm.reset(); updateTotal();
-      if(typeof fbq === 'function'){ fbq('track', 'Lead'); }
-      openSuccessPopup({name:sentName, phone:sentPhone, products:sentProducts});
-    })
-    .catch(function(){
-      formStatus.className='form-status err';
-      formStatus.textContent='Chưa gửi được do kết nối gián đoạn. Bạn thử lại sau ít phút, hoặc bấm nút chat An phát sáng ở góc màn hình để An ghi nhận thay nhé.';
-    })
-    .finally(function(){ btn.disabled=false; btn.textContent='Gửi thông tin đăng ký'; });
-});
+function bindRegisterForm(cfg){
+  var form=document.getElementById(cfg.form);
+  var status=document.getElementById(cfg.status);
+  if(!form || !status) return;
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=document.getElementById(cfg.name).value.trim();
+    var phone=document.getElementById(cfg.phone).value.trim();
+    var email=document.getElementById(cfg.email).value.trim();
+    var need=document.getElementById(cfg.need).value;
+    var optsBox=document.getElementById(cfg.opts);
+    var chosen=[]; if(optsBox) optsBox.querySelectorAll('input:checked').forEach(function(c){ chosen.push(c.value); });
+    status.className='form-status';
+    function err(m){ status.className='form-status err'; status.textContent=m; status.scrollIntoView({behavior:reduce?'auto':'smooth',block:cfg.errBlock||'center'}); }
+    if(!name) return err('Bạn cho Metal.AI xin họ tên nhé.');
+    if(!validPhone(phone)) return err('Số điện thoại chưa đúng định dạng (10 số, bắt đầu bằng 0). Bạn kiểm tra lại giúp nhé.');
+    if(!chosen.length) return err('Bạn chọn ít nhất một sản phẩm quan tâm nhé.');
+    var total=cfg.updateTotal();
+    var btn=document.getElementById(cfg.submit); btn.disabled=true; btn.textContent='Đang gửi thông tin…';
+    sendLead({name:name, phone:phone, email:email, products:chosen.join(', '), need:need, total:total})
+      .then(function(){
+        status.className='form-status ok';
+        status.innerHTML='✓ <b>Đã gửi thành công!</b> Cảm ơn '+esc(name)+', đội ngũ Metal.AI sẽ liên hệ số '+esc(phone)+' để tư vấn và demo trực tiếp trên sản phẩm của bạn.';
+        var sentName=name, sentPhone=phone, sentProducts=chosen.join(', ');
+        form.reset(); cfg.updateTotal();
+        if(typeof fbq === 'function'){ fbq('track', 'Lead'); }
+        openSuccessPopup({name:sentName, phone:sentPhone, products:sentProducts});
+      })
+      .catch(function(){
+        status.className='form-status err';
+        status.textContent='Chưa gửi được do kết nối gián đoạn. Bạn thử lại sau ít phút, hoặc bấm nút chat An phát sáng ở góc màn hình để An ghi nhận thay nhé.';
+      })
+      .finally(function(){ btn.disabled=false; btn.textContent='Gửi thông tin đăng ký'; });
+  });
+}
+bindRegisterForm({form:'regForm',status:'formStatus',name:'fName',phone:'fPhone',email:'fEmail',need:'fNeed',opts:'prodOpts',submit:'regSubmit',updateTotal:updateTotal,errBlock:'center'});
+bindRegisterForm({form:'heroRegForm',status:'heroFormStatus',name:'hName',phone:'hPhone',email:'hEmail',need:'hNeed',opts:'heroProdOpts',submit:'heroRegSubmit',updateTotal:updateHeroTotal,errBlock:'nearest'});
 
 /* ================= CHAT AN =================
    Cách An tư vấn (theo yêu cầu mới):
@@ -5705,7 +5753,7 @@ setChips(START_CHIPS);
 var finePointer = window.matchMedia && window.matchMedia('(pointer:fine)').matches;
 if(finePointer && !reduce){
   document.addEventListener('pointermove',function(e){
-    var card=(e.target && e.target.closest) ? e.target.closest('.prod,.detail-card,.hero-card,.quiz') : null;
+    var card=(e.target && e.target.closest) ? e.target.closest('.prod,.hero-card,.quiz') : null;
     if(card){
       var r=card.getBoundingClientRect();
       if(r.width>0){ card.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%'); card.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%'); }
@@ -5719,7 +5767,7 @@ if(finePointer && !reduce){
   var coarseP = window.matchMedia && window.matchMedia('(pointer:coarse)').matches;
 
   /* --- Nghiêng 3D theo chuột cho các thẻ (tối đa ~7-8 độ, ánh sáng theo hướng nghiêng qua --mx/--my) --- */
-  var tiltSel='.prod,.detail-card,.hero-card,.quiz,.feedback-slot';
+  var tiltSel='.prod,.hero-card,.quiz,.feedback-slot'; /* thẻ chi tiết sản phẩm/tác vụ (mục 09) đứng phẳng tĩnh, không nghiêng 3D */
   function bindTilt(el){
     if(el._tiltBound) return; el._tiltBound=true;
     if(el.closest && el.closest('#trai-nghiem')) return;

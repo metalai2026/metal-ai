@@ -59,6 +59,8 @@
 
 - [Phần mềm AI marketing cho doanh nghiệp nhỏ Việt Nam](https://metalai-tech.pages.dev/bai-viet/phan-mem-ai-marketing-cho-doanh-nghiep-nho-viet-nam): Phần mềm AI marketing cho doanh nghiệp nhỏ Việt Nam gom viết bài, làm ảnh và lịch content 7 ngày, học từ one.com ra mắt AskAida ngày 15/12/2026.
 
+- [AI tạo website demo cho doanh nghiệp Việt: xem rồi quyết](https://metalai-tech.pages.dev/bai-viet/ai-tao-website-demo-cho-doanh-nghiep-viet): AI tạo website demo cho doanh nghiệp Việt bằng mô tả tiếng Việt, danh mục, giá VNĐ và nút nhắn Zalo, học từ Paper & Beam ngày 14/12/2026.
+
 ## Liên hệ
 
 - Email: metalai.tech@gmail.com

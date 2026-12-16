@@ -8,10 +8,8 @@
 
 ## Sản phẩm
 
-- [Gói 1 — Marketing Skills — 599.000đ](https://metalai-tech.pages.dev/#goi-1): Khóa học AI marketing cho chủ doanh nghiệp: giao việc cho AI, viết bài quảng cáo đúng khách, đúng giọng văn.
-- [Gói 2 — Trợ Lý AI Marketing — 2.999.000đ](https://metalai-tech.pages.dev/#goi-2): Viết bài quảng cáo, lên lịch content 7 ngày, thiết kế ảnh sản phẩm.
-- [Gói 3 — Trợ Lý AI Bán Hàng — 2.499.000đ](https://metalai-tech.pages.dev/#goi-3): Trả lời inbox và comment 24/7, trả lời đủ từng ý khách hỏi.
-- [Gói 4 — Thiết Lập Phòng Ban Một Người — 4.999.000đ](https://metalai-tech.pages.dev/#goi-4): Đủ 5 công cụ: viết bài, trả lời inbox, lịch content 7 ngày, thiết kế ảnh, làm website demo.
+- [Skills — Marketing Skills — 399.000đ (giá gốc 599.000đ)](https://metalai-tech.pages.dev/#goi-1): Prompt cho AI của tất cả các ngành nghề: học cách ra lệnh cho AI viết bài, làm nội dung đúng khách, đúng giọng văn.
+- [AI Agent — 899.000đ (giá gốc 1.799.000đ)](https://metalai-tech.pages.dev/#goi-2): 1 AI agent làm mọi tác vụ: marketing (viết bài quảng cáo, lịch content 7 ngày, thiết kế ảnh, video, SEO), bán hàng (trả lời inbox 24/7, tư vấn, chăm sóc khách) và văn phòng AI (một bộ não chung, website demo). Mua 1 lần dùng lâu dài, không phí tháng.
 
 ## Bài viết
 

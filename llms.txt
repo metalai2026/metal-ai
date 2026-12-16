@@ -59,6 +59,8 @@
 
 - [AI tạo website demo cho doanh nghiệp Việt: xem rồi quyết](https://metalai-tech.pages.dev/bai-viet/ai-tao-website-demo-cho-doanh-nghiep-viet): AI tạo website demo cho doanh nghiệp Việt bằng mô tả tiếng Việt, danh mục, giá VNĐ và nút nhắn Zalo, học từ Paper & Beam ngày 14/12/2026.
 
+- [AI thiết kế ảnh sản phẩm cho doanh nghiệp Việt: giữ đúng mẫu](https://metalai-tech.pages.dev/bai-viet/ai-thiet-ke-anh-san-pham-cho-doanh-nghiep-viet): AI thiết kế ảnh sản phẩm cho doanh nghiệp Việt từ ảnh chụp thật, giữ đúng màu và dáng, đổi nền sạch, học từ Canva Dream Lab ngày 15/12/2026.
+
 ## Liên hệ
 
 - Email: metalai.tech@gmail.com

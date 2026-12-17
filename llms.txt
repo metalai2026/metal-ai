@@ -61,6 +61,8 @@
 
 - [AI thiết kế ảnh sản phẩm cho doanh nghiệp Việt: giữ đúng mẫu](https://metalai-tech.pages.dev/bai-viet/ai-thiet-ke-anh-san-pham-cho-doanh-nghiep-viet): AI thiết kế ảnh sản phẩm cho doanh nghiệp Việt từ ảnh chụp thật, giữ đúng màu và dáng, đổi nền sạch, học từ Canva Dream Lab ngày 15/12/2026.
 
+- [Công cụ AI marketing giá rẻ cho chủ doanh nghiệp Việt](https://metalai-tech.pages.dev/bai-viet/cong-cu-ai-marketing-gia-re-cho-chu-doanh-nghiep-viet): Công cụ AI marketing giá rẻ cho chủ doanh nghiệp Việt là chọn một việc làm đều mỗi tuần, thử miễn phí rồi mới mua, học từ Salesforce Campaign Agent ngày 16/12/2026.
+
 ## Liên hệ
 
 - Email: metalai.tech@gmail.com

@@ -71,6 +71,8 @@
 
 - [AI agent chốt đơn tiếng Việt cho chủ doanh nghiệp là gì?](https://metalai-tech.pages.dev/bai-viet/ai-agent-chot-don-tieng-viet-cho-chu-doanh-nghiep): AI agent chốt đơn tiếng Việt cho chủ doanh nghiệp trả lời inbox theo bảng giá, phí ship và giọng nói thật, xin số điện thoại và địa chỉ; AI Agent 899.000đ.
 
+- [AI agent văn phòng cho doanh nghiệp Việt Nam là gì?](https://metalai-tech.pages.dev/bai-viet/ai-agent-van-phong-cho-doanh-nghiep-viet-nam): AI agent văn phòng cho doanh nghiệp Việt Nam soạn báo cáo, tóm tắt họp, nhắc việc theo mẫu và dữ kiện thật, chủ doanh nghiệp duyệt trước khi gửi; AI Agent 899.000đ.
+
 ## Liên hệ
 
 - Email: metalai.tech@gmail.com

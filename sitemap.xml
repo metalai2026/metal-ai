@@ -246,4 +246,10 @@
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
       </url>
+  <url>
+        <loc>https://metalai-tech.pages.dev/bai-viet/ai-agent-soan-bao-gia-tieng-viet-cho-chu-doanh-nghiep</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+      </url>
 </urlset>

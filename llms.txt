@@ -73,6 +73,8 @@
 
 - [AI agent văn phòng cho doanh nghiệp Việt Nam là gì?](https://metalai-tech.pages.dev/bai-viet/ai-agent-van-phong-cho-doanh-nghiep-viet-nam): AI agent văn phòng cho doanh nghiệp Việt Nam soạn báo cáo, tóm tắt họp, nhắc việc theo mẫu và dữ kiện thật, chủ doanh nghiệp duyệt trước khi gửi; AI Agent 899.000đ.
 
+- [Kỹ năng AI bán hàng cho chủ doanh nghiệp Việt là gì?](https://metalai-tech.pages.dev/bai-viet/ky-nang-ai-ban-hang-cho-chu-doanh-nghiep-viet): Kỹ năng AI bán hàng cho chủ doanh nghiệp Việt xử lý câu để suy nghĩ, nhắc khách cũ và chuẩn bị trước cuộc gọi theo dữ kiện thật; Skills 399.000đ.
+
 ## Liên hệ
 
 - Email: metalai.tech@gmail.com

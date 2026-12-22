@@ -83,6 +83,8 @@
 
 - [Kỹ năng AI viết nội dung cho chủ doanh nghiệp Việt là gì?](https://metalai-tech.pages.dev/bai-viet/ky-nang-ai-viet-noi-dung-cho-chu-doanh-nghiep-viet): Kỹ năng AI viết nội dung cho chủ doanh nghiệp Việt từ câu khách hay hỏi, đúng dữ kiện thật, nguồn kỹ năng rõ ràng, duyệt trước khi đăng; Skills 399.000đ.
 
+- [AI agent đặt lịch hẹn tiếng Việt cho chủ doanh nghiệp là gì?](https://metalai-tech.pages.dev/bai-viet/ai-agent-dat-lich-hen-tieng-viet-cho-chu-doanh-nghiep): AI agent đặt lịch hẹn tiếng Việt cho chủ doanh nghiệp hỏi dịch vụ, đối chiếu giờ trống, xin số điện thoại, nhắc hẹn và chuyển người khi khách đổi lịch; AI Agent 899.000đ.
+
 ## Liên hệ
 
 - Email: metalai.tech@gmail.com

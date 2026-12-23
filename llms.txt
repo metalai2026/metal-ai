@@ -85,6 +85,8 @@
 
 - [AI agent đặt lịch hẹn tiếng Việt cho chủ doanh nghiệp là gì?](https://metalai-tech.pages.dev/bai-viet/ai-agent-dat-lich-hen-tieng-viet-cho-chu-doanh-nghiep): AI agent đặt lịch hẹn tiếng Việt cho chủ doanh nghiệp hỏi dịch vụ, đối chiếu giờ trống, xin số điện thoại, nhắc hẹn và chuyển người khi khách đổi lịch; AI Agent 899.000đ.
 
+- [AI agent nhắc thanh toán tiếng Việt cho chủ doanh nghiệp](https://metalai-tech.pages.dev/bai-viet/ai-agent-nhac-thanh-toan-tieng-viet-cho-chu-doanh-nghiep): AI agent nhắc thanh toán tiếng Việt cho chủ doanh nghiệp nhắc đúng số tiền, đúng hạn, giọng tăng dần theo ngày quá hạn, chuyển người khi khách khiếu nại; AI Agent 899.000đ.
+
 ## Liên hệ
 
 - Email: metalai.tech@gmail.com

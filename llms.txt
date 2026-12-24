@@ -95,3 +95,4 @@
 - Địa chỉ: Số 381 Nguyễn Khang, Cầu Giấy, Hà Nội
 - Fanpage: https://www.facebook.com/metal.ai.tech
 
+- [AI phân loại khách hàng tiếng Việt cho chủ doanh nghiệp](https://metalai-tech.pages.dev/bai-viet/ai-phan-loai-khach-hang-tieng-viet-cho-chu-doanh-nghiep): AI phân loại khách hàng tiếng Việt cho chủ doanh nghiệp xếp khách nóng, ấm, lạnh theo dấu hiệu thật trong tin nhắn để chăm đúng người, đúng lúc; AI Agent 899.000đ.

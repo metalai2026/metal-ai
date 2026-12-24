@@ -2,13 +2,13 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://metalai-tech.pages.dev/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://metalai-tech.pages.dev/bai-viet/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -285,6 +285,12 @@
   <url>
         <loc>https://metalai-tech.pages.dev/bai-viet/ky-nang-ai-len-ke-hoach-marketing-cho-chu-doanh-nghiep-viet</loc>
         <lastmod>2026-12-23</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+      </url>
+  <url>
+        <loc>https://metalai-tech.pages.dev/bai-viet/ai-phan-loai-khach-hang-tieng-viet-cho-chu-doanh-nghiep</loc>
+        <lastmod>2026-12-24</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
       </url>

@@ -100,3 +100,5 @@
 - [Kỹ năng AI nghiên cứu thị trường cho chủ doanh nghiệp Việt](https://metalai-tech.pages.dev/bai-viet/ky-nang-ai-nghien-cuu-thi-truong-cho-chu-doanh-nghiep-viet): Kỹ năng AI nghiên cứu thị trường cho chủ doanh nghiệp Việt soi đối thủ, giá bán và câu khách hay hỏi từ nguồn thật, ghi rõ nguồn và ngày xem trước khi đổi giá; Skills 399.000đ.
 
 - [AI agent kích hoạt khách cũ tiếng Việt cho chủ doanh nghiệp](https://metalai-tech.pages.dev/bai-viet/ai-agent-kich-hoat-khach-cu-tieng-viet-cho-chu-doanh-nghiep): AI agent kích hoạt khách cũ tiếng Việt cho chủ doanh nghiệp rà khách sắp hết hàng, lâu chưa quay lại và từng hỏi chưa mua, soạn tin đúng món khách từng mua, bạn duyệt trước khi gửi; AI Agent 899.000đ.
+
+- [Kỹ năng AI viết kịch bản video cho chủ doanh nghiệp Việt](https://metalai-tech.pages.dev/bai-viet/ky-nang-ai-viet-kich-ban-video-cho-chu-doanh-nghiep-viet): Kỹ năng AI viết kịch bản video cho chủ doanh nghiệp Việt biến ba câu khách hay hỏi thành kịch bản video 45 giây có hook ba giây đầu và lời thoại tự nhiên, quay bằng điện thoại; Skills 399.000đ.

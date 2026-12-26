@@ -104,3 +104,5 @@
 - [Kỹ năng AI viết kịch bản video cho chủ doanh nghiệp Việt](https://metalai-tech.pages.dev/bai-viet/ky-nang-ai-viet-kich-ban-video-cho-chu-doanh-nghiep-viet): Kỹ năng AI viết kịch bản video cho chủ doanh nghiệp Việt biến ba câu khách hay hỏi thành kịch bản video 45 giây có hook ba giây đầu và lời thoại tự nhiên, quay bằng điện thoại; Skills 399.000đ.
 
 - [AI agent xử lý khiếu nại tiếng Việt cho chủ doanh nghiệp](https://metalai-tech.pages.dev/bai-viet/ai-agent-xu-ly-khieu-nai-tieng-viet-cho-chu-doanh-nghiep): AI agent xử lý khiếu nại tiếng Việt cho chủ doanh nghiệp nhận diện khách đang giận, soạn lời xin lỗi đúng việc theo khung xử lý của bạn, bạn duyệt phương án trước khi gửi; AI Agent 899.000đ.
+
+- [Kỹ năng AI đào tạo nhân viên cho chủ doanh nghiệp Việt](https://metalai-tech.pages.dev/bai-viet/ky-nang-ai-dao-tao-nhan-vien-cho-chu-doanh-nghiep-viet): Kỹ năng AI đào tạo nhân viên cho chủ doanh nghiệp Việt biến quy trình thật thành tài liệu đào tạo một trang, bài tập tình huống từ khách thật và checklist kiểm tra cho nhân viên; Skills 399.000đ.

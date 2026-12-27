@@ -108,3 +108,5 @@
 - [Kỹ năng AI đào tạo nhân viên cho chủ doanh nghiệp Việt](https://metalai-tech.pages.dev/bai-viet/ky-nang-ai-dao-tao-nhan-vien-cho-chu-doanh-nghiep-viet): Kỹ năng AI đào tạo nhân viên cho chủ doanh nghiệp Việt biến quy trình thật thành tài liệu đào tạo một trang, bài tập tình huống từ khách thật và checklist kiểm tra cho nhân viên; Skills 399.000đ.
 
 - [AI agent thu thập đánh giá tiếng Việt cho chủ doanh nghiệp](https://metalai-tech.pages.dev/bai-viet/ai-agent-thu-thap-danh-gia-tieng-viet-cho-chu-doanh-nghiep): AI agent thu thập đánh giá tiếng Việt cho chủ doanh nghiệp xin đánh giá đúng lúc khách vừa khen, phân loại phản hồi thành khen cụ thể, góp ý và chưa hài lòng, xin phép khách trước khi đăng lại lời khen thật; AI Agent 899.000đ.
+
+- [Kỹ năng AI viết email bán hàng cho chủ doanh nghiệp Việt](https://metalai-tech.pages.dev/bai-viet/ky-nang-ai-viet-email-ban-hang-cho-chu-doanh-nghiep-viet): Kỹ năng AI viết email bán hàng cho chủ doanh nghiệp Việt chia nhóm khách theo sản phẩm đã mua, soạn tiêu đề cụ thể và email một ý chính, một lời mời rõ, gửi thử cho khách quen trước; Skills 399.000đ.

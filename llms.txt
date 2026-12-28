@@ -112,3 +112,5 @@
 - [Kỹ năng AI viết email bán hàng cho chủ doanh nghiệp Việt](https://metalai-tech.pages.dev/bai-viet/ky-nang-ai-viet-email-ban-hang-cho-chu-doanh-nghiep-viet): Kỹ năng AI viết email bán hàng cho chủ doanh nghiệp Việt chia nhóm khách theo sản phẩm đã mua, soạn tiêu đề cụ thể và email một ý chính, một lời mời rõ, gửi thử cho khách quen trước; Skills 399.000đ.
 
 - [AI agent tư vấn chọn sản phẩm tiếng Việt cho chủ doanh nghiệp](https://metalai-tech.pages.dev/bai-viet/ai-agent-tu-van-chon-san-pham-tieng-viet-cho-chu-doanh-nghiep): AI agent tư vấn chọn sản phẩm tiếng Việt cho chủ doanh nghiệp hỏi đúng nhu cầu và ngân sách, gợi ý 2-3 lựa chọn vừa túi tiền kèm lý do, bạn duyệt trước khi chốt; AI Agent 899.000đ.
+
+- [Kỹ năng AI xây dựng thương hiệu cá nhân cho chủ doanh nghiệp Việt](https://metalai-tech.pages.dev/bai-viet/ky-nang-ai-xay-dung-thuong-hieu-ca-nhan-cho-chu-doanh-nghiep-viet): Kỹ năng AI xây dựng thương hiệu cá nhân cho chủ doanh nghiệp Việt kể chuyện nghề thật mỗi tuần, chốt một quan điểm xuyên suốt, đăng đều hai đến ba bài để khách nhớ bạn trước khi so giá; Skills 399.000đ.

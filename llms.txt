@@ -110,3 +110,5 @@
 - [AI agent thu thập đánh giá tiếng Việt cho chủ doanh nghiệp](https://metalai-tech.pages.dev/bai-viet/ai-agent-thu-thap-danh-gia-tieng-viet-cho-chu-doanh-nghiep): AI agent thu thập đánh giá tiếng Việt cho chủ doanh nghiệp xin đánh giá đúng lúc khách vừa khen, phân loại phản hồi thành khen cụ thể, góp ý và chưa hài lòng, xin phép khách trước khi đăng lại lời khen thật; AI Agent 899.000đ.
 
 - [Kỹ năng AI viết email bán hàng cho chủ doanh nghiệp Việt](https://metalai-tech.pages.dev/bai-viet/ky-nang-ai-viet-email-ban-hang-cho-chu-doanh-nghiep-viet): Kỹ năng AI viết email bán hàng cho chủ doanh nghiệp Việt chia nhóm khách theo sản phẩm đã mua, soạn tiêu đề cụ thể và email một ý chính, một lời mời rõ, gửi thử cho khách quen trước; Skills 399.000đ.
+
+- [AI agent tư vấn chọn sản phẩm tiếng Việt cho chủ doanh nghiệp](https://metalai-tech.pages.dev/bai-viet/ai-agent-tu-van-chon-san-pham-tieng-viet-cho-chu-doanh-nghiep): AI agent tư vấn chọn sản phẩm tiếng Việt cho chủ doanh nghiệp hỏi đúng nhu cầu và ngân sách, gợi ý 2-3 lựa chọn vừa túi tiền kèm lý do, bạn duyệt trước khi chốt; AI Agent 899.000đ.

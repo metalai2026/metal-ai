@@ -114,3 +114,5 @@
 - [AI agent tư vấn chọn sản phẩm tiếng Việt cho chủ doanh nghiệp](https://metalai-tech.pages.dev/bai-viet/ai-agent-tu-van-chon-san-pham-tieng-viet-cho-chu-doanh-nghiep): AI agent tư vấn chọn sản phẩm tiếng Việt cho chủ doanh nghiệp hỏi đúng nhu cầu và ngân sách, gợi ý 2-3 lựa chọn vừa túi tiền kèm lý do, bạn duyệt trước khi chốt; AI Agent 899.000đ.
 
 - [Kỹ năng AI xây dựng thương hiệu cá nhân cho chủ doanh nghiệp Việt](https://metalai-tech.pages.dev/bai-viet/ky-nang-ai-xay-dung-thuong-hieu-ca-nhan-cho-chu-doanh-nghiep-viet): Kỹ năng AI xây dựng thương hiệu cá nhân cho chủ doanh nghiệp Việt kể chuyện nghề thật mỗi tuần, chốt một quan điểm xuyên suốt, đăng đều hai đến ba bài để khách nhớ bạn trước khi so giá; Skills 399.000đ.
+
+- [AI agent tóm tắt cuộc họp tiếng Việt cho chủ doanh nghiệp](https://metalai-tech.pages.dev/bai-viet/ai-agent-tom-tat-cuoc-hop-tieng-viet-cho-chu-doanh-nghiep): AI agent tóm tắt cuộc họp tiếng Việt cho chủ doanh nghiệp biến ghi âm, ghi chú thành quyết định, việc cần làm, người phụ trách và hạn rõ ràng, bạn duyệt trước khi gửi nhóm; AI Agent 899.000đ.

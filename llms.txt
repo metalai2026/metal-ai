@@ -122,3 +122,5 @@
 - [AI agent lập báo cáo doanh thu cho chủ doanh nghiệp Việt](https://metalai-tech.pages.dev/bai-viet/ai-agent-lap-bao-cao-doanh-thu-cho-chu-doanh-nghiep-viet): AI agent lập báo cáo doanh thu cho chủ doanh nghiệp Việt gom đơn hàng, hóa đơn và khoản chưa thu thành báo cáo ba phần đã thu, chưa thu và chênh lệch cần kiểm tra, bạn duyệt trước khi gửi kế toán; AI Agent 899.000đ.
 
 - [Kỹ năng AI viết mô tả sản phẩm cho chủ doanh nghiệp Việt](https://metalai-tech.pages.dev/bai-viet/ky-nang-ai-viet-mo-ta-san-pham-cho-chu-doanh-nghiep-viet): Kỹ năng AI viết mô tả sản phẩm cho chủ doanh nghiệp Việt biến thông số khô thành mô tả năm phần gồm lợi ích, thông số, cách dùng, đối tượng phù hợp và đổi trả, viết từ dữ liệu thật để khách đọc hiểu ngay; Skills 399.000đ.
+
+- [AI agent lên kế hoạch Tết cho chủ doanh nghiệp Việt](https://metalai-tech.pages.dev/bai-viet/ai-agent-len-ke-hoach-tet-cho-chu-doanh-nghiep-viet): AI agent lên kế hoạch Tết cho chủ doanh nghiệp Việt gom lịch nội dung, tin nhắn chăm sóc khách, thông báo ngày nghỉ, mốc nhận đơn cuối và phân công trực thành một kế hoạch soạn sẵn để duyệt trước Tết; AI Agent 899.000đ.

@@ -126,3 +126,5 @@
 - [AI agent lên kế hoạch Tết cho chủ doanh nghiệp Việt](https://metalai-tech.pages.dev/bai-viet/ai-agent-len-ke-hoach-tet-cho-chu-doanh-nghiep-viet): AI agent lên kế hoạch Tết cho chủ doanh nghiệp Việt gom lịch nội dung, tin nhắn chăm sóc khách, thông báo ngày nghỉ, mốc nhận đơn cuối và phân công trực thành một kế hoạch soạn sẵn để duyệt trước Tết; AI Agent 899.000đ.
 
 - [AI viết kịch bản livestream cho chủ doanh nghiệp Việt](https://metalai-tech.pages.dev/bai-viet/ky-nang-ai-viet-kich-ban-livestream-cho-chu-doanh-nghiep-viet): Kỹ năng AI viết kịch bản livestream cho chủ doanh nghiệp Việt soạn sẵn mở đầu, giới thiệu sản phẩm, trả lời comment và chốt đơn thành khung để liếc nhìn khi live; Skills 399.000đ.
+
+- [AI agent xử lý đổi trả hàng tiếng Việt cho chủ doanh nghiệp](https://metalai-tech.pages.dev/bai-viet/ai-agent-xu-ly-doi-tra-hang-tieng-viet-cho-chu-doanh-nghiep): AI agent xử lý đổi trả hàng tiếng Việt cho chủ doanh nghiệp kiểm tra điều kiện, hướng dẫn gửi hàng, theo dõi mã vận đơn và chuyển người duyệt hoàn tiền; AI Agent 899.000đ.
